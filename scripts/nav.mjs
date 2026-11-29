@@ -47,6 +47,7 @@ const PRODUCTS = [
     { name: 'Orquesta', href: '/productos/orquesta', icon: 'graph', desc: 'Dirige un equipo de IAs', tag: 'Escritorio' },
     { name: 'Corrector Fiscal', href: '/productos/corrector-fiscal', icon: 'filecheck', desc: 'Revisa modelos de la AEAT', tag: 'Escritorio' },
     { name: 'Nido', href: '/productos/nido', icon: 'home', desc: 'Buscador privado de vivienda', tag: 'Escritorio' },
+    { name: 'Lacre', href: '/productos/lacre', icon: 'doc', desc: 'Editor de PDF sin nube', tag: 'Escritorio' },
   ]},
 ];
 const ALL_PRODUCTS = { label: 'Ver todos los productos', href: '/productos' };

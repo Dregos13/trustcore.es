@@ -47,6 +47,7 @@ const COLS = [
     ['Orquesta', '/productos/orquesta'],
     ['Corrector Fiscal', '/productos/corrector-fiscal'],
     ['Nido', '/productos/nido'],
+    ['Lacre', '/productos/lacre'],
     ['Todos los productos', '/productos'],
     ['Precios', '/precios'],
   ]],

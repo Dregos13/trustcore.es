@@ -1,0 +1,53 @@
+/* ==========================================================================
+   Lacre · /productos/lacre  (<body class="tc-body p-lacre">)
+   Hero con el icono, catálogo de herramientas (gratis / Pro), capturas,
+   precio con el panel de la clave tras pagar en Stripe.
+   Todo con prefijo p-lacre- y tokens del sistema.
+   ========================================================================== */
+
+/* ---------- Hero ---------- */
+.p-lacre-title { display: grid; }
+.p-lacre-brand { display: flex; align-items: center; gap: clamp(14px, 2vw, 26px); font-size: clamp(3.6rem, 1.6rem + 8.4vw, 9rem); line-height: .86; letter-spacing: -.05em; }
+.p-lacre-brand img { width: .74em; height: .74em; flex: none; }
+.p-lacre-brand > span { display: inline-block; }
+.p-lacre-claim { display: block; margin-top: clamp(18px, 2.4vw, 34px); max-width: 13em; font-size: clamp(1.55rem, 1rem + 2.2vw, 2.9rem); font-weight: 500; line-height: 1.04; letter-spacing: -.03em; }
+.p-lacre-get { display: grid; gap: 16px; margin-top: 26px; }
+.p-lacre-get .tc-cta-row { position: relative; z-index: 2; }
+.p-lacre-get__facts { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: .88rem; color: var(--fg-2); }
+.p-lacre-get__facts li { display: inline-flex; align-items: center; gap: 8px; }
+.p-lacre-get__facts .tc-ico { color: var(--accent-text); }
+.p-lacre-shot { display: block; width: 100%; height: auto; }
+
+/* ---------- Herramientas ---------- */
+.p-lacre-tools { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(14px, 1.8vw, 24px); margin-top: clamp(28px, 3vw, 44px); }
+.p-lacre-cat { display: grid; align-content: start; gap: 16px; }
+.p-lacre-list { display: grid; gap: 14px; }
+.p-lacre-list li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; align-items: baseline; }
+.p-lacre-list b { font-weight: 600; }
+.p-lacre-list small { grid-column: 1 / -1; color: var(--fg-2); font-size: .9rem; }
+.p-lacre-free, .p-lacre-pro {
+  font-family: var(--f-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase;
+  padding: 3px 9px; border-radius: var(--r-pill); white-space: nowrap;
+}
+.p-lacre-free { color: var(--accent-text); box-shadow: inset 0 0 0 1px currentColor; }
+.p-lacre-pro { color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* ---------- Capturas ---------- */
+.p-lacre-shots { display: grid; gap: clamp(14px, 1.8vw, 22px); }
+.p-lacre-shots img { display: block; width: 100%; height: auto; }
+
+/* ---------- Precio ---------- */
+.p-lacre-price { margin: 4px 0 12px; color: var(--fg-2); }
+.p-lacre-price b { font-family: var(--f-display, inherit); font-size: clamp(2rem, 1.4rem + 2vw, 2.8rem); letter-spacing: -.03em; color: var(--fg); margin-right: 6px; }
+.p-lacre-plans .tc-ticks { margin-bottom: 18px; }
+.p-lacre-bought { display: grid; gap: 12px; max-width: 760px; margin: 0 auto clamp(28px, 3vw, 44px); }
+.p-lacre-bought[hidden] { display: none; }
+.p-lacre-key { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.p-lacre-key code { font-family: var(--f-mono); font-size: clamp(1rem, .8rem + .8vw, 1.35rem); letter-spacing: .04em; padding: 10px 14px; border-radius: var(--r-md, 12px); box-shadow: inset 0 0 0 1px var(--line); user-select: all; }
+.p-lacre-muted { color: var(--fg-2); }
+.p-lacre-soon { opacity: .55; pointer-events: none; }
+
+@media (max-width: 760px) {
+  .p-lacre-tools { grid-template-columns: 1fr; }
+}
+.p-lacre-cat > .tc-mono { display: flex; align-items: center; gap: 8px; }
