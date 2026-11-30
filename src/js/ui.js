@@ -325,7 +325,10 @@ function initAppDownloads() {
           (Array.isArray(data.files) ? data.files : []).forEach((f) => { if (f && f.url && links[f.platform]) by[f.platform] = f; });
           Object.keys(links).forEach((p) => { const a = links[p], f = by[p]; if (!a) return; a.hidden = !f; if (f) a.href = f.url; });
           const plat = appdlPlatform(), mine = plat && by[plat];
-          msg.textContent = mine ? 'Compra comprobada. Empieza la descarga de ' + mine.name + '. ¿Quieres el otro sistema?' : 'Compra comprobada. Elige tu sistema:';
+          const only = Object.keys(by).length === 1;
+          msg.textContent = mine
+            ? 'Compra comprobada. Empieza la descarga de ' + mine.name + '.' + (only ? '' : ' ¿Quieres el otro sistema?')
+            : only ? 'Compra comprobada. Ya puedes descargarlo:' : 'Compra comprobada. Elige tu sistema:';
           if (exp) exp.hidden = false;
           done.hidden = false;
           const ttl = (typeof data.expiresIn === 'number' && data.expiresIn > 0 ? data.expiresIn : 600) * 1000 - 5000;
@@ -334,6 +337,68 @@ function initAppDownloads() {
         })
         .catch(() => { busy(false); showErr('No hay conexión con el servidor. Prueba en un momento.'); });
     });
+  });
+}
+
+/* Vuelta de Stripe (?compra=cs_…) en las páginas de apps de pago único (Purus, Ordo, Custos).
+   <div data-buy="<app>" data-claim="<url tienda-claim?app=…>" data-download="<url tienda-download?app=…>" hidden>
+   Muestra la clave en cuanto Stripe avisa del pago y los enlaces de descarga de esa compra; lo guarda en este
+   navegador para que no se pierda al recargar. */
+function initAppBuy() {
+  $$('[data-buy]').forEach((box) => {
+    const app = box.getAttribute('data-buy'), claim = box.getAttribute('data-claim'), dl = box.getAttribute('data-download');
+    const name = box.getAttribute('data-buy-name') || app;
+    if (!app || !claim || !dl) return;
+    const store = app + ':compra';
+    const q = new URLSearchParams(window.location.search).get('compra');
+    let saved = null;
+    try { saved = JSON.parse(localStorage.getItem(store) || 'null'); } catch (e) { /* sin almacenamiento */ }
+    const session = q && /^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(q) ? q : saved && saved.session;
+    if (!session) return;
+    const wait = $('[data-buy-wait]', box), ready = $('[data-buy-ready]', box), err = $('[data-buy-err]', box);
+    const files = $('[data-buy-files]', box), keyEl = $('[data-buy-key]', box), mailEl = $('[data-buy-email]', box);
+    const copy = $('[data-buy-copy]', box);
+    if (!wait || !ready || !err || !files || !keyEl) return;
+    box.hidden = false;
+    const focus = () => { if (q) box.scrollIntoView({ block: 'center', behavior: 'smooth' }); };
+    setTimeout(focus, 600);
+    const post = (url, body) => fetch(url, {
+      method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body),
+      credentials: 'omit', cache: 'no-store', referrerPolicy: 'no-referrer'
+    }).then((r) => r.json().catch(() => ({})));
+    const show = (d) => {
+      keyEl.textContent = d.key;
+      if (mailEl) mailEl.textContent = d.email || 'el de tu recibo de Stripe';
+      wait.hidden = true; ready.hidden = false;
+      focus();
+      try { localStorage.setItem(store, JSON.stringify({ session, key: d.key, email: d.email })); } catch (e) { /* sin almacenamiento */ }
+      post(dl, { session }).then((r) => {
+        if (!r || !r.ok) return;
+        files.textContent = '';
+        (r.files || []).forEach((f) => {
+          const a = document.createElement('a');
+          a.className = 'tc-btn tc-btn--primary'; a.href = f.url; a.rel = 'noopener noreferrer';
+          const win = f.platform === 'windows';
+          a.innerHTML = '<span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-' + (win ? 'windows' : 'apple') + '"/></svg> </span>';
+          a.firstChild.appendChild(document.createTextNode('Descargar ' + name + ' para ' + (win ? 'Windows' : 'macOS')));
+          files.appendChild(a);
+        });
+      });
+    };
+    if (copy) copy.addEventListener('click', () => {
+      const label = $('span span', copy);
+      if (navigator.clipboard && label) navigator.clipboard.writeText(keyEl.textContent).then(() => {
+        label.textContent = 'Copiada'; setTimeout(() => { label.textContent = 'Copiar'; }, 2000);
+      });
+    });
+    let tries = 0;
+    const poll = () => post(claim, { session }).then((d) => {
+      if (d && d.ready && d.key) { show(d); return; }
+      if (++tries < 40) { setTimeout(poll, 2500); return; }
+      wait.hidden = true; err.hidden = false;
+      err.textContent = 'No hemos podido confirmar el pago todavía. Si te han cobrado, escríbenos a info@trustcore.es con tu recibo de Stripe y te enviamos la clave.';
+    }, () => { if (++tries < 40) setTimeout(poll, 2500); });
+    poll();
   });
 }
 
@@ -579,6 +644,7 @@ export function initUI() {
   initBilling();
   initDownloads();
   initAppDownloads();
+  initAppBuy();
   initBelt();
   initSimFactura();
   initSimFichaje();

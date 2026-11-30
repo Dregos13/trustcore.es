@@ -49,6 +49,11 @@ const PRODUCTS = [
     { name: 'Nido', href: '/productos/nido', icon: 'home', desc: 'Buscador privado de vivienda', tag: 'Escritorio' },
     { name: 'Lacre', href: '/productos/lacre', icon: 'doc', desc: 'Editor de PDF sin nube', tag: 'Escritorio' },
   ]},
+  { label: 'Para tu Windows', items: [
+    { name: 'Purus', href: '/productos/purus', icon: 'cpu', desc: 'Drivers NVIDIA limpios y modo juego', tag: 'Windows' },
+    { name: 'Ordo', href: '/productos/ordo', icon: 'layers', desc: 'Ordena y encuentra tus ficheros', tag: 'Windows' },
+    { name: 'Custos', href: '/productos/custos', icon: 'shield', desc: 'El guardián de tu Windows', tag: 'Windows' },
+  ]},
 ];
 const ALL_PRODUCTS = { label: 'Ver todos los productos', href: '/productos' };
 
