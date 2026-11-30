@@ -129,7 +129,7 @@ ${LEGAL.map(([t, h]) => `          <li><a href="${h}">${t}</a></li>`).join('\n')
     </div>
 
     <div class="tc-foot__base">
-      <span>© 2026 TrustCore · Ceuta, España</span>
+      <span>© 2026 TrustCore · MOHAMED AZUMIK RAMI · NIF 46154066N · Ceuta, España</span>
       <span>Hecho en Ceuta · Cloud europeo · RGPD</span>
     </div>
     <p class="tc-foot__word" aria-hidden="true">TrustCore</p>
