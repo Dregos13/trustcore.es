@@ -56,76 +56,100 @@
     }
     </script>
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
     {
-      "@context": "https://schema.org",
-      "@type": "FAQPage",
-      "mainEntity": [
-        {
-          "@type": "Question",
-          "name": "¿Cuánto dinero me puede prestar el banco?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Depende de tus ingresos, tus deudas y del valor de la vivienda. Como referencia, lo habitual es financiar hasta el 80 % del menor entre el precio de compraventa y la tasación, y que la cuota no pase del 30–35 % de tus ingresos netos mensuales. El simulador te avisa cuando superas el 80 % de financiación o el 35 % de tasa de esfuerzo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué porcentaje de financiación es lo normal?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "El 80 % del valor de tasación o compraventa es el estándar del mercado. Algunos bancos llegan al 90 % o más con un perfil muy sólido o con garantías adicionales, pero es la excepción y suele encarecer las condiciones. Con el 80 % tendrás que aportar el 20 % restante de tu bolsillo más los gastos de la compra."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué es la tasa de esfuerzo y cuál es la recomendable?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Es el porcentaje de tus ingresos netos mensuales que se va en la cuota de la hipoteca. Por debajo del 30 % se considera cómoda, entre el 30 % y el 35 % es el límite habitual y por encima del 35 % el banco suele ver demasiado riesgo, y a ti te quedará poco margen para imprevistos. Si indicas tus ingresos, el simulador la calcula en verde, ámbar o rojo."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Hipoteca fija, variable o mixta?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En la fija la cuota no cambia nunca: pagas más estabilidad. En la variable el tipo es el Euríbor más un diferencial y la cuota se revisa, normalmente cada año: puede bajar o subir. La mixta combina unos años a tipo fijo y el resto a variable. Aquí simulamos la parte variable con el Euríbor constante, así que es una foto de hoy, no una predicción."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Qué gastos tiene comprar una vivienda además del precio?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "En una vivienda usada pagas el Impuesto de Transmisiones Patrimoniales (ITP), que depende de la comunidad autónoma y suele estar entre el 4 % y el 10 %. En una vivienda nueva pagas IVA (10 %, IGIC del 3 % en Canarias, IPSI del 0,5 % en Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados. A eso suma notaría, registro y gestoría de la compra, en torno al 1 % del precio, y la tasación, unos 400 €."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Quién paga los gastos de la hipoteca desde la Ley 5/2019?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "Desde la Ley 5/2019 reguladora de los contratos de crédito inmobiliario, el banco paga la notaría, el registro, la gestoría y el impuesto de actos jurídicos documentados de la constitución de la hipoteca. Tú pagas la tasación y las copias de la escritura que pidas. Los gastos de la compraventa (impuesto de la vivienda, notaría y registro de la compra) siguen siendo del comprador."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿El resultado del simulador es vinculante?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Es una estimación orientativa que no constituye una oferta vinculante ni asesoramiento financiero. El banco calculará tu cuota con su propio tipo, vinculaciones (seguros, nómina) y comisiones, y los impuestos reales pueden variar por bonificaciones o situación personal. Pide siempre la ficha de información precontractual (FEIN) a cada banco."
-          }
-        },
-        {
-          "@type": "Question",
-          "name": "¿Guardáis los datos que introduzco?",
-          "acceptedAnswer": {
-            "@type": "Answer",
-            "text": "No. Todo el cálculo se hace en tu navegador y no se envía ningún dato a ningún servidor. El enlace que puedes copiar guarda solo los parámetros de la simulación en la dirección de la página, sin tus ingresos, y no los vemos."
-          }
-        }
-      ]
+      "@type": "Question",
+      "name": "¿Cuánto dinero me puede prestar el banco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de tus ingresos, tus deudas, tu edad y el valor de la vivienda. Los bancos suelen financiar hasta el 80 % del menor entre el precio de compraventa y la tasación, aceptan que la cuota más tus otras deudas no pase del 35 % de tus ingresos netos (como mucho el 40 %) y piden que tu edad más el plazo no supere los 75 años. Con tus ingresos, el simulador calcula la hipoteca máxima y el precio de vivienda que puedes permitirte."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Pago menos impuestos al comprar si soy joven?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Depende de tu comunidad. Hay tipos reducidos de ITP para jóvenes en Andalucía (3,5 % hasta 34 años y viviendas de hasta 150.000 €), Castilla-La Mancha (3 % hasta 35 años, primera vivienda de hasta 240.000 €), Galicia (3 %), Murcia (3 % hasta 40 años con límite de renta), Cataluña (5 % con renta de hasta 36.000 €), Cantabria, Asturias, Castilla y León, Extremadura, La Rioja o Valencia, y Baleares deja exenta la primera vivienda a menores de 30. Madrid no tiene tipo joven general: aplica el 6 %, o un 5,4 % si la vivienda habitual no pasa de 250.000 €. El simulador aplica el tipo que te corresponde con tu edad y tu renta."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es el aval ICO para jóvenes?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es una línea del Estado, vigente hasta el 31 de diciembre de 2027, que avala hasta el 20 % del préstamo (25 % si la vivienda tiene buena eficiencia energética) para que el banco pueda financiar hasta el 100 % del precio. Es para la primera vivienda habitual de menores de 36 años o familias con menores, con un patrimonio de hasta 150.000 € y una renta bruta de entre 37.800 € y 63.000 € por comprador según la provincia. La concede tu banco si está adherido."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hasta qué edad puedo pedir una hipoteca?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No hay una edad máxima legal, pero la mayoría de bancos exige que la hipoteca termine antes de que cumplas 75 años (algunos, 70). Si tienes 45 años, tu plazo máximo sería de unos 30 años. El simulador te avisa si te pasas y te dice el plazo máximo para tu edad."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué porcentaje de financiación es lo normal?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "El 80 % del valor de tasación o compraventa es el estándar del mercado. Algunos bancos llegan al 90 % o más con un perfil muy sólido o con garantías adicionales, pero es la excepción y suele encarecer las condiciones. Con el 80 % tendrás que aportar el 20 % restante de tu bolsillo más los gastos de la compra."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué es la tasa de esfuerzo y cuál es la recomendable?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Es el porcentaje de tus ingresos netos mensuales que se va en la cuota de la hipoteca. Por debajo del 30 % se considera cómoda, entre el 30 % y el 35 % es el límite habitual y por encima del 35 % el banco suele ver demasiado riesgo, y a ti te quedará poco margen para imprevistos. Si indicas tus ingresos, el simulador la calcula en verde, ámbar o rojo."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hipoteca fija, variable o mixta?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En la fija la cuota no cambia nunca: pagas más estabilidad. En la variable el tipo es el Euríbor más un diferencial y la cuota se revisa, normalmente cada año: puede bajar o subir. La mixta combina unos años a tipo fijo y el resto a variable. Aquí simulamos la parte variable con el Euríbor constante, así que es una foto de hoy, no una predicción."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Qué gastos tiene comprar una vivienda además del precio?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "En una vivienda usada pagas el Impuesto de Transmisiones Patrimoniales (ITP): el tipo general va del 4 % del País Vasco al 10 % o más de Cataluña, pero casi todas las comunidades tienen tipos reducidos para jóvenes, primera vivienda, familia numerosa o discapacidad, con límites de edad, precio y renta. En una vivienda nueva pagas IVA (10 %; IGIC en Canarias, IPSI en Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados, que también tiene tipos reducidos. A eso suma notaría, registro y gestoría de la compra, en torno al 1 % del precio, y la tasación, unos 400 €."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Quién paga los gastos de la hipoteca desde la Ley 5/2019?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Desde la Ley 5/2019 reguladora de los contratos de crédito inmobiliario, el banco paga la notaría, el registro, la gestoría y el impuesto de actos jurídicos documentados de la constitución de la hipoteca. Tú pagas la tasación y las copias de la escritura que pidas. Los gastos de la compraventa (impuesto de la vivienda, notaría y registro de la compra) siguen siendo del comprador."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿El resultado del simulador es vinculante?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Es una estimación orientativa que no constituye una oferta vinculante ni asesoramiento financiero. El banco calculará tu cuota con su propio tipo, vinculaciones (seguros, nómina) y comisiones, y los impuestos reales pueden variar por bonificaciones o situación personal. Pide siempre la ficha de información precontractual (FEIN) a cada banco."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Guardáis los datos que introduzco?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Todo el cálculo se hace en tu navegador y no se envía ningún dato a ningún servidor. El enlace que puedes copiar guarda solo los parámetros de la simulación en la dirección de la página, sin tus ingresos, y no los vemos."
+      }
     }
+  ]
+}
     </script>
     <script type="application/ld+json">
     {
@@ -156,7 +180,7 @@
 
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-    <link rel="stylesheet" href="/assets/css/site.03c6656a.min.css">
+    <link rel="stylesheet" href="/assets/css/site.c5ad1d27.min.css">
     <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
@@ -334,25 +358,25 @@
                 <div class="tc-field">
                   <label for="hip-c">Comunidad autónoma</label>
                   <select class="tc-select" id="hip-c" data-k="c">
-                    <option value="and" data-itp="7" data-tax="10" data-taxn="IVA">Andalucía</option>
-                    <option value="ara" data-itp="8" data-tax="10" data-taxn="IVA">Aragón</option>
-                    <option value="ast" data-itp="8" data-tax="10" data-taxn="IVA">Asturias</option>
-                    <option value="bal" data-itp="8" data-tax="10" data-taxn="IVA">Baleares</option>
-                    <option value="can" data-itp="6.5" data-tax="3" data-taxn="IGIC">Canarias</option>
-                    <option value="cant" data-itp="9" data-tax="10" data-taxn="IVA">Cantabria</option>
-                    <option value="cyl" data-itp="8" data-tax="10" data-taxn="IVA">Castilla y León</option>
-                    <option value="clm" data-itp="9" data-tax="10" data-taxn="IVA">Castilla-La Mancha</option>
-                    <option value="cat" data-itp="10" data-tax="10" data-taxn="IVA">Cataluña</option>
-                    <option value="val" data-itp="10" data-tax="10" data-taxn="IVA">C. Valenciana</option>
-                    <option value="ext" data-itp="8" data-tax="10" data-taxn="IVA">Extremadura</option>
-                    <option value="gal" data-itp="8" data-tax="10" data-taxn="IVA">Galicia</option>
-                    <option value="mad" data-itp="6" data-tax="10" data-taxn="IVA">Madrid</option>
-                    <option value="mur" data-itp="7.75" data-tax="10" data-taxn="IVA">Murcia</option>
-                    <option value="nav" data-itp="6" data-tax="10" data-taxn="IVA">Navarra</option>
-                    <option value="pv" data-itp="4" data-tax="10" data-taxn="IVA">País Vasco</option>
-                    <option value="rio" data-itp="7" data-tax="10" data-taxn="IVA">La Rioja</option>
-                    <option value="ceu" data-itp="6" data-tax="0.5" data-taxn="IPSI">Ceuta</option>
-                    <option value="mel" data-itp="6" data-tax="0.5" data-taxn="IPSI">Melilla</option>
+                    <option value="and">Andalucía</option>
+                    <option value="ara">Aragón</option>
+                    <option value="ast">Asturias</option>
+                    <option value="bal">Baleares</option>
+                    <option value="can">Canarias</option>
+                    <option value="cant">Cantabria</option>
+                    <option value="cyl">Castilla y León</option>
+                    <option value="clm">Castilla-La Mancha</option>
+                    <option value="cat">Cataluña</option>
+                    <option value="val">C. Valenciana</option>
+                    <option value="ext">Extremadura</option>
+                    <option value="gal">Galicia</option>
+                    <option value="mad">Madrid</option>
+                    <option value="mur">Murcia</option>
+                    <option value="nav">Navarra</option>
+                    <option value="pv">País Vasco</option>
+                    <option value="rio">La Rioja</option>
+                    <option value="ceu">Ceuta</option>
+                    <option value="mel">Melilla</option>
                   </select>
                 </div>
                 <div class="tc-field">
@@ -399,7 +423,7 @@
                   <p class="tc-field__err" id="err-d" data-err="d" role="alert"></p>
                 </div>
               </div>
-              <p class="tc-field__hint p-hip-hint" data-for="vm">El Euríbor es editable: pon el valor del Euríbor a 12 meses que quieras simular. El 2,25 % es un valor de partida de ejemplo.</p>
+              <p class="tc-field__hint p-hip-hint" data-for="vm">Partimos del último Euríbor a 12 meses publicado por el Banco de España: 3,239 % (octubre de 2026). Cámbialo para simular otros escenarios.</p>
               <div class="tc-field p-hip-fx" data-for="m">
                 <label for="hip-k">Años a tipo fijo</label>
                 <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-k" type="number" inputmode="numeric" min="1" max="39" step="1" data-k="k" aria-describedby="err-k" autocomplete="off"><span aria-hidden="true">años</span></div>
@@ -409,13 +433,56 @@
             </fieldset>
 
             <fieldset class="p-hip-group">
-              <legend class="tc-mono">3 · Tus ingresos (opcional)</legend>
+              <legend class="tc-mono">3 · Tu perfil</legend>
+              <div class="p-hip-row">
+                <div class="tc-field">
+                  <label for="hip-ed">Edad <small class="p-hip-lsm">del comprador de más edad</small></label>
+                  <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-ed" type="number" inputmode="numeric" min="18" max="75" step="1" data-k="ed" aria-describedby="err-ed" autocomplete="off"><span aria-hidden="true">años</span></div>
+                  <p class="tc-field__err" id="err-ed" data-err="ed" role="alert"></p>
+                </div>
+                <div class="tc-field">
+                  <span class="tc-label" id="lbl-ti">Compradores</span>
+                  <div class="p-hip-seg" role="radiogroup" aria-labelledby="lbl-ti">
+                    <label><input type="radio" name="ti" value="1" data-k="ti" checked><span>Solo yo</span></label>
+                    <label><input type="radio" name="ti" value="2" data-k="ti"><span>Dos</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="p-hip-row">
+                <div class="tc-field">
+                  <span class="tc-label" id="lbl-pv">¿Primera vivienda?</span>
+                  <div class="p-hip-seg" role="radiogroup" aria-labelledby="lbl-pv">
+                    <label><input type="radio" name="pv" value="1" data-k="pv" checked><span>Sí</span></label>
+                    <label><input type="radio" name="pv" value="0" data-k="pv"><span>No</span></label>
+                  </div>
+                </div>
+                <div class="tc-field">
+                  <label for="hip-sp">Situación especial</label>
+                  <select class="tc-select" id="hip-sp" data-k="sp">
+                    <option value="">Ninguna</option>
+                    <option value="fn">Familia numerosa</option>
+                    <option value="disc">Discapacidad (≥ 65 %)</option>
+                  </select>
+                </div>
+              </div>
               <div class="tc-field">
-                <label for="hip-i">Ingresos netos mensuales</label>
-                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-i" type="number" inputmode="decimal" min="0" step="50" data-k="i" aria-describedby="err-i hint-i" autocomplete="off" placeholder="Para la tasa de esfuerzo"><span aria-hidden="true">€</span></div>
-                <p class="tc-field__hint" id="hint-i">No se guarda ni va en el enlace que compartes.</p>
+                <label for="hip-i">Ingresos netos al mes <small class="p-hip-lsm">de todos los compradores</small></label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-i" type="number" inputmode="decimal" min="0" step="50" data-k="i" aria-describedby="err-i" autocomplete="off" placeholder="Ej. 2.400"><span aria-hidden="true">€</span></div>
                 <p class="tc-field__err" id="err-i" data-err="i" role="alert"></p>
               </div>
+              <div class="p-hip-row">
+                <div class="tc-field">
+                  <label for="hip-dd">Otras deudas al mes <small class="p-hip-lsm">coche, préstamos…</small></label>
+                  <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-dd" type="number" inputmode="decimal" min="0" step="10" data-k="dd" aria-describedby="err-dd" autocomplete="off" placeholder="0"><span aria-hidden="true">€</span></div>
+                  <p class="tc-field__err" id="err-dd" data-err="dd" role="alert"></p>
+                </div>
+                <div class="tc-field">
+                  <label for="hip-rb">Renta bruta al año <small class="p-hip-lsm">por comprador</small></label>
+                  <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-rb" type="number" inputmode="decimal" min="0" step="500" data-k="rb" aria-describedby="err-rb" autocomplete="off" placeholder="Opcional"><span aria-hidden="true">€</span></div>
+                  <p class="tc-field__err" id="err-rb" data-err="rb" role="alert"></p>
+                </div>
+              </div>
+              <p class="tc-field__hint p-hip-hint">Con tu edad y tu renta aplicamos los tipos reducidos de tu comunidad (jóvenes, primera vivienda, familia numerosa) y comprobamos el aval ICO. Edad, ingresos, deudas y renta no se guardan ni van en el enlace que compartes.</p>
             </fieldset>
 
             <div class="p-hip-actions">
@@ -456,6 +523,17 @@
               <p class="p-hip-small" data-o="eff-need"></p>
             </div>
 
+            <div class="p-hip-prof" id="hip-prof">
+              <p class="p-hip-verdict" id="hip-verdict" data-state="none"><span class="tc-mono">Viabilidad</span><b data-o="via">—</b></p>
+              <dl class="p-hip-stats p-hip-stats--sm">
+                <div><dt>Acabas de pagar con</dt><dd data-o="endage">—</dd></div>
+                <div><dt>Plazo máximo por edad</dt><dd data-o="maxy">—</dd></div>
+                <div><dt>Hipoteca máxima</dt><dd data-o="maxloan">—</dd></div>
+                <div><dt>Vivienda máxima</dt><dd data-o="maxprice">—</dd></div>
+              </dl>
+              <p class="p-hip-small" data-o="prof-note"></p>
+            </div>
+
             <div class="p-hip-alerts" id="hip-alerts"></div>
 
             <div class="p-hip-actions">
@@ -470,13 +548,14 @@
             <h3 class="tc-display tc-h4" id="hip-gx-t">¿Cuánto ahorro necesitas de verdad?</h3>
             <dl class="p-hip-ledger">
               <div><dt>Entrada</dt><dd data-o="entrada">—</dd></div>
-              <div><dt><span data-o="imp-l">ITP</span> <small>impuesto de la vivienda, <span data-o="ccaa"></span></small></dt><dd data-o="imp">—</dd></div>
+              <div><dt><span data-o="imp-l">ITP</span> <small><span data-o="ccaa"></span> · <span data-o="imp-why"></span></small></dt><dd data-o="imp">—</dd></div>
               <div><dt>Notaría, registro y gestoría de la compra <small>≈ 1 % del precio</small></dt><dd data-o="not">—</dd></div>
               <div><dt>Tasación <small>la paga el comprador</small></dt><dd data-o="tas">—</dd></div>
               <div class="is-free"><dt>Gastos de constitución de la hipoteca <small>los paga el banco desde la Ley 5/2019</small></dt><dd>0 €</dd></div>
               <div class="is-total"><dt>Ahorro necesario <small data-o="need-pct"></small></dt><dd data-o="need2">—</dd></div>
             </dl>
-            <p class="p-hip-small">Gastos de compra sin la entrada: <b class="tc-num" data-o="gtotal">—</b>. Impuestos orientativos y generales por comunidad, sin bonificaciones ni tipos reducidos. En vivienda nueva se usa IVA del 10 % (IGIC 3 % en Canarias, IPSI 0,5 % en Ceuta y Melilla) más AJD orientativo del 1,5 %, que varía según la comunidad.</p>
+            <ul class="p-hip-reqs" id="hip-reqs"></ul>
+            <p class="p-hip-small">Gastos de compra sin la entrada: <b class="tc-num" data-o="gtotal">—</b>. Impuestos de vivienda habitual según la normativa de cada comunidad vigente en noviembre de 2026, incluidos los tipos reducidos que encajan con tu perfil. Son orientativos: cada reducción tiene requisitos (empadronarte, plazos, superficie, patrimonio) que debes confirmar en tu Hacienda autonómica.</p>
           </section>
         </div>
 
@@ -595,7 +674,19 @@
           <div class="tc-acc" data-stagger style="--step:70ms">
             <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Cuánto dinero me puede prestar el banco?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
-              <div class="tc-acc__a"><p>Depende de tus ingresos, tus deudas y del valor de la vivienda. Como referencia, lo habitual es financiar hasta el 80 % del menor entre el precio de compraventa y la tasación, y que la cuota no pase del 30–35 % de tus ingresos netos mensuales. El simulador te avisa cuando superas el 80 % de financiación o el 35 % de tasa de esfuerzo.</p></div>
+              <div class="tc-acc__a"><p>Depende de tus ingresos, tus deudas, tu edad y el valor de la vivienda. Los bancos suelen financiar hasta el 80 % del menor entre el precio de compraventa y la tasación, aceptan que la cuota más tus otras deudas no pase del 35 % de tus ingresos netos (como mucho el 40 %) y piden que tu edad más el plazo no supere los 75 años. Con tus ingresos, el simulador calcula la hipoteca máxima y el precio de vivienda que puedes permitirte.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Pago menos impuestos al comprar si soy joven?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>Depende de tu comunidad. Hay tipos reducidos de ITP para jóvenes en Andalucía (3,5 % hasta 34 años y viviendas de hasta 150.000 €), Castilla-La Mancha (3 % hasta 35 años, primera vivienda de hasta 240.000 €), Galicia (3 %), Murcia (3 % hasta 40 años con límite de renta), Cataluña (5 % con renta de hasta 36.000 €), Cantabria, Asturias, Castilla y León, Extremadura, La Rioja o Valencia, y Baleares deja exenta la primera vivienda a menores de 30. Madrid no tiene tipo joven general: aplica el 6 %, o un 5,4 % si la vivienda habitual no pasa de 250.000 €. El simulador aplica el tipo que te corresponde con tu edad y tu renta.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Qué es el aval ICO para jóvenes?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>Es una línea del Estado, vigente hasta el 31 de diciembre de 2027, que avala hasta el 20 % del préstamo (25 % si la vivienda tiene buena eficiencia energética) para que el banco pueda financiar hasta el 100 % del precio. Es para la primera vivienda habitual de menores de 36 años o familias con menores, con un patrimonio de hasta 150.000 € y una renta bruta de entre 37.800 € y 63.000 € por comprador según la provincia. La concede tu banco si está adherido.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Hasta qué edad puedo pedir una hipoteca?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>No hay una edad máxima legal, pero la mayoría de bancos exige que la hipoteca termine antes de que cumplas 75 años (algunos, 70). Si tienes 45 años, tu plazo máximo sería de unos 30 años. El simulador te avisa si te pasas y te dice el plazo máximo para tu edad.</p></div>
             </details>
             <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Qué porcentaje de financiación es lo normal?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
@@ -611,7 +702,7 @@
             </details>
             <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Qué gastos tiene comprar una vivienda además del precio?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
-              <div class="tc-acc__a"><p>En una vivienda usada pagas el Impuesto de Transmisiones Patrimoniales (ITP), que depende de la comunidad autónoma y suele estar entre el 4 % y el 10 %. En una vivienda nueva pagas IVA (10 %, IGIC del 3 % en Canarias, IPSI del 0,5 % en Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados. A eso suma notaría, registro y gestoría de la compra, en torno al 1 % del precio, y la tasación, unos 400 €.</p></div>
+              <div class="tc-acc__a"><p>En una vivienda usada pagas el Impuesto de Transmisiones Patrimoniales (ITP): el tipo general va del 4 % del País Vasco al 10 % o más de Cataluña, pero casi todas las comunidades tienen tipos reducidos para jóvenes, primera vivienda, familia numerosa o discapacidad, con límites de edad, precio y renta. En una vivienda nueva pagas IVA (10 %; IGIC en Canarias, IPSI en Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados, que también tiene tipos reducidos. A eso suma notaría, registro y gestoría de la compra, en torno al 1 % del precio, y la tasación, unos 400 €.</p></div>
             </details>
             <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Quién paga los gastos de la hipoteca desde la Ley 5/2019?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
@@ -769,7 +860,120 @@
 (function () {
   'use strict';
   /* ===== Cálculo (puro, sin DOM) ===== */
-  var AJD_NUEVA = 1.5, NOTARIA_PCT = 1, TASACION = 400;
+  var NOTARIA_PCT = 1, TASACION = 400, INF = 1e15;
+
+  /* Impuestos de compra de vivienda habitual por comunidad (normativa vigente a 30-nov-2026; orientativo).
+     b: tipo general (número) o tramos marginales [[hasta, tipo], …].
+     red: tipos reducidos. q: joven | fn (familia numerosa) | disc (discapacidad) | vh (vivienda habitual) | prim (primera vivienda).
+     age: edad máxima incluida · max: valor máximo · renta / rentaC: base imponible máxima individual / conjunta · first: exige primera vivienda.
+     Fuentes: Hacienda, «Tributación Autonómica. Medidas 2026» (cap. II y IV), textos consolidados del BOE y leyes autonómicas 2026. */
+  var TAX = {
+    and: { n: 'Andalucía', itp: { b: 7, red: [{ r: 3.5, q: 'joven', age: 34, max: 150000 }, { r: 6, q: 'vh', max: 150000 }, { r: 3.5, q: 'fn', max: 250000 }, { r: 3.5, q: 'disc', max: 250000 }] },
+           ajd: { b: 1.2, red: [{ r: 0.3, q: 'joven', age: 34, max: 150000 }, { r: 1, q: 'vh', max: 150000 }, { r: 0.1, q: 'fn', max: 250000 }, { r: 0.1, q: 'disc', max: 250000 }] } },
+    ara: { n: 'Aragón', itp: { b: [[400000, 8], [750000, 9], [INF, 10]], red: [{ r: 7, q: 'joven', age: 34, max: 100000 }, { r: 7, q: 'disc', max: 100000 }] },
+           ajd: { b: 1.5, red: [{ r: 1.05, q: 'joven', age: 34, max: 100000 }, { r: 1.05, q: 'disc', max: 100000 }, { r: 0.6, q: 'fn' }] } },
+    ast: { n: 'Asturias', itp: { b: [[300000, 8], [500000, 9], [INF, 10]], red: [{ r: 4, q: 'joven', age: 35, max: 150000 }, { r: 6, q: 'joven', age: 35 }, { r: 4, q: 'fn', max: 150000 }, { r: 6, q: 'fn' }] },
+           ajd: { b: 1.2 } },
+    bal: { n: 'Baleares', itp: { b: [[400000, 8], [600000, 9], [1000000, 10], [2000000, 12], [INF, 13]], red: [{ r: 0, q: 'joven', age: 29, first: true, max: 270151.2, renta: 52800, rentaC: 84480 }, { r: 0, q: 'disc', first: true, max: 270151.2, renta: 52800, rentaC: 84480 }, { r: 2, q: 'joven', age: 35, first: true }, { r: 2, q: 'fn' }, { r: 2, q: 'disc' }, { r: 4, q: 'vh', max: 331859.7 }] },
+           ajd: { b: 1.5, red: [{ r: 0, q: 'joven', age: 29, first: true, max: 270151.2, renta: 52800, rentaC: 84480 }, { r: 0.5, q: 'joven', age: 35 }, { r: 0.5, q: 'fn' }, { r: 0.5, q: 'disc' }, { r: 1, q: 'prim', max: 270151.2 }] } },
+    can: { n: 'Canarias', itp: { b: 6.5, red: [{ r: 4, q: 'joven', age: 40, first: true, renta: 46455 }, { r: 1, q: 'fn', renta: 46455 }, { r: 1, q: 'disc', renta: 46455 }, { r: 5, q: 'vh', max: 200000 }] },
+           ajd: { b: 1, red: [{ r: 0.4, q: 'joven', age: 34 }, { r: 0.4, q: 'fn' }, { r: 0.4, q: 'disc' }] } },
+    cant: { n: 'Cantabria', itp: { b: 9, red: [{ r: 4, q: 'joven', age: 39 }, { r: 4, q: 'fn' }, { r: 3, q: 'disc' }, { r: 7, q: 'vh', max: 300000 }] },
+            ajd: { b: 1.5, red: [{ r: 0.1, q: 'joven', age: 39, max: 300000 }, { r: 0.1, q: 'fn', max: 300000 }, { r: 0.05, q: 'disc', max: 300000 }, { r: 1, q: 'vh', max: 300000 }] } },
+    cyl: { n: 'Castilla y León', itp: { b: [[250000, 8], [INF, 10]], red: [{ r: 4, q: 'joven', age: 35, first: true, renta: 31500 }, { r: 4, q: 'fn', renta: 37800 }, { r: 4, q: 'disc' }] },
+           ajd: { b: 1.5, red: [{ r: 0.5, q: 'joven', age: 35, first: true, renta: 31500 }, { r: 0.5, q: 'fn', renta: 37800 }, { r: 0.5, q: 'disc' }] } },
+    clm: { n: 'Castilla-La Mancha', itp: { b: 9, red: [{ r: 3, q: 'joven', age: 35, first: true, max: 240000 }, { r: 5, q: 'fn', first: true, max: 240000 }, { r: 5, q: 'disc', first: true, max: 240000 }, { r: 6, q: 'prim', max: 240000 }] },
+           ajd: { b: 1.5, red: [{ r: 0.25, q: 'joven', age: 35, first: true, max: 240000 }, { r: 0.5, q: 'fn', first: true, max: 240000 }, { r: 0.5, q: 'disc', first: true, max: 240000 }, { r: 0.75, q: 'prim', max: 240000 }] } },
+    cat: { n: 'Cataluña', itp: { b: [[600000, 10], [900000, 11], [1500000, 12], [INF, 13]], red: [{ r: 5, q: 'joven', age: 35, renta: 36000 }, { r: 5, q: 'fn', renta: 36000 }, { r: 5, q: 'disc', renta: 36000 }] },
+           ajd: { b: 1.5, red: [{ r: 0, q: 'joven', age: 35, renta: 36000 }] } },
+    val: { n: 'C. Valenciana', itp: { b: [[1000000, 9], [INF, 11]], red: [{ r: 6, q: 'joven', age: 34, first: true, max: 180000, renta: 30000, rentaC: 47000 }, { r: 8, q: 'joven', age: 34, first: true, renta: 30000, rentaC: 47000 }, { r: 3, q: 'fn', max: 180000, renta: 30000, rentaC: 47000 }, { r: 4, q: 'fn', renta: 30000, rentaC: 47000 }, { r: 3, q: 'disc', max: 180000 }, { r: 4, q: 'disc' }] },
+           ajd: { b: 1.4, red: [{ r: 0.1, q: 'vh' }] } },
+    ext: { n: 'Extremadura', itp: { b: [[360000, 8], [600000, 10], [INF, 11]], red: [{ r: 4, q: 'joven', age: 35, max: 200000, renta: 30000, rentaC: 55000 }, { r: 4, q: 'fn' }, { r: 4, q: 'disc' }, { r: 7, q: 'vh', max: 200000, renta: 30000, rentaC: 55000 }] },
+           ajd: { b: 1.5, red: [{ r: 0.5, q: 'vh', max: 200000, renta: 30000, rentaC: 55000 }] } },
+    gal: { n: 'Galicia', itp: { b: 8, red: [{ r: 3, q: 'joven', age: 35, max: 240000 }, { r: 3, q: 'fn', max: 400000 }, { r: 3, q: 'disc' }, { r: 7, q: 'vh', max: 240000 }] },
+           ajd: { b: 1.5, red: [{ r: 0.5, q: 'joven', age: 35, max: 240000 }, { r: 0.5, q: 'fn' }, { r: 0.5, q: 'disc' }, { r: 1, q: 'vh', max: 240000 }] } },
+    mad: { n: 'Madrid', itp: { b: 6, red: [{ r: 4, q: 'fn' }, { r: 5.4, q: 'vh', max: 250000 }] },
+           ajd: { b: 0.75, red: [{ r: 0.0375, q: 'fn' }, { r: 0.4, q: 'vh', max: 120000 }, { r: 0.5, q: 'vh', max: 180000 }] },
+           note: 'Madrid no tiene tipo reducido general para jóvenes (solo en municipios de menos de 2.500 habitantes)' },
+    mur: { n: 'Murcia', itp: { b: 7.75, red: [{ r: 3, q: 'joven', age: 40, renta: 40000 }, { r: 3, q: 'fn', first: true, renta: 44000 }, { r: 3, q: 'disc' }] },
+           ajd: { b: 1.5, red: [{ r: 0.1, q: 'joven', age: 40, renta: 40000 }, { r: 0.1, q: 'fn', renta: 44000 }, { r: 0.1, q: 'disc' }] } },
+    nav: { n: 'Navarra', itp: { b: 6, red: [{ r: 5, q: 'fn', max: 180304 }] }, ajd: { b: 0.5 } },
+    pv: { n: 'País Vasco', itp: { b: 4 }, ajd: { b: 0.5 }, note: 'En vivienda habitual puede bajar al 2,5 % con requisitos de superficie; consúltalo en tu Hacienda foral' },
+    rio: { n: 'La Rioja', itp: { b: 7, red: [{ r: 4, q: 'joven', age: 39, first: true }, { r: 5, q: 'fn' }, { r: 5, q: 'disc' }] },
+           ajd: { b: 1, red: [{ r: 0.1, q: 'fn' }, { r: 0.1, q: 'disc' }] } },
+    ceu: { n: 'Ceuta', itp: { b: 3 }, ajd: { b: 0.25 }, note: 'Incluye la bonificación del 50 % de Ceuta' },
+    mel: { n: 'Melilla', itp: { b: 3 }, ajd: { b: 0.25 }, note: 'Incluye la bonificación del 50 % de Melilla' }
+  };
+  /* Límite de renta bruta por comprador del aval ICO (desde el 19-jun-2026 depende de la provincia: 4,5 a 7,5 veces el IPREM). */
+  var ICO_RENTA = { mad: [63000, 63000], bal: [63000, 63000], cat: [37800, 63000], and: [37800, 63000], can: [46200, 63000], pv: [54600, 63000], val: [37800, 46200], nav: [46200, 46200], cant: [46200, 46200], ara: [37800, 46200], gal: [37800, 46200], ceu: [46200, 46200], mel: [46200, 46200] };
+  var AVAL_CCAA = { mad: 'Mi Primera Vivienda (Comunidad de Madrid)', gal: 'los avales de la Xunta', and: 'Garantía Vivienda Joven de la Junta', cyl: 'el aval para jóvenes de la Junta', val: 'el aval del IVF', ext: 'el Aval Joven de la Junta', mur: 'el Aval Joven de la Región', bal: 'la Hipoteca Joven del Govern', can: 'la Hipoteca Joven del Gobierno de Canarias', rio: 'las hipotecas en condiciones especiales del Gobierno de La Rioja' };
+
+  function fe(v) { return Math.round(v).toLocaleString('es-ES') + ' €'; }
+  function pc(x) { return String(Math.round(x * 100) / 100).replace('.', ','); }
+  function scale(price, b) {
+    if (typeof b === 'number') return price * b / 100;
+    var t = 0, prev = 0;
+    for (var i = 0; i < b.length && price > prev; i++) { t += (Math.min(price, b[i][0]) - prev) * b[i][1] / 100; prev = b[i][0]; }
+    return t;
+  }
+  /* Elige el tipo más bajo al que el perfil tiene derecho. ctx: { age, first, sp, ti, rb } */
+  function pick(price, def, ctx) {
+    var best = { amt: scale(price, def.b), rule: null, pending: [] };
+    (def.red || []).forEach(function (r) {
+      if (r.q === 'joven' && !(ctx.age <= r.age)) return;
+      if (r.q === 'fn' && ctx.sp !== 'fn') return;
+      if (r.q === 'disc' && ctx.sp !== 'disc') return;
+      if ((r.first || r.q === 'prim') && !ctx.first) return;
+      if (r.max && price > r.max) return;
+      var pend = [];
+      if (r.renta) {
+        var conj = ctx.ti > 1 && r.rentaC, lim = conj ? r.rentaC : r.renta;
+        if (ctx.rb > 0) { if ((conj ? ctx.rb * ctx.ti : ctx.rb) > lim) return; }
+        else pend.push('renta (base imponible) de hasta ' + fe(lim) + (conj ? ' entre los dos' : ' por comprador'));
+      }
+      var amt = price * r.r / 100;
+      if (amt < best.amt - 0.5) best = { amt: amt, rule: r, pending: pend };
+    });
+    return best;
+  }
+  function why(r) {
+    if (!r) return 'tipo general';
+    var t = { joven: 'jóvenes hasta ' + r.age + ' años', fn: 'familia numerosa', disc: 'discapacidad', vh: 'vivienda habitual', prim: 'primera vivienda' }[r.q];
+    var x = [];
+    if (r.first && r.q !== 'prim') x.push('primera vivienda');
+    if (r.max) x.push('valor hasta ' + fe(r.max));
+    return (r.r === 0 ? 'exento: ' : 'tipo reducido: ') + t + (x.length ? ' (' + x.join(', ') + ')' : '');
+  }
+  function vat(price, c, ctx) {
+    if (c === 'can') {
+      var cap = ctx.sp === 'fn' ? 300000 : 200000, rentaOk = ctx.rb > 0 && ctx.rb * ctx.ti <= 46455 + (ctx.ti > 1 ? 15315 : 0);
+      var rate = price > cap ? 7 : (ctx.age <= 40 || ctx.sp || rentaOk) ? 3 : 5;
+      return { name: 'IGIC', rate: rate, amt: price * rate / 100 };
+    }
+    if (c === 'ceu') return { name: 'IPSI', rate: 0.5, amt: price * 0.005 };
+    if (c === 'mel') return { name: 'IPSI', rate: 4, amt: price * 0.04 };
+    return { name: 'IVA', rate: 10, amt: price * 0.1 };
+  }
+  function gastos(price, nueva, c, ctx) {
+    var T = TAX[c], imp, label, w, pending;
+    if (nueva) {
+      var v = vat(price, c, ctx), a = pick(price, T.ajd, ctx);
+      imp = v.amt + a.amt; label = v.name + ' ' + pc(v.rate) + ' % + AJD ' + pc(a.amt / price * 100) + ' %';
+      w = 'AJD: ' + why(a.rule); pending = a.pending;
+    } else {
+      var t = pick(price, T.itp, ctx);
+      imp = t.amt; label = 'ITP ' + pc(t.amt / price * 100) + ' %'; w = why(t.rule); pending = t.pending;
+    }
+    var nr = price * NOTARIA_PCT / 100;
+    return { imp: imp, impLabel: label, why: w, note: T.note || '', pending: pending, notaria: nr, tasacion: TASACION, total: imp + nr + TASACION };
+  }
+  /* Aval ICO para jóvenes: hasta 35 años, primera vivienda, renta por comprador bajo el límite de su provincia. */
+  function ico(c, ctx) {
+    if (!(ctx.age <= 35) || !ctx.first) return null;
+    var l = ICO_RENTA[c] || [37800, 37800];
+    return { ok: !(ctx.rb > l[1]), lim: l };
+  }
+  function pv(cuota, rate, n) { if (cuota <= 0 || n <= 0) return 0; var i = rate / 1200; return i === 0 ? cuota * n : cuota * (1 - Math.pow(1 + i, -n)) / i; }
 
   function pmt(B, rate, n) {
     if (n <= 0 || B <= 0) return 0;
@@ -798,17 +1002,7 @@
     return { cuota0: cuota0, cuotaF: cuotaF, cuotaMax: cuotaMax, tInt: tInt, rows: rows, total: P + tInt };
   }
 
-  /* opt: { itp, tax, taxName } de la comunidad; devuelve el desglose de gastos de compra */
-  function gastos(price, nueva, opt) {
-    var c = function (x) { return String(x).replace('.', ','); };
-    var imp, label, ajd = 0, iva = 0;
-    if (nueva) { iva = price * opt.tax / 100; ajd = price * AJD_NUEVA / 100; imp = iva + ajd; label = opt.taxName + ' ' + c(opt.tax) + ' % + AJD ' + c(AJD_NUEVA) + ' %'; }
-    else { imp = price * opt.itp / 100; label = 'ITP ' + c(opt.itp) + ' %'; }
-    var nr = price * NOTARIA_PCT / 100;
-    return { imp: imp, impLabel: label, notaria: nr, tasacion: TASACION, total: imp + nr + TASACION };
-  }
-
-  var api = { pmt: pmt, schedule: schedule, gastos: gastos };
+  var api = { pmt: pmt, schedule: schedule, gastos: gastos, pick: pick, TAX: TAX, ico: ico, pv: pv };
   if (typeof window === 'undefined') { module.exports = api; return; }
 
   /* ===== Interfaz ===== */
@@ -823,13 +1017,13 @@
   var pct = function (v) { return nfp.format(v) + ' %'; };
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var DEF = { p: 250000, a: 50000, y: 30, t: 'f', r: 2.75, e: 2.25, d: 0.6, k: 5, c: 'and', n: 0, by: 25, bt: 'f', br: 2.75, i: '' };
+  var DEF = { p: 250000, a: 50000, y: 30, t: 'f', r: 3.4, e: 3.24, d: 0.75, k: 5, c: 'and', n: 0, by: 25, bt: 'f', br: 3.4, ti: 1, pv: 1, sp: '', ed: 32, i: '', dd: '', rb: '' };
+  var PRIV = ['ed', 'i', 'dd', 'rb']; /* datos personales: nunca van en el enlace */
+  var TXT = ['i', 'dd', 'rb'];
   var S = {}; Object.keys(DEF).forEach(function (k) { S[k] = DEF[k]; });
-  var LIM = { p: [20000, 5000000], y: [5, 40], r: [0, 15], e: [-1, 15], d: [0, 10], k: [1, 39], by: [5, 40], br: [0, 15] };
-  var NUM = ['p', 'a', 'y', 'r', 'e', 'd', 'k', 'by', 'br'];
+  var LIM = { p: [20000, 5000000], y: [5, 40], ed: [18, 75], r: [0, 15], e: [-1, 15], d: [0, 10], k: [1, 39], by: [5, 40], br: [0, 15] };
+  var NUM = ['p', 'a', 'y', 'r', 'e', 'd', 'k', 'by', 'br', 'ed'];
 
-  var ccaa = {};
-  $$('#hip-c option').forEach(function (o) { ccaa[o.value] = { itp: +o.dataset.itp, tax: +o.dataset.tax, taxName: o.dataset.taxn, name: o.textContent }; });
 
   function num(v) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : NaN; }
   function clamp(v, k) { return Math.min(LIM[k][1], Math.max(LIM[k][0], v)); }
@@ -839,10 +1033,13 @@
     var h = location.hash.replace(/^#/, ''); if (h.indexOf('=') < 0) return;
     h.split('&').forEach(function (kv) {
       var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || '');
-      if (!(k in DEF) || k === 'i') return;
+      if (!(k in DEF) || PRIV.indexOf(k) >= 0) return;
       if (NUM.indexOf(k) >= 0) { var x = num(v); if (isFinite(x)) S[k] = LIM[k] ? clamp(x, k) : Math.max(0, x); }
       else if (k === 't' || k === 'bt') { if ('fvm'.indexOf(v) >= 0 && v) S[k] = v; }
-      else if (k === 'c') { if (ccaa[v]) S.c = v; }
+      else if (k === 'c') { if (TAX[v]) S.c = v; }
+      else if (k === 'ti') S.ti = v === '2' ? 2 : 1;
+      else if (k === 'pv') S.pv = v === '0' ? 0 : 1;
+      else if (k === 'sp') S.sp = (v === 'fn' || v === 'disc') ? v : '';
       else if (k === 'n') S.n = v === '1' ? 1 : 0;
     });
   }
@@ -850,7 +1047,7 @@
   function writeHash() {
     clearTimeout(hashTimer);
     hashTimer = setTimeout(function () {
-      var parts = Object.keys(DEF).filter(function (k) { return k !== 'i'; }).map(function (k) { return k + '=' + encodeURIComponent(S[k]); });
+      var parts = Object.keys(DEF).filter(function (k) { return PRIV.indexOf(k) < 0; }).map(function (k) { return k + '=' + encodeURIComponent(S[k]); });
       try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
     }, 250);
   }
@@ -870,14 +1067,15 @@
     Object.keys(DEF).forEach(setField);
     $$('.p-hip-range', root).forEach(paintRange);
     var c = $('#hip-c'); if (c) c.value = S.c;
+    var sp = $('#hip-sp'); if (sp) sp.value = S.sp;
     $$('[data-k="n"]', root).forEach(function (el) { el.checked = String(S.n) === el.value; });
   }
 
   function onInput(e) {
     var el = e.target, k = el.getAttribute('data-k'); if (!k) return;
-    if (k === 't' || k === 'bt' || k === 'c') S[k] = el.value;
-    else if (k === 'n') S.n = +el.value;
-    else if (k === 'i') S.i = el.value;
+    if (k === 't' || k === 'bt' || k === 'c' || k === 'sp') S[k] = el.value;
+    else if (k === 'n' || k === 'ti' || k === 'pv') S[k] = +el.value;
+    else if (TXT.indexOf(k) >= 0) S[k] = el.value;
     else { S[k] = el.value === '' ? NaN : num(el.value); }
     if (el.type === 'range') { S[k] = +el.value; }
     syncOthers(el, k);
@@ -907,6 +1105,9 @@
     }
     if (S.t === 'm' && (!isFinite(S.k) || S.k < 1 || S.k > 39 || (isFinite(S.y) && S.k >= S.y))) err.k = 'Los años a tipo fijo deben ser menos que el plazo (mínimo 1).';
     if (S.i !== '' && !(num(S.i) > 0)) err.i = 'Introduce un importe mayor que 0 o déjalo vacío.';
+    if (S.dd !== '' && !(num(S.dd) >= 0)) err.dd = 'Pon 0 o un importe positivo.';
+    if (S.rb !== '' && !(num(S.rb) >= 0)) err.rb = 'Pon un importe positivo o déjalo vacío.';
+    if (!isFinite(S.ed) || S.ed < 18 || S.ed > 75) err.ed = 'La edad debe estar entre 18 y 75 años.';
     if (!isFinite(S.by) || S.by < LIM.by[0] || S.by > LIM.by[1]) err.by = 'El plazo debe estar entre 5 y 40 años.';
     if (S.bt !== 'v' && (!isFinite(S.br) || S.br < 0 || S.br > LIM.r[1])) err.br = 'El tipo debe estar entre 0 y 15 %.';
     return err;
@@ -991,23 +1192,32 @@
     }).join('');
   }
 
+  /* Requisitos y ayudas que dependen del perfil */
+  function reqs(g, aval) {
+    var li = [];
+    if (g.pending.length) li.push('Para el tipo reducido necesitas una ' + g.pending.join(' y ') + '. Añade tu renta para comprobarlo.');
+    if (g.note) li.push(g.note + '.');
+    if (aval) li.push(aval.ok ? 'Aval ICO para jóvenes: hasta 35 años, primera vivienda, patrimonio de hasta 150.000 € y renta bruta de hasta ' + (aval.lim[0] === aval.lim[1] ? eur(aval.lim[1]) : eur(aval.lim[0]) + '–' + eur(aval.lim[1]) + ' según provincia') + ' por comprador.' : 'Con tu renta superas el límite del aval ICO de tu provincia (' + eur(aval.lim[1]) + ' por comprador como máximo).');
+    if (AVAL_CCAA[S.c] && S.ed <= 40 && S.pv === 1) li.push('Mira también ' + AVAL_CCAA[S.c] + ': comprueba sus requisitos vigentes.');
+    $('#hip-reqs').innerHTML = li.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+  }
   function calc() {
     var err = validate(); showErrors(err);
     var mode = S.t, k = S.k;
     $$('[data-for]', root).forEach(function (el) { el.hidden = el.getAttribute('data-for').indexOf(mode) < 0; });
     $$('[data-bfor]', root).forEach(function (el) { el.hidden = el.getAttribute('data-bfor').indexOf(S.bt) < 0; });
-    var bad = err.p || err.a || err.y || err.r || err.e || err.d || err.k;
+    var bad = err.p || err.a || err.y || err.r || err.e || err.d || err.k || err.ed;
     var res = $('#hip-res');
     if (bad) {
       res.setAttribute('data-invalid', '1');
       out('loan', '—'); out('ltv', '—'); out('int', '—'); out('total', '—'); out('after', '');
       setCuota(0); announce('Hay datos que corregir antes de calcular la cuota.');
-      alerts([{ t: 'warn', h: '<b>Revisa los datos.</b> ' + (err.p || err.a || err.y || err.r || err.e || err.d || err.k) }]);
+      alerts([{ t: 'warn', h: '<b>Revisa los datos.</b> ' + (err.p || err.a || err.y || err.r || err.e || err.d || err.k || err.ed) }]);
       return;
     }
     res.removeAttribute('data-invalid');
     var price = S.p, entrada = S.a, loan = price - entrada, ltv = loan / price * 100;
-    var opt = ccaa[S.c], g = gastos(price, !!S.n, opt);
+    var ctx = { age: S.ed, first: S.pv === 1, sp: S.sp, ti: S.ti, rb: num(S.rb) || 0 }, g = gastos(price, !!S.n, S.c, ctx), aval = ico(S.c, ctx);
     var sc = loan > 0 ? schedule(loan, S.y, optsFor(S.t, isFinite(S.r) ? S.r : 0)) : { cuota0: 0, cuotaF: 0, cuotaMax: 0, tInt: 0, rows: [], total: 0 };
     cur = sc;
 
@@ -1024,7 +1234,8 @@
     out('entrada', eur(entrada)); out('imp', eur(g.imp)); out('imp-l', g.impLabel); out('not', eur(g.notaria)); out('tas', eur(g.tasacion));
     out('gtotal', eur(g.total)); out('need', eur(entrada + g.total)); out('need2', eur(entrada + g.total));
     out('need-pct', nfp1.format((entrada + g.total) / price * 100) + ' % del precio');
-    out('ccaa', opt.name);
+    out('ccaa', TAX[S.c].n); out('imp-why', g.why);
+    reqs(g, aval);
 
     var ltvBar = $('#hip-ltv'); ltvBar.style.setProperty('--v', (Math.min(100, ltv) / 100).toFixed(3));
     setState(ltvBar, loan <= 0 ? 'ok' : ltv > 95 ? 'err' : ltv > 80 ? 'warn' : 'ok');
@@ -1032,19 +1243,42 @@
     $('#hip-split').style.setProperty('--v', (cap / 100).toFixed(3));
     out('cap-pct', nfp1.format(cap) + ' %'); out('int-pct', nfp1.format(100 - cap) + ' %');
 
-    /* tasa de esfuerzo */
-    var inc = num(S.i), eff = $('#hip-eff'), list = [];
-    if (S.i !== '' && inc > 0 && loan > 0) {
-      var ratio = sc.cuotaMax / inc * 100, st = ratio <= 30 ? 'ok' : ratio <= 35 ? 'warn' : 'err';
-      eff.hidden = false; setState(eff, st); eff.style.setProperty('--v', (Math.min(50, ratio) / 50).toFixed(3));
+    /* perfil: edad, tasa de esfuerzo con otras deudas, hipoteca máxima y viabilidad */
+    var inc = num(S.i), dd = num(S.dd) || 0, eff = $('#hip-eff'), list = [], hasInc = S.i !== '' && inc > 0;
+    var endAge = S.ed + S.y, maxY = Math.max(0, Math.min(40, 75 - S.ed));
+    var stAge = endAge > 75 ? 'err' : endAge > 70 ? 'warn' : 'ok';
+    out('endage', endAge + ' años'); out('maxy', maxY + ' años');
+    var icoOk = !!(aval && aval.ok), stEff = null, ratio = 0;
+    if (hasInc && loan > 0) {
+      ratio = (sc.cuotaMax + dd) / inc * 100; stEff = ratio <= 30 ? 'ok' : ratio <= 40 ? 'warn' : 'err';
+      eff.hidden = false; setState(eff, ratio <= 30 ? 'ok' : ratio <= 35 ? 'warn' : 'err'); eff.style.setProperty('--v', (Math.min(50, ratio) / 50).toFixed(3));
       out('eff', nfp1.format(ratio) + ' %');
-      out('eff-t', st === 'ok' ? 'Cómoda (hasta el 30 %)' : st === 'warn' ? 'Ajustada (30–35 %)' : 'Alta (más del 35 %)');
-      out('eff-need', 'Para quedar en el 30 % necesitarías ingresos netos de ' + eur(sc.cuotaMax / 0.3) + ' al mes.');
-      if (st === 'err') list.push({ t: 'warn', h: '<b>Tasa de esfuerzo alta (' + nfp1.format(ratio) + ' %).</b> El banco difícilmente la aprobará y te quedará poco margen. Prueba con más entrada, más plazo o una vivienda más barata.' });
+      out('eff-t', ratio <= 30 ? 'Cómoda (hasta el 30 %)' : ratio <= 35 ? 'Aceptable (30–35 %)' : ratio <= 40 ? 'Al límite (35–40 %)' : 'Alta (más del 40 %)');
+      out('eff-need', (dd > 0 ? 'Incluye ' + eur(dd) + ' de otras deudas. ' : '') + 'Para quedar en el 35 % que suelen aceptar los bancos necesitarías ' + eur((sc.cuotaMax + dd) / 0.35) + ' netos al mes.');
+      if (stEff === 'err') list.push({ t: 'warn', h: '<b>Tasa de esfuerzo del ' + nfp1.format(ratio) + ' %.</b> Los bancos suelen aceptar hasta el 35 % (como mucho el 40 %) sumando la cuota y tus otras deudas. Prueba con más entrada, más plazo o una vivienda más barata.' });
     } else { eff.hidden = true; }
-    if (loan > 0 && ltv > 80) list.push({ t: 'warn', h: '<b>Financias el ' + nfp1.format(ltv) + ' %.</b> Lo habitual es el 80 %: para llegar a él necesitarías una entrada de ' + eur(price * 0.2) + ' (te faltan ' + eur(Math.max(0, price * 0.2 - entrada)) + '). Por encima del 80 % cuesta más conseguirla y suele encarecerse.' });
+    if (hasInc) {
+      var disp = 0.35 * inc - dd, rate0 = S.t === 'v' ? Math.max(0, (isFinite(S.e) ? S.e : 0) + (isFinite(S.d) ? S.d : 0)) : (isFinite(S.r) ? S.r : 0);
+      var maxLoan = pv(disp, rate0, Math.min(S.y, maxY) * 12), capLtv = icoOk ? 1 : 0.8;
+      /* préstamo ≤ capacidad de pago y ≤ LTV × precio, con precio = préstamo + entrada */
+      var loanCap = capLtv >= 1 ? maxLoan : Math.min(maxLoan, capLtv * entrada / (1 - capLtv)), maxPrice = loanCap + entrada;
+      out('maxloan', disp > 0 ? eur(maxLoan) : '0 €'); out('maxprice', disp > 0 ? eur(maxPrice) : '—');
+      out('prof-note', 'Hipoteca máxima: la que cabe con una cuota del 35 % de tus ingresos menos otras deudas, a ' + Math.min(S.y, maxY) + ' años y al tipo de la simulación. Vivienda máxima: con tu entrada y financiando hasta el ' + (icoOk ? '100 % con aval ICO' : '80 %') + ', sin contar gastos de compra.');
+    } else {
+      out('maxloan', '—'); out('maxprice', '—');
+      out('prof-note', 'Añade tus ingresos netos para saber cuánto te prestarían y qué vivienda puedes permitirte.');
+    }
+    var stLtv = loan <= 0 || ltv <= 80 ? 'ok' : (icoOk && ltv <= 100) || ltv <= 90 ? 'warn' : 'err';
+    var rank = { ok: 0, warn: 1, err: 2 }, worst = [stAge, stLtv, stEff || 'ok'].reduce(function (m, x) { return rank[x] > rank[m] ? x : m; }, 'ok');
+    var vEl = $('#hip-verdict');
+    if (!hasInc) { setState(vEl, 'none'); out('via', 'Añade tus ingresos'); }
+    else { setState(vEl, worst); out('via', worst === 'ok' ? 'Viable' : worst === 'warn' ? 'Ajustada' : 'Difícil'); }
+    if (stAge === 'err') list.push({ t: 'warn', h: '<b>Terminarías de pagar con ' + endAge + ' años.</b> La mayoría de bancos exige que edad más plazo no pase de 75: tu plazo máximo sería de ' + maxY + ' años.' });
+    else if (stAge === 'warn') list.push({ t: 'info', h: '<b>Acabarías con ' + endAge + ' años.</b> Algunos bancos ponen el tope en 70; con la mayoría (75) no hay problema.' });
+    if (loan > 0 && ltv > 80 && icoOk && ltv <= 100) list.push({ t: 'info', h: '<b>Financias el ' + nfp1.format(ltv) + ' %, pero tienes hasta 35 años:</b> con el aval ICO para jóvenes (vigente hasta el 31-dic-2027) el Estado avala hasta el 20 % del préstamo y el banco puede financiarte hasta el 100 %. Lo concede tu banco si se adhiere a la línea.' });
+    else if (loan > 0 && ltv > 80) list.push({ t: 'warn', h: '<b>Financias el ' + nfp1.format(ltv) + ' %.</b> Lo habitual es el 80 %: para llegar a él necesitarías una entrada de ' + eur(price * 0.2) + ' (te faltan ' + eur(Math.max(0, price * 0.2 - entrada)) + '). Por encima del 80 % cuesta más conseguirla y suele encarecerse.' });
     if (loan > 0 && S.t !== 'f') list.push({ t: 'info', h: S.t === 'v' ? '<b>Variable simulada con el Euríbor constante.</b> La cuota real se revisará cada año según el Euríbor y puede subir o bajar.' : '<b>Mixta:</b> a partir del año ' + (S.k + 1) + ' la cuota se recalcula con el Euríbor actual constante; en la realidad variará.' });
-    if (loan > 0 && ltv <= 80 && !list.length) list.push({ t: 'ok', h: '<b>Dentro de lo habitual.</b> Financias el ' + nfp1.format(ltv) + ' % del precio.' });
+    if (loan > 0 && ltv <= 80 && !list.length && (!hasInc || worst === 'ok')) list.push({ t: 'ok', h: '<b>Dentro de lo habitual.</b> Financias el ' + nfp1.format(ltv) + ' % del precio.' });
     alerts(list);
 
     if (loan > 0) {
@@ -1090,12 +1324,12 @@
   function toast(msg, bad) { if (window.TC && TC.toast) TC.toast(msg, bad ? { tone: 'err' } : undefined); }
   function copyLink() {
     clearTimeout(hashTimer);
-    var parts = Object.keys(DEF).filter(function (k) { return k !== 'i'; }).map(function (k) { return k + '=' + encodeURIComponent(S[k]); });
+    var parts = Object.keys(DEF).filter(function (k) { return PRIV.indexOf(k) < 0; }).map(function (k) { return k + '=' + encodeURIComponent(S[k]); });
     var url = location.origin + location.pathname + '#' + parts.join('&');
     try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
-    try { navigator.clipboard.writeText(url).then(function () { toast('Enlace copiado (sin tus ingresos)'); }, function () { toast('No se pudo copiar el enlace', true); }); } catch (e) { toast('No se pudo copiar el enlace', true); }
+    try { navigator.clipboard.writeText(url).then(function () { toast('Enlace copiado (sin tus datos personales)'); }, function () { toast('No se pudo copiar el enlace', true); }); } catch (e) { toast('No se pudo copiar el enlace', true); }
   }
-  function reset() { Object.keys(DEF).forEach(function (k) { S[k] = DEF[k]; }); $$('[data-k="i"]', root).forEach(function (el) { el.value = ''; }); syncAll(); calc(); writeHash(); }
+  function reset() { Object.keys(DEF).forEach(function (k) { S[k] = DEF[k]; }); TXT.forEach(function (k) { $$('[data-k="' + k + '"]', root).forEach(function (el) { el.value = ''; }); }); syncAll(); calc(); writeHash(); }
 
   root.addEventListener('input', onInput);
   root.addEventListener('change', onInput);

@@ -26,12 +26,12 @@ Titular legal: Rami Mohamed Azumik, autónomo (NIF 46154066N), con sede en Ceuta
 - [Software VERI*FACTU con IPSI](https://www.trustcore.es/software-verifactu-ipsi-ceuta-melilla): guía de referencia sobre IPSI dentro del flujo VeriFactu.
 - [Comparativa TrustCore vs ERP genérico](https://www.trustcore.es/comparativa/verifactu-ipsi-trustcore-vs-erp-generico): en qué se diferencia de un ERP al uso.
 - [Blog](https://www.trustcore.es/blog): guías sobre VeriFactu, IPSI, control horario, vivienda e hipotecas, y las apps del estudio.
-- [Simulador de hipoteca](https://www.trustcore.es/simulador-hipoteca): calculadora gratuita en el navegador. Cuota (sistema francés) con tipo fijo, variable o mixto, intereses totales, gastos de compra orientativos por comunidad (ITP o IVA + AJD), ahorro necesario y tasa de esfuerzo. Orientativo, no es una oferta vinculante.
+- [Simulador de hipoteca](https://www.trustcore.es/simulador-hipoteca): calculadora gratuita en el navegador. Cuota (sistema francés) con tipo fijo, variable o mixto, intereses totales, impuestos de compra por comunidad con los tipos reducidos para jóvenes, primera vivienda, familia numerosa y discapacidad (normativa de noviembre de 2026), aval ICO para jóvenes, edad máxima al terminar (75 años), tasa de esfuerzo con otras deudas, hipoteca máxima y precio máximo de vivienda según ingresos. Orientativo, no es una oferta vinculante.
 
 ## Guías de vivienda y de las apps
 
 - [Cómo calcular la cuota de tu hipoteca](https://www.trustcore.es/como-calcular-cuota-hipoteca): fórmula del sistema francés y ejemplo resuelto (200.000 € a 30 años al 3 % = 843,21 €/mes).
-- [Gastos al comprar una vivienda en 2026](https://www.trustcore.es/gastos-comprar-vivienda-2026): ITP, IVA, AJD, notaría, registro, tasación y quién paga qué desde la Ley 5/2019.
+- [Gastos al comprar una vivienda en 2026](https://www.trustcore.es/gastos-comprar-vivienda-2026): ITP, IVA, AJD (con tabla de tipos reducidos para jóvenes por comunidad), notaría, registro, tasación y quién paga qué desde la Ley 5/2019.
 - [Buscar piso sin dar tus datos](https://www.trustcore.es/buscar-piso-sin-dar-tus-datos-nido): cómo funciona Nido.
 - [Editar un PDF sin subirlo a la nube](https://www.trustcore.es/editar-pdf-sin-subirlo-a-la-nube-lacre): riesgos de los editores online y Lacre.
 - [Errores típicos al presentar modelos de la AEAT](https://www.trustcore.es/revisar-modelos-aeat-antes-de-presentar): cómo revisarlos con Corrector Fiscal.
