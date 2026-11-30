@@ -64,6 +64,7 @@ const COLS = [
   ['Recursos', [
     ['Clientes', '/clientes'],
     ['Blog', '/blog'],
+    ['Simulador de hipoteca', '/simulador-hipoteca'],
     ['Aprende', '/aprende'],
     ['Funcionalidades', '/funcionalidades'],
     ['Cómo funciona', '/como-funciona'],

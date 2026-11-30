@@ -14,7 +14,7 @@
  *   Soluciones ▾  Tiendas · Instaladores · Gestorías · IPSI Ceuta y Melilla · Comparativa con un ERP
  *   Precios
  *   Aprende
- *   Recursos ▾    Clientes · Blog · Funcionalidades · Cómo funciona · Sobre nosotros · Contacto
+ *   Recursos ▾    Clientes · Blog · Simulador de hipoteca · Funcionalidades · Cómo funciona · Sobre nosotros · Contacto
  *   [Agendar demo]
  *
  * No se incluye "Entrar": el sitio no enlaza ninguna aplicación. Cuando exista
@@ -69,6 +69,7 @@ const SOLUTIONS = [
 const RESOURCES = [
   ['Clientes', '/clientes'],
   ['Blog', '/blog'],
+  ['Simulador de hipoteca', '/simulador-hipoteca'],
   ['Funcionalidades', '/funcionalidades'],
   ['Cómo funciona', '/como-funciona'],
   ['Sobre nosotros', '/quienes-somos'],

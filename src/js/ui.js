@@ -589,6 +589,11 @@ function initFilters() {
       emitLayout();
     }
     btns.forEach((b) => { b.addEventListener('click', () => { apply(b.getAttribute('data-filter')); track('filter', { category: b.getAttribute('data-filter') }); }); });
+    // Tarjetas de serie (<a data-blog-serie="cat">): bajan a la lista ya filtrada.
+    $$('[data-blog-serie]').forEach((a) => {
+      const cat = a.getAttribute('data-blog-serie');
+      if (btns.some((b) => b.getAttribute('data-filter') === cat)) a.addEventListener('click', () => apply(cat));
+    });
     const start = btns.find((b) => b.getAttribute('aria-pressed') === 'true') || btns[0];
     apply(start.getAttribute('data-filter'));
   });

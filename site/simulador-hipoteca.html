@@ -1,0 +1,1120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador de hipoteca gratis: cuota, gastos y amortización | TrustCore</title>
+    <meta name="description" content="Calcula la cuota de tu hipoteca fija, variable o mixta, los gastos de compra por comunidad y el ahorro necesario. Gratis, sin registro y en tu navegador.">
+    <meta name="keywords" content="simulador hipoteca, calculadora hipoteca, cuota hipoteca, gastos compra vivienda, ITP por comunidad, hipoteca fija variable mixta">
+    <meta name="author" content="TrustCore">
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="bingbot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <meta name="theme-color" content="#040F3F">
+    <link rel="canonical" href="https://www.trustcore.es/simulador-hipoteca">
+  <link rel="alternate" hreflang="es" href="https://www.trustcore.es/simulador-hipoteca">
+  <link rel="alternate" hreflang="x-default" href="https://www.trustcore.es/simulador-hipoteca">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://www.trustcore.es/simulador-hipoteca">
+    <meta property="og:title" content="Simulador de hipoteca gratis">
+    <meta property="og:description" content="Calcula la cuota de tu hipoteca fija, variable o mixta, los gastos de compra por comunidad y el ahorro necesario. Gratis, sin registro y en tu navegador.">
+    <meta property="og:image" content="https://www.trustcore.es/assets/og-image-1200x630.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Simulador de hipoteca gratis">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:site_name" content="TrustCore">
+
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Simulador de hipoteca gratis">
+    <meta name="twitter:description" content="Calcula la cuota de tu hipoteca fija, variable o mixta, los gastos de compra por comunidad y el ahorro necesario. Gratis, sin registro y en tu navegador.">
+    <meta name="twitter:image" content="https://www.trustcore.es/assets/og-image-1200x630.jpg">
+    <meta name="twitter:image:alt" content="Simulador de hipoteca gratis">
+
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebApplication",
+      "name": "Simulador de hipoteca TrustCore",
+      "url": "https://www.trustcore.es/simulador-hipoteca",
+      "description": "Calcula la cuota de tu hipoteca fija, variable o mixta, los gastos de compra por comunidad y el ahorro necesario. Gratis, sin registro y en tu navegador.",
+      "applicationCategory": "FinanceApplication",
+      "operatingSystem": "Web",
+      "browserRequirements": "Requiere JavaScript",
+      "inLanguage": "es-ES",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "EUR"
+      },
+      "publisher": {
+        "@type": "Organization",
+        "name": "TrustCore",
+        "url": "https://www.trustcore.es/"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "¿Cuánto dinero me puede prestar el banco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Depende de tus ingresos, tus deudas y del valor de la vivienda. Como referencia, lo habitual es financiar hasta el 80 % del menor entre el precio de compraventa y la tasación, y que la cuota no pase del 30–35 % de tus ingresos netos mensuales. El simulador te avisa cuando superas el 80 % de financiación o el 35 % de tasa de esfuerzo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué porcentaje de financiación es lo normal?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "El 80 % del valor de tasación o compraventa es el estándar del mercado. Algunos bancos llegan al 90 % o más con un perfil muy sólido o con garantías adicionales, pero es la excepción y suele encarecer las condiciones. Con el 80 % tendrás que aportar el 20 % restante de tu bolsillo más los gastos de la compra."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué es la tasa de esfuerzo y cuál es la recomendable?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Es el porcentaje de tus ingresos netos mensuales que se va en la cuota de la hipoteca. Por debajo del 30 % se considera cómoda, entre el 30 % y el 35 % es el límite habitual y por encima del 35 % el banco suele ver demasiado riesgo, y a ti te quedará poco margen para imprevistos. Si indicas tus ingresos, el simulador la calcula en verde, ámbar o rojo."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Hipoteca fija, variable o mixta?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En la fija la cuota no cambia nunca: pagas más estabilidad. En la variable el tipo es el Euríbor más un diferencial y la cuota se revisa, normalmente cada año: puede bajar o subir. La mixta combina unos años a tipo fijo y el resto a variable. Aquí simulamos la parte variable con el Euríbor constante, así que es una foto de hoy, no una predicción."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Qué gastos tiene comprar una vivienda además del precio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "En una vivienda usada pagas el Impuesto de Transmisiones Patrimoniales (ITP), que depende de la comunidad autónoma y suele estar entre el 4 % y el 10 %. En una vivienda nueva pagas IVA (10 %, IGIC del 3 % en Canarias, IPSI del 0,5 % en Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados. A eso suma notaría, registro y gestoría de la compra, en torno al 1 % del precio, y la tasación, unos 400 €."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Quién paga los gastos de la hipoteca desde la Ley 5/2019?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Desde la Ley 5/2019 reguladora de los contratos de crédito inmobiliario, el banco paga la notaría, el registro, la gestoría y el impuesto de actos jurídicos documentados de la constitución de la hipoteca. Tú pagas la tasación y las copias de la escritura que pidas. Los gastos de la compraventa (impuesto de la vivienda, notaría y registro de la compra) siguen siendo del comprador."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿El resultado del simulador es vinculante?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Es una estimación orientativa que no constituye una oferta vinculante ni asesoramiento financiero. El banco calculará tu cuota con su propio tipo, vinculaciones (seguros, nómina) y comisiones, y los impuestos reales pueden variar por bonificaciones o situación personal. Pide siempre la ficha de información precontractual (FEIN) a cada banco."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "¿Guardáis los datos que introduzco?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Todo el cálculo se hace en tu navegador y no se envía ningún dato a ningún servidor. El enlace que puedes copiar guarda solo los parámetros de la simulación en la dirección de la página, sin tus ingresos, y no los vemos."
+          }
+        }
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Inicio",
+          "item": "https://www.trustcore.es/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Recursos",
+          "item": "https://www.trustcore.es/blog"
+        },
+        {
+          "@type": "ListItem",
+          "position": 3,
+          "name": "Simulador de hipoteca",
+          "item": "https://www.trustcore.es/simulador-hipoteca"
+        }
+      ]
+    }
+    </script>
+
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
+    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
+    <link rel="stylesheet" href="/assets/css/site.03c6656a.min.css">
+    <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
+</head>
+<body class="tc-body p-hip">
+
+<!--NAV-->
+<svg class="tc-sprite" width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol><symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol><symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-external" viewBox="0 0 24 24"><path d="M14 5h5v5M19 5l-8 8"/><path d="M17 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1h4"/></symbol><symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol><symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 6v12M6 12h12"/></symbol><symbol id="i-minus" viewBox="0 0 24 24"><path d="M6 12h12"/></symbol><symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></symbol><symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z"/></symbol><symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6h16l-6 7.5V19l-4-2v-3.5z"/></symbol><symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-14.3 4.9M4 12a8 8 0 0 1 14.3-4.9"/><path d="M18.5 3.5v3.8h-3.8M5.5 20.5v-3.8h3.8"/></symbol><symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4v16M17 4v16M3 8l4-4 4 4M13 16l4 4 4-4"/></symbol><symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2.5"/><path d="M16 8V6.5A2.5 2.5 0 0 0 13.5 4h-7A2.5 2.5 0 0 0 4 6.5v7A2.5 2.5 0 0 0 6.5 16H8"/></symbol><symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></symbol><symbol id="i-spinner" viewBox="0 0 24 24"><path d="M12 3.5a8.5 8.5 0 1 0 8.5 8.5"/></symbol><symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.5M12 17.2v.3"/></symbol><symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.6v.3"/></symbol><symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3.5l7.5 2.8v5.4c0 4.4-3 7.6-7.5 9-4.5-1.4-7.5-4.6-7.5-9V6.3z"/><path d="M8.8 12.2l2.3 2.3 4.2-4.4"/></symbol><symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="3"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol><symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M11 12l8.5-8.5M16 6.5l2.5 2.5M13.5 9l2 2"/></symbol><symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol><symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol><symbol id="i-award" viewBox="0 0 24 24"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.5 14l-1.5 7 5-2.6 5 2.6-1.5-7"/></symbol><symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0z"/><path d="M8 5.5H5a3 3 0 0 0 3 4M16 5.5h3a3 3 0 0 1-3 4M12 13v4M8.5 20h7M10 17h4"/></symbol><symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r=".8"/></symbol><symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5 13.5h6L10 21l8-10.5h-6z"/></symbol><symbol id="i-invoice" viewBox="0 0 24 24"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M9 12h6M9 16h4"/></symbol><symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol><symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/><path d="M19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z"/></symbol><symbol id="i-graph" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="5" cy="18" r="2.2"/><circle cx="19" cy="18" r="2.2"/><path d="M11 7l-5 9M13 7l5 9M7.2 18h9.6"/></symbol><symbol id="i-filecheck" viewBox="0 0 24 24"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M9 14.5l2.2 2.2L15.5 12"/></symbol><symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11.5L12 4l8 7.5"/><path d="M6.5 10v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-9"/><path d="M10 20v-5h4v5"/></symbol><symbol id="i-phone" viewBox="0 0 24 24"><path d="M6 3h3l1.5 4.5-2 1.5a12 12 0 0 0 6.5 6.5l1.5-2L21 15v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></symbol><symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M4 8l8 5.5L20 8"/></symbol><symbol id="i-send" viewBox="0 0 24 24"><path d="M20.5 3.5L10 14M20.5 3.5l-6.3 17-4.2-6.5-6.5-4.2z"/></symbol><symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol><symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.8"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></symbol><symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.4"/><path d="M2.5 19.5a6.5 6.5 0 0 1 13 0"/><path d="M15.5 5.3a3.4 3.4 0 0 1 0 6.4M18 14.6a6.5 6.5 0 0 1 3.5 4.9"/></symbol><symbol id="i-headset" viewBox="0 0 24 24"><path d="M4.5 13.5V12a7.5 7.5 0 0 1 15 0v1.5"/><rect x="3.5" y="13" width="4" height="6" rx="1.5"/><rect x="16.5" y="13" width="4" height="6" rx="1.5"/><path d="M19.5 19v.5a2 2 0 0 1-2 2H13"/></symbol><symbol id="i-bot" viewBox="0 0 24 24"><rect x="4" y="8" width="16" height="11" rx="3.5"/><path d="M12 8V4.5M9 13v1.5M15 13v1.5"/><circle cx="12" cy="3.6" r="1"/></symbol><symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s6.5-5.6 6.5-11a6.5 6.5 0 0 0-13 0c0 5.4 6.5 11 6.5 11z"/><circle cx="12" cy="10" r="2.4"/></symbol><symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.4 3.9 5.2 3.9 8.5s-1.3 6.1-3.9 8.5c-2.6-2.4-3.9-5.2-3.9-8.5s1.3-6.1 3.9-8.5z"/></symbol><symbol id="i-store" viewBox="0 0 24 24"><path d="M4 9.5l1.3-5h13.4l1.3 5"/><path d="M4 9.5a2.7 2.7 0 0 0 5.3 0 2.7 2.7 0 0 0 5.4 0 2.7 2.7 0 0 0 5.3 0"/><path d="M5.5 12.5V20h13v-7.5M10 20v-4.5h4V20"/></symbol><symbol id="i-tool" viewBox="0 0 24 24"><path d="M14.5 6.2a4 4 0 0 0-5.3 5.2L3.8 16.8a1.9 1.9 0 0 0 2.7 2.7l5.4-5.4a4 4 0 0 0 5.2-5.3l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol><symbol id="i-briefcase" viewBox="0 0 24 24"><rect x="3.5" y="7.5" width="17" height="12" rx="2.5"/><path d="M9 7.5V6a1.5 1.5 0 0 1 1.5-1.5h3A1.5 1.5 0 0 1 15 6v1.5M3.5 13h17"/></symbol><symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 4v16M7 20h10M5 8h14"/><path d="M5 8l-2.5 6a2.7 2.7 0 0 0 5 0zM19 8l-2.5 6a2.7 2.7 0 0 0 5 0z"/></symbol><symbol id="i-euro" viewBox="0 0 24 24"><path d="M17.5 6.5a6.5 6.5 0 1 0 0 11M5 10.5h8M5 13.5h8"/></symbol><symbol id="i-card" viewBox="0 0 24 24"><rect x="3" y="5.5" width="18" height="13" rx="3"/><path d="M3 10h18M7 15h3"/></symbol><symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20h16M7 16.5v-5M12 16.5v-9M17 16.5v-12"/></symbol><symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5l8 4.2v8.6l-8 4.2-8-4.2V7.7z"/><path d="M4 7.7l8 4.3 8-4.3M12 12v8.5"/></symbol><symbol id="i-tag" viewBox="0 0 24 24"><path d="M3.5 12.3V5A1.5 1.5 0 0 1 5 3.5h7.3l8.2 8.2a1.5 1.5 0 0 1 0 2.1l-6.7 6.7a1.5 1.5 0 0 1-2.1 0z"/><circle cx="8" cy="8" r="1.2"/></symbol><symbol id="i-qr" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><path d="M14 14h2.5v2.5M20 14v6h-3M14 20v-1"/></symbol><symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h8l4 4v13a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1z"/><path d="M15 3v4h4M9 12h6M9 16h6"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4.5h10.5A2.5 2.5 0 0 1 18 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H18M9 8.5h5"/></symbol><symbol id="i-list" viewBox="0 0 24 24"><path d="M9 7h11M9 12h11M9 17h11M4.5 7h.01M4.5 12h.01M4.5 17h.01"/></symbol><symbol id="i-quote" viewBox="0 0 24 24"><path d="M9.5 7C6.5 8 5 10.2 5 13v4h5v-5H7.5c0-1.6.8-2.6 2.5-3.2zM18.5 7c-3 1-4.5 3.2-4.5 6v4h5v-5h-2.5c0-1.6.8-2.6 2.5-3.2z"/></symbol><symbol id="i-video" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2.5"/><path d="M16 10.5l5-3v9l-5-3"/></symbol><symbol id="i-image" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="15" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 17l4.8-4.5 3.5 3 3-2.6 4.7 4.1"/></symbol><symbol id="i-megaphone" viewBox="0 0 24 24"><path d="M4 10v4a1 1 0 0 0 1 1h2l8 4.5v-15L7 9H5a1 1 0 0 0-1 1z"/><path d="M18.5 9.5a3.5 3.5 0 0 1 0 5M8 15l1 4.5h2.5"/></symbol><symbol id="i-share" viewBox="0 0 24 24"><circle cx="6" cy="12" r="2.5"/><circle cx="17.5" cy="6" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="M8.2 10.8l7-3.6M8.2 13.2l7 3.6"/></symbol><symbol id="i-layers" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5M3.5 16.5L12 21l8.5-4.5"/></symbol><symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-8.96 6 6 0 0 1 11.5 1.5A3.75 3.75 0 0 1 17 18.5z"/></symbol><symbol id="i-cpu" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5"/><path d="M10 10h4v4h-4zM9.5 3.5v3M14.5 3.5v3M9.5 17.5v3M14.5 17.5v3M3.5 9.5h3M3.5 14.5h3M17.5 9.5h3M17.5 14.5h3"/></symbol><symbol id="i-code" viewBox="0 0 24 24"><path d="M8.5 7.5L4 12l4.5 4.5M15.5 7.5L20 12l-4.5 4.5M13.5 5l-3 14"/></symbol><symbol id="i-desktop" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12" rx="2.5"/><path d="M9 20h6M12 16.5V20"/></symbol><symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="3" width="10" height="18" rx="2.5"/><path d="M11 17.5h2"/></symbol><symbol id="i-apple" viewBox="0 0 24 24"><path d="M15.5 3.5c0 1.6-1.3 3-3 3 0-1.7 1.4-3 3-3z"/><path d="M12.4 8.3c.9 0 1.7-.8 3.2-.8 1.4 0 2.6.7 3.3 1.8-2.8 1.6-2.3 5.4.5 6.5-.7 1.9-2.2 4.7-4 4.7-1.1 0-1.5-.7-2.9-.7s-1.9.7-3 .7c-2 0-4.5-4.2-4.5-7.6 0-3.2 2.1-5 4.1-5 1.4 0 2.4.4 3.3.4z"/></symbol><symbol id="i-windows" viewBox="0 0 24 24"><path d="M4 6.2l7-1v6.3H4zM12.5 5L20 3.9v7.6h-7.5zM4 13h7v6.3l-7-1zM12.5 13H20v7.6l-7.5-1.1z"/></symbol></defs></svg>
+<a class="tc-skip" href="#main-content">Saltar al contenido</a>
+<header class="tc-nav" data-nav>
+  <div class="tc-nav__pill">
+    <a class="tc-brand" href="/" aria-label="TrustCore, inicio">
+      <img src="/assets/trustcore-mark-120.png" alt="" width="110" height="120">
+      <span class="tc-brand__word">TrustCore</span>
+    </a>
+    <nav aria-label="Principal">
+      <ul class="tc-nav__links">
+        <li class="tc-nav__item tc-nav__item--mega">
+          <button class="tc-nav__link" type="button" aria-expanded="false" aria-controls="tc-menu-productos" data-menu-toggle>Productos <svg class="tc-ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="tc-menu tc-menu--mega" id="tc-menu-productos">
+          <div class="tc-menu__group">
+            <p class="tc-menu__label">Para tu empresa</p>
+            <a class="tc-menu__item" style="--i:0" href="/productos/trustinfacts"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-invoice"/></svg></span><span><span class="tc-menu__name">TrustInFacts</span><span class="tc-menu__desc">Facturación VeriFactu, IVA e IPSI</span></span></a>
+            <a class="tc-menu__item" style="--i:1" href="/productos/trustintime"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-clock"/></svg></span><span><span class="tc-menu__name">TrustInTime</span><span class="tc-menu__desc">Control horario, fichaje y ausencias</span></span></a>
+            <a class="tc-menu__item" style="--i:2" href="/productos/genai"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-spark"/></svg></span><span><span class="tc-menu__name">GenAI</span><span class="tc-menu__desc">Contenido para redes, con tu aprobación</span></span></a>
+          </div>
+          <div class="tc-menu__group">
+            <p class="tc-menu__label">Apps del estudio</p>
+            <a class="tc-menu__item" style="--i:3" href="/productos/orquesta"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-graph"/></svg></span><span><span class="tc-menu__name">Orquesta</span><span class="tc-menu__desc">Dirige un equipo de IAs</span></span></a>
+            <a class="tc-menu__item" style="--i:4" href="/productos/corrector-fiscal"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-filecheck"/></svg></span><span><span class="tc-menu__name">Corrector Fiscal</span><span class="tc-menu__desc">Revisa modelos de la AEAT</span></span></a>
+            <a class="tc-menu__item" style="--i:5" href="/productos/nido"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-home"/></svg></span><span><span class="tc-menu__name">Nido</span><span class="tc-menu__desc">Buscador privado de vivienda</span></span></a>
+            <a class="tc-menu__item" style="--i:6" href="/productos/lacre"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-doc"/></svg></span><span><span class="tc-menu__name">Lacre</span><span class="tc-menu__desc">Editor de PDF sin nube</span></span></a>
+          </div>
+          <div class="tc-menu__group">
+            <p class="tc-menu__label">Para tu Windows</p>
+            <a class="tc-menu__item" style="--i:7" href="/productos/purus"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-cpu"/></svg></span><span><span class="tc-menu__name">Purus</span><span class="tc-menu__desc">Drivers NVIDIA limpios y modo juego</span></span></a>
+            <a class="tc-menu__item" style="--i:8" href="/productos/ordo"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-layers"/></svg></span><span><span class="tc-menu__name">Ordo</span><span class="tc-menu__desc">Ordena y encuentra tus ficheros</span></span></a>
+            <a class="tc-menu__item" style="--i:9" href="/productos/custos"><span class="tc-menu__ico"><svg class="tc-ico" aria-hidden="true"><use href="#i-shield"/></svg></span><span><span class="tc-menu__name">Custos</span><span class="tc-menu__desc">El guardián de tu Windows</span></span></a>
+          </div>
+            <a class="tc-menu__all" style="--i:10" href="/productos">Ver todos los productos <svg class="tc-ico" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          </div>
+        </li>
+        <li class="tc-nav__item">
+          <button class="tc-nav__link" type="button" aria-expanded="false" aria-controls="tc-menu-soluciones" data-menu-toggle>Soluciones <svg class="tc-ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="tc-menu" id="tc-menu-soluciones">
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:0" href="/facturacion-para-tiendas">Para tiendas</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:1" href="/facturacion-para-instaladores">Para instaladores</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:2" href="/gestoria">Para gestorías</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:3" href="/software-verifactu-ipsi-ceuta-melilla">IPSI Ceuta y Melilla</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:4" href="/comparativa/verifactu-ipsi-trustcore-vs-erp-generico">Comparativa con un ERP</a>
+          </div>
+        </li>
+        <li class="tc-nav__item"><a class="tc-nav__link" href="/precios">Precios</a></li>
+        <li class="tc-nav__item"><a class="tc-nav__link" href="/aprende">Aprende</a></li>
+        <li class="tc-nav__item">
+          <button class="tc-nav__link" type="button" aria-expanded="false" aria-controls="tc-menu-recursos" data-menu-toggle>Recursos <svg class="tc-ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <div class="tc-menu tc-menu--end" id="tc-menu-recursos">
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:0" href="/clientes">Clientes</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:1" href="/blog">Blog</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:2" href="/simulador-hipoteca">Simulador de hipoteca</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:3" href="/funcionalidades">Funcionalidades</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:4" href="/como-funciona">Cómo funciona</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:5" href="/quienes-somos">Sobre nosotros</a>
+            <a class="tc-menu__item tc-menu__item--plain" style="--i:6" href="/contacto">Contacto</a>
+          </div>
+        </li>
+      </ul>
+    </nav>
+    <button class="tc-btn tc-btn--primary tc-btn--sm tc-nav__cta" type="button" data-calendar-open data-magnet data-track="header_demo">
+      <span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-cal"/></svg> <span>Agendar<span class="tc-nav__cta-more"> demo</span></span></span>
+    </button>
+    <button class="tc-nav__burger" type="button" aria-expanded="false" aria-controls="tc-sheet" aria-label="Abrir menú" data-sheet-toggle>
+      <span></span><span></span>
+    </button>
+    <span class="tc-nav__progress" aria-hidden="true"></span>
+  </div>
+</header>
+<div class="tc-sheet" id="tc-sheet" data-sheet role="dialog" aria-modal="true" aria-label="Menú">
+  <p class="tc-sheet__label">Para tu empresa</p>
+  <a class="tc-sheet__link" href="/productos/trustinfacts">TrustInFacts <small>Facturación</small></a>
+  <a class="tc-sheet__link" href="/productos/trustintime">TrustInTime <small>Control horario</small></a>
+  <a class="tc-sheet__link" href="/productos/genai">GenAI <small>Redes sociales</small></a>
+  <p class="tc-sheet__label">Apps del estudio</p>
+  <a class="tc-sheet__link" href="/productos/orquesta">Orquesta <small>Escritorio</small></a>
+  <a class="tc-sheet__link" href="/productos/corrector-fiscal">Corrector Fiscal <small>Escritorio</small></a>
+  <a class="tc-sheet__link" href="/productos/nido">Nido <small>Escritorio</small></a>
+  <a class="tc-sheet__link" href="/productos/lacre">Lacre <small>Escritorio</small></a>
+  <p class="tc-sheet__label">Para tu Windows</p>
+  <a class="tc-sheet__link" href="/productos/purus">Purus <small>Windows</small></a>
+  <a class="tc-sheet__link" href="/productos/ordo">Ordo <small>Windows</small></a>
+  <a class="tc-sheet__link" href="/productos/custos">Custos <small>Windows</small></a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/productos">Ver todos los productos</a>
+  <p class="tc-sheet__label">Soluciones</p>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/facturacion-para-tiendas">Para tiendas</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/facturacion-para-instaladores">Para instaladores</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/gestoria">Para gestorías</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/software-verifactu-ipsi-ceuta-melilla">IPSI Ceuta y Melilla</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/comparativa/verifactu-ipsi-trustcore-vs-erp-generico">Comparativa con un ERP</a>
+  <p class="tc-sheet__label">TrustCore</p>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/precios">Precios</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/aprende">Aprende</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/clientes">Clientes</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/blog">Blog</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/simulador-hipoteca">Simulador de hipoteca</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/funcionalidades">Funcionalidades</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/como-funciona">Cómo funciona</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/quienes-somos">Sobre nosotros</a>
+  <a class="tc-sheet__link tc-sheet__link--sm" href="/contacto">Contacto</a>
+  <button class="tc-btn tc-btn--primary" type="button" data-calendar-open data-track="mobile_menu_demo"><span class="tc-btn__label">Agendar demo <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+</div>
+<!--/NAV-->
+
+<main id="main-content">
+
+  <!-- Hero -->
+  <section class="tc-sec tc-sec--night tc-phero tc-phero--short tone-dark p-hip-hero" aria-labelledby="hip-t">
+    <div class="tc-sec__in tc-phero__in" data-intro>
+      <div class="tc-glow tc-glow--a" aria-hidden="true"></div>
+      <div class="tc-glow tc-glow--b" aria-hidden="true"></div>
+      <div class="tc-wrap tc-phero__top">
+        <div class="tc-phero__copy">
+          <nav class="tc-mono tc-crumbs" aria-label="Migas de pan" data-reveal="rise" style="--delay:80ms">
+            <ol><li><a href="/">Inicio</a></li><li><a href="/blog">Recursos</a></li><li><span aria-current="page">Simulador de hipoteca</span></li></ol>
+          </nav>
+          <p class="p-hip-kicker" data-reveal="rise" style="--delay:120ms"><span class="tc-chip tc-chip--hi"><svg class="tc-ico" aria-hidden="true"><use href="#i-home"/></svg> Herramienta gratis</span><span class="tc-chip"><svg class="tc-ico" aria-hidden="true"><use href="#i-lock"/></svg> Sin registro</span><span class="tc-chip"><svg class="tc-ico" aria-hidden="true"><use href="#i-shield"/></svg> Se calcula en tu navegador</span></p>
+          <h1 class="tc-display tc-phero__title p-hip-title" id="hip-t" data-reveal="words" style="--delay:160ms">Simulador de <span class="tc-hl">hipoteca</span></h1>
+          <p class="tc-lead" data-reveal="focus" style="--delay:320ms">Cuota mensual, intereses, gastos de compra y ahorro que necesitas de verdad. Fija, variable o mixta, y compara dos escenarios lado a lado.</p>
+        </div>
+        <div class="p-hip-vis" aria-hidden="true" data-reveal="tilt" style="--delay:520ms">
+          <div class="tc-leaf tc-leaf--glass tc-leaf--tr p-hip-vis__card">
+            <p class="tc-mono">Ejemplo · 200.000 € · 30 años · 3 %</p>
+            <p class="p-hip-vis__n">843<small>,21 €</small><em>/mes</em></p>
+            <div class="p-hip-vis__bars"><i style="--h:94%;--c:18%"></i><i style="--h:92%;--c:22%"></i><i style="--h:90%;--c:27%"></i><i style="--h:87%;--c:32%"></i><i style="--h:84%;--c:38%"></i><i style="--h:80%;--c:45%"></i><i style="--h:76%;--c:52%"></i><i style="--h:71%;--c:60%"></i><i style="--h:66%;--c:68%"></i><i style="--h:60%;--c:77%"></i><i style="--h:54%;--c:86%"></i><i style="--h:48%;--c:95%"></i></div>
+            <p class="p-hip-vis__leg"><span><i class="p-hip-dot p-hip-dot--cap"></i>Capital</span><span><i class="p-hip-dot p-hip-dot--int"></i>Intereses</span></p>
+          </div>
+          <span class="tc-float tc-float--a"><span class="tc-num">%</span><span><b>Sistema francés</b><small>cuota constante</small></span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="tc-sec tc-wave" aria-hidden="true"><i data-plx></i><i data-plx></i><i data-plx></i></div>
+
+  <!-- Calculadora -->
+  <section class="tc-sec tc-sec--mist tone-light p-hip-calc" aria-labelledby="hip-calc-t">
+    <div class="tc-sec__in tc-pad tc-pad--top-0">
+      <div class="tc-wrap">
+        <header class="tc-head p-hip-head">
+          <p class="tc-mono tc-mono--hi" data-reveal="rise">Calculadora</p>
+          <h2 class="tc-display tc-h3" id="hip-calc-t" data-reveal="words">Mueve los deslizadores y <span class="tc-hl">mira cómo cambia tu cuota.</span></h2>
+        </header>
+
+        <noscript><div class="tc-note tc-note--warn"><svg class="tc-ico" aria-hidden="true"><use href="#i-alert"/></svg><div><b>Necesita JavaScript.</b> El cálculo se hace en tu navegador, así que no se envía nada a ningún servidor.</div></div></noscript>
+
+        <div class="p-hip-app" id="hip-app">
+
+          <!-- Entradas -->
+          <form class="tc-leaf tc-leaf--raised p-hip-in" onsubmit="return false" aria-label="Datos de la hipoteca" novalidate>
+            <fieldset class="p-hip-group">
+              <legend class="tc-mono">1 · La vivienda</legend>
+              <div class="tc-field p-hip-fx">
+                <label for="hip-p">Precio de la vivienda</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-p" type="number" inputmode="decimal" min="20000" max="5000000" step="1000" data-k="p" aria-describedby="err-p" autocomplete="off"><span aria-hidden="true">€</span></div>
+                <input class="p-hip-range" type="range" min="50000" max="1000000" step="5000" data-k="p" aria-label="Precio de la vivienda, deslizador">
+                <p class="tc-field__err" id="err-p" data-err="p" role="alert"></p>
+              </div>
+              <div class="tc-field p-hip-fx">
+                <label for="hip-a">Entrada (ahorro que aportas)</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-a" type="number" inputmode="decimal" min="0" step="1000" data-k="a" aria-describedby="err-a hint-a" autocomplete="off"><span aria-hidden="true">€</span></div>
+                <div class="p-hip-quick" role="group" aria-label="Entrada rápida como porcentaje del precio"><button class="tc-chip" type="button" data-pct="10">10 %</button><button class="tc-chip" type="button" data-pct="20">20 %</button><button class="tc-chip" type="button" data-pct="30">30 %</button></div>
+                <p class="tc-field__hint" id="hint-a">Sin contar los gastos de compra: se suman aparte.</p>
+                <p class="tc-field__err" id="err-a" data-err="a" role="alert"></p>
+              </div>
+              <div class="p-hip-row">
+                <div class="tc-field">
+                  <label for="hip-c">Comunidad autónoma</label>
+                  <select class="tc-select" id="hip-c" data-k="c">
+                    <option value="and" data-itp="7" data-tax="10" data-taxn="IVA">Andalucía</option>
+                    <option value="ara" data-itp="8" data-tax="10" data-taxn="IVA">Aragón</option>
+                    <option value="ast" data-itp="8" data-tax="10" data-taxn="IVA">Asturias</option>
+                    <option value="bal" data-itp="8" data-tax="10" data-taxn="IVA">Baleares</option>
+                    <option value="can" data-itp="6.5" data-tax="3" data-taxn="IGIC">Canarias</option>
+                    <option value="cant" data-itp="9" data-tax="10" data-taxn="IVA">Cantabria</option>
+                    <option value="cyl" data-itp="8" data-tax="10" data-taxn="IVA">Castilla y León</option>
+                    <option value="clm" data-itp="9" data-tax="10" data-taxn="IVA">Castilla-La Mancha</option>
+                    <option value="cat" data-itp="10" data-tax="10" data-taxn="IVA">Cataluña</option>
+                    <option value="val" data-itp="10" data-tax="10" data-taxn="IVA">C. Valenciana</option>
+                    <option value="ext" data-itp="8" data-tax="10" data-taxn="IVA">Extremadura</option>
+                    <option value="gal" data-itp="8" data-tax="10" data-taxn="IVA">Galicia</option>
+                    <option value="mad" data-itp="6" data-tax="10" data-taxn="IVA">Madrid</option>
+                    <option value="mur" data-itp="7.75" data-tax="10" data-taxn="IVA">Murcia</option>
+                    <option value="nav" data-itp="6" data-tax="10" data-taxn="IVA">Navarra</option>
+                    <option value="pv" data-itp="4" data-tax="10" data-taxn="IVA">País Vasco</option>
+                    <option value="rio" data-itp="7" data-tax="10" data-taxn="IVA">La Rioja</option>
+                    <option value="ceu" data-itp="6" data-tax="0.5" data-taxn="IPSI">Ceuta</option>
+                    <option value="mel" data-itp="6" data-tax="0.5" data-taxn="IPSI">Melilla</option>
+                  </select>
+                </div>
+                <div class="tc-field">
+                  <span class="tc-label" id="lbl-n">Tipo de vivienda</span>
+                  <div class="p-hip-seg" role="radiogroup" aria-labelledby="lbl-n">
+                    <label><input type="radio" name="n" value="0" data-k="n" checked><span>Usada</span></label>
+                    <label><input type="radio" name="n" value="1" data-k="n"><span>Nueva</span></label>
+                  </div>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="p-hip-group">
+              <legend class="tc-mono">2 · La hipoteca</legend>
+              <div class="tc-field p-hip-fx">
+                <label for="hip-y">Plazo</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-y" type="number" inputmode="numeric" min="5" max="40" step="1" data-k="y" aria-describedby="err-y" autocomplete="off"><span aria-hidden="true">años</span></div>
+                <input class="p-hip-range" type="range" min="5" max="40" step="1" data-k="y" aria-label="Plazo en años, deslizador">
+                <p class="tc-field__err" id="err-y" data-err="y" role="alert"></p>
+              </div>
+              <div class="tc-field">
+                <span class="tc-label" id="lbl-t">Tipo de interés</span>
+                <div class="p-hip-seg p-hip-seg--3" role="radiogroup" aria-labelledby="lbl-t">
+                  <label><input type="radio" name="t" value="f" data-k="t" checked><span>Fijo</span></label>
+                  <label><input type="radio" name="t" value="v" data-k="t"><span>Variable</span></label>
+                  <label><input type="radio" name="t" value="m" data-k="t"><span>Mixto</span></label>
+                </div>
+              </div>
+              <div class="tc-field p-hip-fx" data-for="fm">
+                <label for="hip-r">Tipo fijo (TIN)</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-r" type="number" inputmode="decimal" min="0" max="15" step="0.05" data-k="r" aria-describedby="err-r" autocomplete="off"><span aria-hidden="true">%</span></div>
+                <input class="p-hip-range" type="range" min="0" max="8" step="0.05" data-k="r" aria-label="Tipo fijo, deslizador">
+                <p class="tc-field__err" id="err-r" data-err="r" role="alert"></p>
+              </div>
+              <div class="p-hip-row" data-for="vm">
+                <div class="tc-field">
+                  <label for="hip-e">Euríbor</label>
+                  <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-e" type="number" inputmode="decimal" min="-1" max="15" step="0.01" data-k="e" aria-describedby="err-e" autocomplete="off"><span aria-hidden="true">%</span></div>
+                  <p class="tc-field__err" id="err-e" data-err="e" role="alert"></p>
+                </div>
+                <div class="tc-field">
+                  <label for="hip-d">Diferencial</label>
+                  <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-d" type="number" inputmode="decimal" min="0" max="10" step="0.05" data-k="d" aria-describedby="err-d" autocomplete="off"><span aria-hidden="true">%</span></div>
+                  <p class="tc-field__err" id="err-d" data-err="d" role="alert"></p>
+                </div>
+              </div>
+              <p class="tc-field__hint p-hip-hint" data-for="vm">El Euríbor es editable: pon el valor del Euríbor a 12 meses que quieras simular. El 2,25 % es un valor de partida de ejemplo.</p>
+              <div class="tc-field p-hip-fx" data-for="m">
+                <label for="hip-k">Años a tipo fijo</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-k" type="number" inputmode="numeric" min="1" max="39" step="1" data-k="k" aria-describedby="err-k" autocomplete="off"><span aria-hidden="true">años</span></div>
+                <input class="p-hip-range" type="range" min="1" max="39" step="1" data-k="k" aria-label="Años a tipo fijo, deslizador">
+                <p class="tc-field__err" id="err-k" data-err="k" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <fieldset class="p-hip-group">
+              <legend class="tc-mono">3 · Tus ingresos (opcional)</legend>
+              <div class="tc-field">
+                <label for="hip-i">Ingresos netos mensuales</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-i" type="number" inputmode="decimal" min="0" step="50" data-k="i" aria-describedby="err-i hint-i" autocomplete="off" placeholder="Para la tasa de esfuerzo"><span aria-hidden="true">€</span></div>
+                <p class="tc-field__hint" id="hint-i">No se guarda ni va en el enlace que compartes.</p>
+                <p class="tc-field__err" id="err-i" data-err="i" role="alert"></p>
+              </div>
+            </fieldset>
+
+            <div class="p-hip-actions">
+              <button class="tc-btn tc-btn--primary tc-btn--sm" type="button" data-hip-copy data-track="hip_copiar_enlace"><span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-link"/></svg> Copiar enlace</span></button>
+              <button class="tc-btn tc-btn--ghost tc-btn--sm" type="button" data-hip-reset data-track="hip_restablecer"><span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-refresh"/></svg> Restablecer</span></button>
+            </div>
+          </form>
+
+          <!-- Resultados -->
+          <section class="tc-leaf tc-leaf--night tc-leaf--tr tone-dark p-hip-out" id="hip-res" aria-label="Resultados">
+            <p class="tc-mono tc-mono--hi">Tu cuota mensual</p>
+            <p class="p-hip-cuota" aria-hidden="true"><span class="p-hip-cuota__n" data-o="cuota">0</span><span class="p-hip-cuota__c" data-o="cuota-c">,00</span><span class="p-hip-cuota__u">€<small>/mes</small></span></p>
+            <p class="p-hip-after" data-o="after"></p>
+            <div class="sr-only" id="hip-sr" aria-live="polite" aria-atomic="true"></div>
+
+            <div class="p-hip-meter" id="hip-ltv" data-state="ok">
+              <p class="p-hip-meter__t"><span class="tc-mono">Financiación (LTV)</span><b class="tc-num" data-o="ltv">—</b></p>
+              <div class="p-hip-meter__track" aria-hidden="true"><i></i><u></u></div>
+              <p class="p-hip-meter__s tc-mono"><span>0 %</span><span>80 % habitual</span><span>100 %</span></p>
+            </div>
+
+            <dl class="p-hip-stats">
+              <div><dt>Importe financiado</dt><dd data-o="loan">—</dd></div>
+              <div><dt>Intereses totales</dt><dd data-o="int">—</dd></div>
+              <div><dt>Coste total del préstamo</dt><dd data-o="total">—</dd></div>
+              <div class="is-hi"><dt>Ahorro necesario real</dt><dd data-o="need">—</dd></div>
+            </dl>
+
+            <div class="p-hip-split" id="hip-split" aria-hidden="true">
+              <p class="tc-mono"><span>Capital <b data-o="cap-pct"></b></span><span>Intereses <b data-o="int-pct"></b></span></p>
+              <div><i></i></div>
+            </div>
+
+            <div class="p-hip-meter" id="hip-eff" data-state="ok" hidden>
+              <p class="p-hip-meter__t"><span class="tc-mono">Tasa de esfuerzo</span><b class="tc-num" data-o="eff">—</b></p>
+              <div class="p-hip-meter__track p-hip-meter__track--eff" aria-hidden="true"><i></i><u></u></div>
+              <p class="p-hip-meter__s tc-mono"><span data-o="eff-t"></span></p>
+              <p class="p-hip-small" data-o="eff-need"></p>
+            </div>
+
+            <div class="p-hip-alerts" id="hip-alerts"></div>
+
+            <div class="p-hip-actions">
+              <a class="tc-btn tc-btn--secondary tc-btn--sm" href="#amortizacion" data-track="hip_ver_tabla"><span class="tc-btn__label">Ver amortización <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-down"/></svg></span></a>
+              <button class="tc-btn tc-btn--ghost tc-btn--sm" type="button" data-hip-copy data-track="hip_copiar_enlace_res"><span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-link"/></svg> Copiar enlace</span></button>
+            </div>
+          </section>
+
+          <!-- Gastos -->
+          <section class="tc-leaf tc-leaf--tint tc-leaf--br p-hip-gx" aria-labelledby="hip-gx-t">
+            <p class="tc-mono tc-mono--hi">Gastos de compra</p>
+            <h3 class="tc-display tc-h4" id="hip-gx-t">¿Cuánto ahorro necesitas de verdad?</h3>
+            <dl class="p-hip-ledger">
+              <div><dt>Entrada</dt><dd data-o="entrada">—</dd></div>
+              <div><dt><span data-o="imp-l">ITP</span> <small>impuesto de la vivienda, <span data-o="ccaa"></span></small></dt><dd data-o="imp">—</dd></div>
+              <div><dt>Notaría, registro y gestoría de la compra <small>≈ 1 % del precio</small></dt><dd data-o="not">—</dd></div>
+              <div><dt>Tasación <small>la paga el comprador</small></dt><dd data-o="tas">—</dd></div>
+              <div class="is-free"><dt>Gastos de constitución de la hipoteca <small>los paga el banco desde la Ley 5/2019</small></dt><dd>0 €</dd></div>
+              <div class="is-total"><dt>Ahorro necesario <small data-o="need-pct"></small></dt><dd data-o="need2">—</dd></div>
+            </dl>
+            <p class="p-hip-small">Gastos de compra sin la entrada: <b class="tc-num" data-o="gtotal">—</b>. Impuestos orientativos y generales por comunidad, sin bonificaciones ni tipos reducidos. En vivienda nueva se usa IVA del 10 % (IGIC 3 % en Canarias, IPSI 0,5 % en Ceuta y Melilla) más AJD orientativo del 1,5 %, que varía según la comunidad.</p>
+          </section>
+        </div>
+
+        <div class="p-hip-notes">
+          <div class="tc-note"><svg class="tc-ico" aria-hidden="true"><use href="#i-info"/></svg><div><b>Cómo se calcula.</b> Sistema francés: cuota constante con intereses decrecientes y capital creciente. En variable simulamos el Euríbor constante; en mixta recalculamos la cuota al pasar a variable sobre el capital pendiente. Es una foto de hoy, no una previsión.</div></div>
+          <div class="tc-note tc-note--warn"><svg class="tc-ico" aria-hidden="true"><use href="#i-alert"/></svg><div><b>Orientativo, no vinculante.</b> Esto no es una oferta ni asesoramiento financiero. Tu banco aplicará su tipo, vinculaciones y comisiones. Pide siempre la FEIN.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Gráfico y tabla -->
+  <section class="tc-sec tc-sec--paper tone-light p-hip-amort" id="amortizacion" aria-labelledby="hip-am-t">
+    <div class="tc-sec__in tc-pad">
+      <div class="tc-wrap">
+        <header class="tc-head">
+          <p class="tc-mono tc-mono--hi" data-reveal="rise">Amortización</p>
+          <h2 class="tc-display tc-h3" id="hip-am-t" data-reveal="words">Cuánto va a <span class="tc-hl">capital y cuánto a intereses.</span></h2>
+        </header>
+        <div class="tc-leaf tc-leaf--night tc-leaf--tl tone-dark p-hip-chartcard" data-reveal="rise">
+          <p class="p-hip-leg"><span><i class="p-hip-dot p-hip-dot--cap"></i>Capital pagado</span><span><i class="p-hip-dot p-hip-dot--int"></i>Intereses pagados</span><span class="tc-mono">por año</span></p>
+          <div class="p-hip-chart" id="hip-chart"></div>
+          <p class="p-hip-readout" id="hip-readout" aria-hidden="true"></p>
+          <p class="p-hip-small" data-o="cross"></p>
+        </div>
+        <details class="p-hip-details" data-reveal="rise">
+          <summary><span>Tabla de amortización anual</span><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+          <div class="tc-table-wrap" tabindex="0" role="region" aria-label="Tabla de amortización anual">
+            <table class="tc-table tc-table--stack">
+              <caption>Cuota al cierre de cada año, capital e intereses pagados y deuda pendiente</caption>
+              <thead><tr><th scope="col">Año</th><th scope="col">Cuota mensual</th><th scope="col">Capital pagado</th><th scope="col">Intereses</th><th scope="col">Pendiente</th></tr></thead>
+              <tbody id="hip-tbody"></tbody>
+            </table>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- Comparador -->
+  <section class="tc-sec tc-sec--night tone-dark p-hip-cmp-sec" aria-labelledby="hip-cmp-t">
+    <div class="tc-sec__in tc-pad">
+      <div class="tc-wrap">
+        <header class="tc-head">
+          <p class="tc-mono tc-mono--hi" data-reveal="rise">Comparador</p>
+          <h2 class="tc-display tc-h3" id="hip-cmp-t" data-reveal="words">¿25 años o 30? <span class="tc-hl">Compáralo con tus números.</span></h2>
+          <p class="tc-lead" data-reveal="focus" style="--delay:160ms">El escenario A es el de la calculadora. Cambia el plazo o el tipo del B y mira la diferencia en cuota e intereses. Mismo importe financiado y mismo Euríbor.</p>
+        </header>
+        <div class="p-hip-cmp" id="hip-cmp">
+          <div class="tc-leaf tc-leaf--glass p-hip-sc">
+            <p class="tc-mono tc-mono--hi">Escenario A <span class="p-hip-sc__tag">el de arriba</span></p>
+            <p class="p-hip-sc__cuota"><span data-o="a-cuota">—</span></p>
+            <p class="tc-mono p-hip-sc__sub">cuota inicial al mes</p>
+            <ul class="p-hip-sc__facts">
+              <li><span>Plazo</span><b data-o="a-plazo">—</b></li>
+              <li><span>Tipo</span><b data-o="a-tipo">—</b></li>
+              <li><span>Intereses</span><b data-o="a-int">—</b></li>
+              <li><span>Coste total</span><b data-o="a-tot">—</b></li>
+            </ul>
+            <div class="p-hip-bar2" id="hip-cmp-a" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="tc-leaf tc-leaf--glass tc-leaf--br p-hip-sc p-hip-sc--b">
+            <p class="tc-mono tc-mono--hi">Escenario B</p>
+            <p class="p-hip-sc__cuota"><span data-o="b-cuota">—</span></p>
+            <p class="tc-mono p-hip-sc__sub">cuota inicial al mes</p>
+            <div class="p-hip-sc__ctl">
+              <div class="tc-field p-hip-fx">
+                <label for="hip-by">Plazo</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-by" type="number" inputmode="numeric" min="5" max="40" step="1" data-k="by" aria-describedby="err-by" autocomplete="off"><span aria-hidden="true">años</span></div>
+                <input class="p-hip-range" type="range" min="5" max="40" step="1" data-k="by" aria-label="Plazo del escenario B, deslizador">
+                <p class="tc-field__err" id="err-by" data-err="by" role="alert"></p>
+              </div>
+              <div class="tc-field">
+                <span class="tc-label" id="lbl-bt">Tipo</span>
+                <div class="p-hip-seg p-hip-seg--3" role="radiogroup" aria-labelledby="lbl-bt">
+                  <label><input type="radio" name="bt" value="f" data-k="bt" checked><span>Fijo</span></label>
+                  <label><input type="radio" name="bt" value="v" data-k="bt"><span>Variable</span></label>
+                  <label><input type="radio" name="bt" value="m" data-k="bt"><span>Mixto</span></label>
+                </div>
+              </div>
+              <div class="tc-field" data-bfor="fm">
+                <label for="hip-br">Tipo fijo</label>
+                <div class="p-hip-unit"><input class="tc-input tc-num" id="hip-br" type="number" inputmode="decimal" min="0" max="15" step="0.05" data-k="br" aria-describedby="err-br" autocomplete="off"><span aria-hidden="true">%</span></div>
+                <p class="tc-field__err" id="err-br" data-err="br" role="alert"></p>
+              </div>
+            </div>
+            <ul class="p-hip-sc__facts">
+              <li><span>Plazo</span><b data-o="b-plazo">—</b></li>
+              <li><span>Tipo</span><b data-o="b-tipo">—</b></li>
+              <li><span>Intereses</span><b data-o="b-int">—</b></li>
+              <li><span>Coste total</span><b data-o="b-tot">—</b></li>
+            </ul>
+            <div class="p-hip-bar2 p-hip-bar2--b" id="hip-cmp-b" aria-hidden="true"><i></i></div>
+          </div>
+          <div class="p-hip-diff" aria-live="polite">
+            <div class="p-hip-diff__i" id="hip-d-cuota" data-sign="0"><span class="tc-mono">B respecto a A · cuota</span><b data-o="d-cuota">—</b></div>
+            <div class="p-hip-diff__i" id="hip-d-int" data-sign="0"><span class="tc-mono">B respecto a A · intereses</span><b data-o="d-int">—</b></div>
+            <p class="p-hip-diff__t" data-o="cmp-sum"></p>
+            <p class="p-hip-diff__t" data-o="cmp-msg"></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="tc-sec tc-sec--day tone-light p-hip-faq" id="faq-hipoteca" aria-labelledby="faq-t">
+    <div class="tc-sec__in tc-pad">
+      <div class="tc-wrap tc-wrap--spine">
+        <div class="tc-split tc-split--4-8 tc-split--top">
+          <header class="tc-head">
+            <p class="tc-mono tc-mono--hi" data-reveal="rise">FAQ</p>
+            <h2 class="tc-display tc-h2" id="faq-t" data-reveal="words">Preguntas sobre la hipoteca.</h2>
+            <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Lo básico antes de ir al banco.</p>
+          </header>
+          <div class="tc-acc" data-stagger style="--step:70ms">
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Cuánto dinero me puede prestar el banco?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>Depende de tus ingresos, tus deudas y del valor de la vivienda. Como referencia, lo habitual es financiar hasta el 80 % del menor entre el precio de compraventa y la tasación, y que la cuota no pase del 30–35 % de tus ingresos netos mensuales. El simulador te avisa cuando superas el 80 % de financiación o el 35 % de tasa de esfuerzo.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Qué porcentaje de financiación es lo normal?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>El 80 % del valor de tasación o compraventa es el estándar del mercado. Algunos bancos llegan al 90 % o más con un perfil muy sólido o con garantías adicionales, pero es la excepción y suele encarecer las condiciones. Con el 80 % tendrás que aportar el 20 % restante de tu bolsillo más los gastos de la compra.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Qué es la tasa de esfuerzo y cuál es la recomendable?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>Es el porcentaje de tus ingresos netos mensuales que se va en la cuota de la hipoteca. Por debajo del 30 % se considera cómoda, entre el 30 % y el 35 % es el límite habitual y por encima del 35 % el banco suele ver demasiado riesgo, y a ti te quedará poco margen para imprevistos. Si indicas tus ingresos, el simulador la calcula en verde, ámbar o rojo.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Hipoteca fija, variable o mixta?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>En la fija la cuota no cambia nunca: pagas más estabilidad. En la variable el tipo es el Euríbor más un diferencial y la cuota se revisa, normalmente cada año: puede bajar o subir. La mixta combina unos años a tipo fijo y el resto a variable. Aquí simulamos la parte variable con el Euríbor constante, así que es una foto de hoy, no una predicción.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Qué gastos tiene comprar una vivienda además del precio?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>En una vivienda usada pagas el Impuesto de Transmisiones Patrimoniales (ITP), que depende de la comunidad autónoma y suele estar entre el 4 % y el 10 %. En una vivienda nueva pagas IVA (10 %, IGIC del 3 % en Canarias, IPSI del 0,5 % en Ceuta y Melilla) más el Impuesto de Actos Jurídicos Documentados. A eso suma notaría, registro y gestoría de la compra, en torno al 1 % del precio, y la tasación, unos 400 €.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Quién paga los gastos de la hipoteca desde la Ley 5/2019?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>Desde la Ley 5/2019 reguladora de los contratos de crédito inmobiliario, el banco paga la notaría, el registro, la gestoría y el impuesto de actos jurídicos documentados de la constitución de la hipoteca. Tú pagas la tasación y las copias de la escritura que pidas. Los gastos de la compraventa (impuesto de la vivienda, notaría y registro de la compra) siguen siendo del comprador.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿El resultado del simulador es vinculante?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>No. Es una estimación orientativa que no constituye una oferta vinculante ni asesoramiento financiero. El banco calculará tu cuota con su propio tipo, vinculaciones (seguros, nómina) y comisiones, y los impuestos reales pueden variar por bonificaciones o situación personal. Pide siempre la ficha de información precontractual (FEIN) a cada banco.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-hipoteca" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Guardáis los datos que introduzco?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>No. Todo el cálculo se hace en tu navegador y no se envía ningún dato a ningún servidor. El enlace que puedes copiar guarda solo los parámetros de la simulación en la dirección de la página, sin tus ingresos, y no los vemos.</p></div>
+            </details>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Siguiente paso: Nido -->
+  <section class="tc-sec tc-sec--paper tone-light" aria-labelledby="hip-next-t">
+    <div class="tc-sec__in tc-pad tc-pad--sm">
+      <div class="tc-wrap">
+        <div class="tc-leaf tc-leaf--lg tc-leaf--night tc-leaf--tr tone-dark tc-spot p-hip-next" data-reveal="tilt">
+          <p class="tc-mono tc-mono--hi">Siguiente paso</p>
+          <h2 class="tc-display tc-h3" id="hip-next-t">Ya sabes cuánto puedes pagar. <span class="tc-hl">Ahora busca piso sin dar tus datos.</span></h2>
+          <p class="tc-lead">Nido busca a la vez en varios portales, junta los anuncios repetidos y se queda en tu equipo: sin cuenta y sin que nadie vea qué buscas.</p>
+          <div class="tc-cta-row">
+            <a class="tc-btn tc-btn--primary" href="/productos/nido" data-magnet data-track="hip_next_nido"><span class="tc-btn__label">Conocer Nido <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+            <a class="tc-btn tc-btn--secondary" href="/blog" data-track="hip_next_blog"><span class="tc-btn__label">Ver más recursos</span></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Cierre -->
+  <section class="tc-pool" id="contacto" data-live aria-labelledby="cta-t">
+    <div class="tc-pool__in tone-dark">
+      <div class="tc-pool__rings" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+      <div class="tc-wrap tc-pool__copy">
+        <p class="tc-mono tc-mono--hi" data-reveal="rise">Demo gratuita de 15 min</p>
+        <h2 class="tc-display tc-pool__title" id="cta-t" data-reveal="words">¿Lo vemos con <span class="tc-hl">tu caso?</span></h2>
+        <p class="tc-lead" data-reveal="focus" style="--delay:200ms">Si tienes un negocio, te enseñamos facturación VeriFactu, IPSI y control horario en vivo.</p>
+        <button class="tc-btn tc-btn--primary tc-btn--xl" type="button" data-calendar-open data-magnet data-track="hip_cta_demo" data-reveal="pop" style="--delay:320ms">
+          <span class="tc-btn__label">Agendar demo <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
+        <div class="tc-pool__contact" data-reveal="rise" style="--delay:420ms">
+          <a href="tel:+34666609299" data-track="hip_cta_tel"><svg class="tc-ico" aria-hidden="true"><use href="#i-phone"/></svg> <span class="tc-num">666 60 92 99</span></a>
+          <a href="mailto:info@trustcore.es" data-track="hip_cta_mail"><svg class="tc-ico" aria-hidden="true"><use href="#i-mail"/></svg> info@trustcore.es</a>
+        </div>
+        <p class="tc-mono" data-reveal="rise" style="--delay:480ms">Respuesta en menos de 1 h en horario laboral</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<!--FOOTER-->
+<footer class="tc-foot tone-dark">
+  <div class="tc-wrap">
+    <div class="tc-foot__grid">
+      <div class="tc-foot__brand">
+        <a class="tc-brand" href="/" aria-label="TrustCore, inicio">
+          <img src="/assets/trustcore-mark-120.png" alt="" width="110" height="120" loading="lazy">
+          <span class="tc-brand__word">TrustCore</span>
+        </a>
+        <p>Software con IA hecho en Ceuta para quitar trabajo repetido a empresas y personas.</p>
+        <ul class="tc-foot__contact">
+          <li><a href="tel:+34666609299" data-track="footer_tel"><svg class="tc-ico" aria-hidden="true"><use href="#i-phone"/></svg> 666 60 92 99</a></li>
+          <li><a href="mailto:info@trustcore.es" data-track="footer_mail"><svg class="tc-ico" aria-hidden="true"><use href="#i-mail"/></svg> info@trustcore.es</a></li>
+        </ul>
+        <p class="tc-foot__note">Respuesta en menos de 1 h en horario laboral</p>
+        <div class="tc-foot__awards">
+          <span class="tc-chip tc-chip--gold"><svg class="tc-ico" aria-hidden="true"><use href="#i-award"/></svg> TOP101 Spain Up Nation 2026</span>
+          <span class="tc-chip tc-chip--gold"><svg class="tc-ico" aria-hidden="true"><use href="#i-trophy"/></svg> Alhambra Venture 2026</span>
+          <span class="tc-chip tc-chip--hi"><svg class="tc-ico" aria-hidden="true"><use href="#i-award"/></svg> #1 CeutaTech 2026</span>
+        </div>
+      </div>
+      <nav aria-label="Productos">
+        <p class="tc-foot__title">Productos</p>
+        <ul>
+          <li><a href="/productos/trustinfacts">TrustInFacts</a></li>
+          <li><a href="/productos/trustintime">TrustInTime</a></li>
+          <li><a href="/productos/genai">GenAI</a></li>
+          <li><a href="/productos/orquesta">Orquesta</a></li>
+          <li><a href="/productos/corrector-fiscal">Corrector Fiscal</a></li>
+          <li><a href="/productos/nido">Nido</a></li>
+          <li><a href="/productos/lacre">Lacre</a></li>
+          <li><a href="/productos/purus">Purus</a></li>
+          <li><a href="/productos/ordo">Ordo</a></li>
+          <li><a href="/productos/custos">Custos</a></li>
+          <li><a href="/productos">Todos los productos</a></li>
+          <li><a href="/precios">Precios</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Soluciones">
+        <p class="tc-foot__title">Soluciones</p>
+        <ul>
+          <li><a href="/facturacion-para-tiendas">Para tiendas</a></li>
+          <li><a href="/facturacion-para-instaladores">Para instaladores</a></li>
+          <li><a href="/gestoria">Para gestorías</a></li>
+          <li><a href="/software-verifactu-ipsi-ceuta-melilla">IPSI Ceuta y Melilla</a></li>
+          <li><a href="/comparativa/verifactu-ipsi-trustcore-vs-erp-generico">Comparativa con un ERP</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Recursos">
+        <p class="tc-foot__title">Recursos</p>
+        <ul>
+          <li><a href="/clientes">Clientes</a></li>
+          <li><a href="/blog">Blog</a></li>
+          <li><a href="/simulador-hipoteca">Simulador de hipoteca</a></li>
+          <li><a href="/aprende">Aprende</a></li>
+          <li><a href="/funcionalidades">Funcionalidades</a></li>
+          <li><a href="/como-funciona">Cómo funciona</a></li>
+          <li><a href="/quienes-somos">Sobre nosotros</a></li>
+          <li><a href="/contacto">Contacto</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Legal">
+        <p class="tc-foot__title">Legal</p>
+        <ul>
+          <li><a href="/aviso-legal">Aviso legal</a></li>
+          <li><a href="/privacidad">Privacidad</a></li>
+          <li><a href="/cookies">Cookies</a></li>
+          <li><a href="/terminos">Términos</a></li>
+          <li><button type="button" data-cookie-settings>Configurar cookies</button></li>
+        </ul>
+        <div class="tc-foot__trust trustpilot-widget" data-locale="es-ES" data-template-id="56278e9abfbbba0bdcd568bc" data-businessunit-id="69ccd4d8492775765d89c81b" data-style-height="52px" data-style-width="100%" data-token="210d26f3-dae6-47ce-9378-aa7d0c10d633">
+          <a href="https://es.trustpilot.com/review/trustcore.es" target="_blank" rel="noopener" data-track="footer_trustpilot" aria-label="Reséñanos en Trustpilot"><span class="tc-foot__trust-pre">Reséñanos en</span> <svg class="tc-ico" aria-hidden="true"><use href="#i-star"/></svg> Trustpilot</a>
+        </div>
+      </nav>
+    </div>
+
+    <div class="tc-foot__backers">
+      <p class="tc-foot__title">Acelerado y respaldado por</p>
+      <div class="tc-foot__backers-row">
+        <img class="tc-foot__cof" src="/COF_Logo.png" alt="Acelerado por Ceuta Open Future y El Ángulo" width="1000" height="355" loading="lazy">
+        <div class="tc-foot__tile">
+          <img src="/assets/logo-impulsa-startup.png" alt="Impulsa Startup" width="297" height="128" loading="lazy" style="--w:107px">
+          <img src="/assets/logos-camara-fondos-europeos.png" alt="Cofinanciado por la Unión Europea, Ministerio de Trabajo y Economía Social, Fondos Europeos y Cámara de Comercio de España" width="1299" height="79" loading="lazy" style="--w:756px">
+        </div>
+      </div>
+    </div>
+
+    <div class="tc-foot__base">
+      <span>© 2026 TrustCore · MOHAMED AZUMIK RAMI · NIF 46154066N · Ceuta, España</span>
+      <span>Hecho en Ceuta · Cloud europeo · RGPD</span>
+    </div>
+    <p class="tc-foot__word" aria-hidden="true">TrustCore</p>
+  </div>
+</footer>
+<!--/FOOTER-->
+
+<script>
+/* Simulador de hipoteca: cálculo 100 % en el navegador, sin red ni dependencias. */
+(function () {
+  'use strict';
+  /* ===== Cálculo (puro, sin DOM) ===== */
+  var AJD_NUEVA = 1.5, NOTARIA_PCT = 1, TASACION = 400;
+
+  function pmt(B, rate, n) {
+    if (n <= 0 || B <= 0) return 0;
+    var i = rate / 1200;
+    return i === 0 ? B / n : B * i / (1 - Math.pow(1 + i, -n));
+  }
+
+  /* o: { mode: 'f'|'v'|'m', rf: tipo fijo %, rv: tipo variable % (euríbor + diferencial), kf: años fijos } */
+  function schedule(P, years, o) {
+    var n = Math.round(years * 12), bal = P, rows = [], tInt = 0, pay = 0, curRate = null;
+    var cuota0 = 0, cuotaF = 0, cuotaMax = 0, yc = 0, yi = 0;
+    for (var m = 0; m < n; m++) {
+      var rate = o.mode === 'f' ? o.rf : o.mode === 'v' ? o.rv : (m < o.kf * 12 ? o.rf : o.rv);
+      if (rate !== curRate) { curRate = rate; pay = pmt(bal, rate, n - m); }
+      var it = bal * rate / 1200, cap = pay - it;
+      if (m === n - 1 || cap > bal) cap = bal;
+      bal = Math.max(0, bal - cap); tInt += it; yc += cap; yi += it;
+      if (m === 0) cuota0 = pay;
+      if (pay > cuotaMax) cuotaMax = pay;
+      cuotaF = pay;
+      if (m % 12 === 11 || m === n - 1) {
+        rows.push({ y: Math.floor(m / 12) + 1, cuota: pay, cap: yc, int: yi, bal: bal });
+        yc = 0; yi = 0;
+      }
+    }
+    return { cuota0: cuota0, cuotaF: cuotaF, cuotaMax: cuotaMax, tInt: tInt, rows: rows, total: P + tInt };
+  }
+
+  /* opt: { itp, tax, taxName } de la comunidad; devuelve el desglose de gastos de compra */
+  function gastos(price, nueva, opt) {
+    var c = function (x) { return String(x).replace('.', ','); };
+    var imp, label, ajd = 0, iva = 0;
+    if (nueva) { iva = price * opt.tax / 100; ajd = price * AJD_NUEVA / 100; imp = iva + ajd; label = opt.taxName + ' ' + c(opt.tax) + ' % + AJD ' + c(AJD_NUEVA) + ' %'; }
+    else { imp = price * opt.itp / 100; label = 'ITP ' + c(opt.itp) + ' %'; }
+    var nr = price * NOTARIA_PCT / 100;
+    return { imp: imp, impLabel: label, notaria: nr, tasacion: TASACION, total: imp + nr + TASACION };
+  }
+
+  var api = { pmt: pmt, schedule: schedule, gastos: gastos };
+  if (typeof window === 'undefined') { module.exports = api; return; }
+
+  /* ===== Interfaz ===== */
+  var d = document, root = d.getElementById('hip-app'); if (!root) return;
+  var $ = function (s, r) { return (r || d).querySelector(s); };
+  var $$ = function (s, r) { return [].slice.call((r || d).querySelectorAll(s)); };
+  var nf0 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
+  var nf2 = new Intl.NumberFormat('es-ES', { style: 'currency', currency: 'EUR', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  var nfp = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 2 });
+  var nfp1 = new Intl.NumberFormat('es-ES', { maximumFractionDigits: 1 });
+  var eur = function (v) { return nf0.format(Math.round(v)); };
+  var pct = function (v) { return nfp.format(v) + ' %'; };
+  var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  var DEF = { p: 250000, a: 50000, y: 30, t: 'f', r: 2.75, e: 2.25, d: 0.6, k: 5, c: 'and', n: 0, by: 25, bt: 'f', br: 2.75, i: '' };
+  var S = {}; Object.keys(DEF).forEach(function (k) { S[k] = DEF[k]; });
+  var LIM = { p: [20000, 5000000], y: [5, 40], r: [0, 15], e: [-1, 15], d: [0, 10], k: [1, 39], by: [5, 40], br: [0, 15] };
+  var NUM = ['p', 'a', 'y', 'r', 'e', 'd', 'k', 'by', 'br'];
+
+  var ccaa = {};
+  $$('#hip-c option').forEach(function (o) { ccaa[o.value] = { itp: +o.dataset.itp, tax: +o.dataset.tax, taxName: o.dataset.taxn, name: o.textContent }; });
+
+  function num(v) { var x = parseFloat(String(v).replace(',', '.')); return isFinite(x) ? x : NaN; }
+  function clamp(v, k) { return Math.min(LIM[k][1], Math.max(LIM[k][0], v)); }
+
+  /* ----- Estado en el hash (sin ingresos ni datos personales) ----- */
+  function readHash() {
+    var h = location.hash.replace(/^#/, ''); if (h.indexOf('=') < 0) return;
+    h.split('&').forEach(function (kv) {
+      var p = kv.split('='), k = p[0], v = decodeURIComponent(p[1] || '');
+      if (!(k in DEF) || k === 'i') return;
+      if (NUM.indexOf(k) >= 0) { var x = num(v); if (isFinite(x)) S[k] = LIM[k] ? clamp(x, k) : Math.max(0, x); }
+      else if (k === 't' || k === 'bt') { if ('fvm'.indexOf(v) >= 0 && v) S[k] = v; }
+      else if (k === 'c') { if (ccaa[v]) S.c = v; }
+      else if (k === 'n') S.n = v === '1' ? 1 : 0;
+    });
+  }
+  var hashTimer;
+  function writeHash() {
+    clearTimeout(hashTimer);
+    hashTimer = setTimeout(function () {
+      var parts = Object.keys(DEF).filter(function (k) { return k !== 'i'; }).map(function (k) { return k + '=' + encodeURIComponent(S[k]); });
+      try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
+    }, 250);
+  }
+
+  /* ----- Entradas ----- */
+  function setField(k) {
+    $$('[data-k="' + k + '"]', root).forEach(function (el) {
+      if (el.type === 'radio') el.checked = el.value === String(S[k]);
+      else if (el !== d.activeElement || el.type === 'range') el.value = S[k];
+    });
+  }
+  function paintRange(el) {
+    var mn = +el.min, mx = +el.max, v = Math.min(mx, Math.max(mn, +el.value || mn));
+    el.style.setProperty('--p', ((v - mn) / (mx - mn) * 100).toFixed(1) + '%');
+  }
+  function syncAll() {
+    Object.keys(DEF).forEach(setField);
+    $$('.p-hip-range', root).forEach(paintRange);
+    var c = $('#hip-c'); if (c) c.value = S.c;
+    $$('[data-k="n"]', root).forEach(function (el) { el.checked = String(S.n) === el.value; });
+  }
+
+  function onInput(e) {
+    var el = e.target, k = el.getAttribute('data-k'); if (!k) return;
+    if (k === 't' || k === 'bt' || k === 'c') S[k] = el.value;
+    else if (k === 'n') S.n = +el.value;
+    else if (k === 'i') S.i = el.value;
+    else { S[k] = el.value === '' ? NaN : num(el.value); }
+    if (el.type === 'range') { S[k] = +el.value; }
+    syncOthers(el, k);
+    calc(); writeHash();
+  }
+  function syncOthers(src, k) {
+    $$('[data-k="' + k + '"]', root).forEach(function (el) {
+      if (el === src || el.type === 'radio') return;
+      if (el.type === 'range') { if (isFinite(S[k])) el.value = S[k]; paintRange(el); }
+      else if (isFinite(S[k]) && el !== d.activeElement) el.value = S[k];
+    });
+    if (src.type === 'range') paintRange(src);
+  }
+
+  /* ----- Validación ----- */
+  function validate() {
+    var err = {};
+    if (!isFinite(S.p)) err.p = 'Indica el precio de la vivienda.';
+    else if (S.p < LIM.p[0] || S.p > LIM.p[1]) err.p = 'El precio debe estar entre ' + eur(LIM.p[0]) + ' y ' + eur(LIM.p[1]) + '.';
+    if (!isFinite(S.a) || S.a < 0) err.a = 'Indica cuánto aportas de entrada (0 si nada).';
+    else if (!err.p && S.a > S.p) err.a = 'La entrada no puede superar el precio de la vivienda.';
+    if (!isFinite(S.y) || S.y < LIM.y[0] || S.y > LIM.y[1]) err.y = 'El plazo debe estar entre 5 y 40 años.';
+    if (S.t !== 'v' && (!isFinite(S.r) || S.r < 0 || S.r > LIM.r[1])) err.r = 'El tipo fijo debe estar entre 0 y 15 %.';
+    if (S.t !== 'f') {
+      if (!isFinite(S.e) || S.e < LIM.e[0] || S.e > LIM.e[1]) err.e = 'Euríbor entre -1 y 15 %.';
+      if (!isFinite(S.d) || S.d < 0 || S.d > LIM.d[1]) err.d = 'Diferencial entre 0 y 10 %.';
+    }
+    if (S.t === 'm' && (!isFinite(S.k) || S.k < 1 || S.k > 39 || (isFinite(S.y) && S.k >= S.y))) err.k = 'Los años a tipo fijo deben ser menos que el plazo (mínimo 1).';
+    if (S.i !== '' && !(num(S.i) > 0)) err.i = 'Introduce un importe mayor que 0 o déjalo vacío.';
+    if (!isFinite(S.by) || S.by < LIM.by[0] || S.by > LIM.by[1]) err.by = 'El plazo debe estar entre 5 y 40 años.';
+    if (S.bt !== 'v' && (!isFinite(S.br) || S.br < 0 || S.br > LIM.r[1])) err.br = 'El tipo debe estar entre 0 y 15 %.';
+    return err;
+  }
+  function showErrors(err) {
+    $$('[data-err]', root).forEach(function (box) {
+      var k = box.getAttribute('data-err'), inputs = $$('[data-k="' + k + '"]', root);
+      box.textContent = err[k] || '';
+      inputs.forEach(function (el) { if (el.type !== 'radio') el.setAttribute('aria-invalid', err[k] ? 'true' : 'false'); });
+    });
+  }
+
+  /* ----- Escenarios ----- */
+  function optsFor(mode, rf) {
+    var ev = isFinite(S.e) ? S.e : 0, dv = isFinite(S.d) ? S.d : 0;
+    return { mode: mode, rf: rf, rv: Math.max(0, ev + dv), kf: isFinite(S.k) ? S.k : 5 };
+  }
+
+  /* ----- Salida ----- */
+  var shown = 0, anim;
+  function setCuota(v) {
+    var big = $('[data-o="cuota"]'), cents = $('[data-o="cuota-c"]');
+    function paint(x) {
+      var s = nf2.format(x).replace(/\s?€/, '').replace(/ /g, ''), i = s.lastIndexOf(',');
+      big.textContent = s.slice(0, i); cents.textContent = s.slice(i);
+    }
+    cancelAnimationFrame(anim);
+    if (reduce || !isFinite(v) || Math.abs(v - shown) < 1) { shown = v; paint(isFinite(v) ? v : 0); return; }
+    var from = shown, t0 = performance.now(), dur = 520;
+    (function step(t) {
+      var k = Math.min(1, (t - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      paint(from + (v - from) * e);
+      if (k < 1) anim = requestAnimationFrame(step); else shown = v;
+    })(t0);
+  }
+  function out(name, txt) { $$('[data-o="' + name + '"]').forEach(function (el) { el.textContent = txt; }); }
+  function setState(el, st) { if (el) el.setAttribute('data-state', st); }
+
+  var srTimer;
+  function announce(txt) { clearTimeout(srTimer); srTimer = setTimeout(function () { $('#hip-sr').textContent = txt; }, 700); }
+
+  function chart(sc, host) {
+    var rows = sc.rows, W = 720, H = 280, L = 54, R = 10, T = 12, B = 30, iw = W - L - R, ih = H - T - B;
+    var max = 0; rows.forEach(function (r) { max = Math.max(max, r.cap + r.int); });
+    var step = Math.pow(10, Math.floor(Math.log10(max || 1))), top = Math.ceil(max / step) * step;
+    if (top / step < 2) top = step * 2;
+    var bw = iw / rows.length, g = Math.max(1, bw * 0.18), s = '';
+    for (var i = 0; i <= 4; i++) {
+      var yv = top * i / 4, y = T + ih - ih * i / 4;
+      s += '<line class="p-hip-grid" x1="' + L + '" x2="' + (W - R) + '" y1="' + y.toFixed(1) + '" y2="' + y.toFixed(1) + '"/>';
+      s += '<text class="p-hip-ax" x="' + (L - 8) + '" y="' + (y + 4).toFixed(1) + '" text-anchor="end">' + nfp1.format(yv / 1000) + ' k</text>';
+    }
+    var every = Math.ceil(rows.length / 10);
+    rows.forEach(function (r, i) {
+      var x = L + i * bw + g / 2, w = bw - g, hc = ih * r.cap / top, hi = ih * r.int / top, yb = T + ih;
+      s += '<g class="p-hip-bar" data-y="' + i + '"><rect class="p-hip-bar__bg" x="' + (L + i * bw).toFixed(1) + '" y="' + T + '" width="' + bw.toFixed(1) + '" height="' + ih + '"/>' +
+        '<rect class="p-hip-cap" x="' + x.toFixed(1) + '" y="' + (yb - hc).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hc.toFixed(1) + '" rx="' + Math.min(3, w / 2).toFixed(1) + '"/>' +
+        '<rect class="p-hip-int" x="' + x.toFixed(1) + '" y="' + (yb - hc - hi).toFixed(1) + '" width="' + w.toFixed(1) + '" height="' + hi.toFixed(1) + '" rx="' + Math.min(3, w / 2).toFixed(1) + '"/></g>';
+      if (i % every === 0 || i === rows.length - 1) s += '<text class="p-hip-ax" x="' + (L + i * bw + bw / 2).toFixed(1) + '" y="' + (H - 8) + '" text-anchor="middle">' + r.y + '</text>';
+    });
+    host.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" role="img" aria-label="Gráfico de barras: capital e intereses que pagas cada año. La tabla siguiente tiene los mismos datos." preserveAspectRatio="xMidYMid meet">' + s + '</svg>';
+  }
+
+  var cur = null; /* último resultado principal para lectura del gráfico */
+  function readout(i) {
+    var r = cur && cur.rows[i], el = $('#hip-readout'); if (!r) return;
+    el.innerHTML = '<b>Año ' + r.y + '</b> · capital <span class="p-hip-k p-hip-k--cap">' + eur(r.cap) + '</span> · intereses <span class="p-hip-k p-hip-k--int">' + eur(r.int) + '</span> · pendiente ' + eur(r.bal);
+  }
+
+  function table(sc) {
+    var h = '';
+    sc.rows.forEach(function (r) {
+      h += '<tr><th scope="row" data-num>Año ' + r.y + '</th><td data-label="Cuota mensual" data-num>' + nf2.format(r.cuota) + '</td><td data-label="Capital pagado" data-num>' + eur(r.cap) + '</td><td data-label="Intereses" data-num>' + eur(r.int) + '</td><td data-label="Capital pendiente" data-num>' + eur(r.bal) + '</td></tr>';
+    });
+    $('#hip-tbody').innerHTML = h;
+  }
+
+  function alerts(list) {
+    var box = $('#hip-alerts');
+    box.innerHTML = list.map(function (a) {
+      return '<div class="tc-note tc-note--' + a.t + '"><svg class="tc-ico" aria-hidden="true"><use href="#i-' + (a.t === 'ok' ? 'check' : 'alert') + '"/></svg><div>' + a.h + '</div></div>';
+    }).join('');
+  }
+
+  function calc() {
+    var err = validate(); showErrors(err);
+    var mode = S.t, k = S.k;
+    $$('[data-for]', root).forEach(function (el) { el.hidden = el.getAttribute('data-for').indexOf(mode) < 0; });
+    $$('[data-bfor]', root).forEach(function (el) { el.hidden = el.getAttribute('data-bfor').indexOf(S.bt) < 0; });
+    var bad = err.p || err.a || err.y || err.r || err.e || err.d || err.k;
+    var res = $('#hip-res');
+    if (bad) {
+      res.setAttribute('data-invalid', '1');
+      out('loan', '—'); out('ltv', '—'); out('int', '—'); out('total', '—'); out('after', '');
+      setCuota(0); announce('Hay datos que corregir antes de calcular la cuota.');
+      alerts([{ t: 'warn', h: '<b>Revisa los datos.</b> ' + (err.p || err.a || err.y || err.r || err.e || err.d || err.k) }]);
+      return;
+    }
+    res.removeAttribute('data-invalid');
+    var price = S.p, entrada = S.a, loan = price - entrada, ltv = loan / price * 100;
+    var opt = ccaa[S.c], g = gastos(price, !!S.n, opt);
+    var sc = loan > 0 ? schedule(loan, S.y, optsFor(S.t, isFinite(S.r) ? S.r : 0)) : { cuota0: 0, cuotaF: 0, cuotaMax: 0, tInt: 0, rows: [], total: 0 };
+    cur = sc;
+
+    setCuota(sc.cuota0);
+    var changes = Math.abs(sc.cuotaF - sc.cuota0) > 0.5;
+    var after = '';
+    if (loan > 0 && S.t === 'm') after = 'Tras ' + S.k + ' años (tipo variable): ' + nf2.format(sc.rows.length ? paymentAfter(sc) : 0) + ' al mes';
+    else if (loan > 0 && S.t === 'v') after = 'Cuota inicial con el Euríbor actual constante';
+    else if (loan > 0) after = 'Cuota fija durante ' + S.y + ' años';
+    else after = 'No necesitas hipoteca con esta entrada';
+    out('after', after);
+    out('loan', eur(loan)); out('ltv', nfp1.format(ltv) + ' %');
+    out('int', eur(sc.tInt)); out('total', eur(sc.total));
+    out('entrada', eur(entrada)); out('imp', eur(g.imp)); out('imp-l', g.impLabel); out('not', eur(g.notaria)); out('tas', eur(g.tasacion));
+    out('gtotal', eur(g.total)); out('need', eur(entrada + g.total)); out('need2', eur(entrada + g.total));
+    out('need-pct', nfp1.format((entrada + g.total) / price * 100) + ' % del precio');
+    out('ccaa', opt.name);
+
+    var ltvBar = $('#hip-ltv'); ltvBar.style.setProperty('--v', (Math.min(100, ltv) / 100).toFixed(3));
+    setState(ltvBar, loan <= 0 ? 'ok' : ltv > 95 ? 'err' : ltv > 80 ? 'warn' : 'ok');
+    var cap = loan > 0 ? loan / sc.total * 100 : 100;
+    $('#hip-split').style.setProperty('--v', (cap / 100).toFixed(3));
+    out('cap-pct', nfp1.format(cap) + ' %'); out('int-pct', nfp1.format(100 - cap) + ' %');
+
+    /* tasa de esfuerzo */
+    var inc = num(S.i), eff = $('#hip-eff'), list = [];
+    if (S.i !== '' && inc > 0 && loan > 0) {
+      var ratio = sc.cuotaMax / inc * 100, st = ratio <= 30 ? 'ok' : ratio <= 35 ? 'warn' : 'err';
+      eff.hidden = false; setState(eff, st); eff.style.setProperty('--v', (Math.min(50, ratio) / 50).toFixed(3));
+      out('eff', nfp1.format(ratio) + ' %');
+      out('eff-t', st === 'ok' ? 'Cómoda (hasta el 30 %)' : st === 'warn' ? 'Ajustada (30–35 %)' : 'Alta (más del 35 %)');
+      out('eff-need', 'Para quedar en el 30 % necesitarías ingresos netos de ' + eur(sc.cuotaMax / 0.3) + ' al mes.');
+      if (st === 'err') list.push({ t: 'warn', h: '<b>Tasa de esfuerzo alta (' + nfp1.format(ratio) + ' %).</b> El banco difícilmente la aprobará y te quedará poco margen. Prueba con más entrada, más plazo o una vivienda más barata.' });
+    } else { eff.hidden = true; }
+    if (loan > 0 && ltv > 80) list.push({ t: 'warn', h: '<b>Financias el ' + nfp1.format(ltv) + ' %.</b> Lo habitual es el 80 %: para llegar a él necesitarías una entrada de ' + eur(price * 0.2) + ' (te faltan ' + eur(Math.max(0, price * 0.2 - entrada)) + '). Por encima del 80 % cuesta más conseguirla y suele encarecerse.' });
+    if (loan > 0 && S.t !== 'f') list.push({ t: 'info', h: S.t === 'v' ? '<b>Variable simulada con el Euríbor constante.</b> La cuota real se revisará cada año según el Euríbor y puede subir o bajar.' : '<b>Mixta:</b> a partir del año ' + (S.k + 1) + ' la cuota se recalcula con el Euríbor actual constante; en la realidad variará.' });
+    if (loan > 0 && ltv <= 80 && !list.length) list.push({ t: 'ok', h: '<b>Dentro de lo habitual.</b> Financias el ' + nfp1.format(ltv) + ' % del precio.' });
+    alerts(list);
+
+    if (loan > 0) {
+      chart(sc, $('#hip-chart')); table(sc);
+      var cross = sc.rows.filter(function (r) { return r.cap > r.int; })[0];
+      out('cross', cross ? 'Hasta el año ' + (cross.y - 1 || 1) + ' pagas más intereses que capital; desde el año ' + cross.y + ' la balanza se invierte.' : 'Durante todo el plazo pagas más intereses que capital.');
+      if (cross && cross.y === 1) out('cross', 'Desde el primer año pagas más capital que intereses.');
+      readout(Math.min(sc.rows.length - 1, 0));
+    } else { $('#hip-chart').innerHTML = ''; $('#hip-tbody').innerHTML = ''; out('cross', ''); $('#hip-readout').textContent = ''; }
+
+    announce(loan > 0 ? 'Cuota mensual ' + nf2.format(sc.cuota0) + '. Importe financiado ' + eur(loan) + ', ' + nfp1.format(ltv) + ' por ciento del precio. Intereses totales ' + eur(sc.tInt) + '. Ahorro necesario ' + eur(entrada + g.total) + '.' : 'No necesitas hipoteca. Ahorro necesario ' + eur(entrada + g.total) + '.');
+    compare(loan);
+  }
+  function paymentAfter(sc) { /* cuota final del tramo variable */ return sc.cuotaF; }
+
+  /* ----- Comparador ----- */
+  function compare(loan) {
+    var A = cur, bErr = validate();
+    var box = $('#hip-cmp'); if (loan <= 0 || bErr.by || bErr.br) { box.setAttribute('data-off', '1'); out('cmp-msg', loan <= 0 ? 'Sin hipoteca no hay nada que comparar.' : (bErr.by || bErr.br)); return; }
+    box.removeAttribute('data-off'); out('cmp-msg', '');
+    var B = schedule(loan, S.by, optsFor(S.bt, isFinite(S.br) ? S.br : 0));
+    out('a-plazo', S.y + ' años'); out('b-plazo', S.by + ' años');
+    out('a-tipo', modeText(S.t, S.r)); out('b-tipo', modeText(S.bt, S.br));
+    out('a-cuota', nf2.format(A.cuota0)); out('b-cuota', nf2.format(B.cuota0));
+    out('a-int', eur(A.tInt)); out('b-int', eur(B.tInt));
+    out('a-tot', eur(A.total)); out('b-tot', eur(B.total));
+    var mx = Math.max(A.tInt, B.tInt, 1);
+    $('#hip-cmp-a').style.setProperty('--v', (A.tInt / mx).toFixed(3));
+    $('#hip-cmp-b').style.setProperty('--v', (B.tInt / mx).toFixed(3));
+    var dc = B.cuota0 - A.cuota0, di = B.tInt - A.tInt;
+    function diff(v, unit, big) { return Math.abs(v) < 0.5 ? 'igual' : (v > 0 ? '+' : '−') + (big ? eur(Math.abs(v)) : nf2.format(Math.abs(v))) + unit; }
+    out('d-cuota', diff(dc, ' al mes')); out('d-int', diff(di, '', true));
+    $('#hip-d-cuota').setAttribute('data-sign', Math.abs(dc) < 0.5 ? '0' : dc > 0 ? '+' : '-');
+    $('#hip-d-int').setAttribute('data-sign', Math.abs(di) < 0.5 ? '0' : di > 0 ? '+' : '-');
+    var t = 'Con el escenario B pagas ' + (Math.abs(dc) < 0.5 ? 'la misma cuota' : nf2.format(Math.abs(dc)) + ' ' + (dc > 0 ? 'más' : 'menos') + ' al mes') + ' y ' + (Math.abs(di) < 0.5 ? 'los mismos intereses' : eur(Math.abs(di)) + ' ' + (di > 0 ? 'más' : 'menos') + ' de intereses en total') + '.';
+    out('cmp-sum', t);
+  }
+  function modeText(m, r) {
+    return m === 'f' ? 'Fijo ' + pct(isFinite(r) ? r : 0) : m === 'v' ? 'Variable ' + pct(Math.max(0, (isFinite(S.e) ? S.e : 0) + (isFinite(S.d) ? S.d : 0))) : 'Mixto ' + pct(isFinite(r) ? r : 0) + ' + variable';
+  }
+
+  /* ----- Acciones ----- */
+  function toast(msg, bad) { if (window.TC && TC.toast) TC.toast(msg, bad ? { tone: 'err' } : undefined); }
+  function copyLink() {
+    clearTimeout(hashTimer);
+    var parts = Object.keys(DEF).filter(function (k) { return k !== 'i'; }).map(function (k) { return k + '=' + encodeURIComponent(S[k]); });
+    var url = location.origin + location.pathname + '#' + parts.join('&');
+    try { history.replaceState(null, '', '#' + parts.join('&')); } catch (e) {}
+    try { navigator.clipboard.writeText(url).then(function () { toast('Enlace copiado (sin tus ingresos)'); }, function () { toast('No se pudo copiar el enlace', true); }); } catch (e) { toast('No se pudo copiar el enlace', true); }
+  }
+  function reset() { Object.keys(DEF).forEach(function (k) { S[k] = DEF[k]; }); $$('[data-k="i"]', root).forEach(function (el) { el.value = ''; }); syncAll(); calc(); writeHash(); }
+
+  root.addEventListener('input', onInput);
+  root.addEventListener('change', onInput);
+  $$('[data-hip-copy]').forEach(function (b) { b.addEventListener('click', copyLink); });
+  $$('[data-hip-reset]').forEach(function (b) { b.addEventListener('click', reset); });
+  $$('[data-pct]', root).forEach(function (b) {
+    b.addEventListener('click', function () {
+      if (!isFinite(S.p)) return;
+      S.a = Math.round(S.p * (+b.getAttribute('data-pct')) / 100); setField('a'); calc(); writeHash();
+    });
+  });
+  var chartHost = $('#hip-chart');
+  chartHost.addEventListener('pointerover', function (e) { var g = e.target.closest && e.target.closest('[data-y]'); if (g) readout(+g.getAttribute('data-y')); });
+
+  window.addEventListener('hashchange', function () { if (location.hash.indexOf('=') < 0) return; readHash(); syncAll(); calc(); });
+  readHash(); syncAll(); calc();
+})();
+</script>
+<script src="/assets/js/consent.bdd1909c.min.js" defer></script>
+<script src="/assets/js/components.59853027.min.js" defer></script>
+</body>
+</html>
