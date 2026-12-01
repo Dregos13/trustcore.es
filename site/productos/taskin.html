@@ -54,7 +54,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="/assets/css/site.34d9d789.min.css">
+  <link rel="stylesheet" href="/assets/css/site.2952f7cf.min.css">
   <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
 </head>
 <body class="tc-body p-taskin">
@@ -190,7 +190,7 @@
           <div class="tc-leaf tc-leaf--glass tc-leaf--sm tc-leaf--br tc-spot p-taskin-get" data-reveal="rise" style="--delay:820ms">
             <p class="tc-mono tc-mono--hi">App móvil · Android</p>
             <div class="tc-cta-row">
-              <a class="tc-btn tc-btn--primary" href="#precio" data-magnet data-track="taskin_hero_precio"><span class="tc-btn__label">Probar 3 días gratis <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="tc-btn tc-btn--primary" href="#precio" data-magnet data-track="taskin_hero_precio"><span class="tc-btn__label">Conseguir TaskIn · 3 días gratis <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
               <a class="tc-btn tc-btn--ghost" href="#flujo" data-track="taskin_hero_flujo"><span class="tc-btn__label">Ver cómo funciona</span></a>
             </div>
             <ul class="p-taskin-get__facts">
@@ -326,9 +326,9 @@
     <div class="tc-sec__in tc-pad">
       <div class="tc-wrap">
         <header class="tc-head tc-head--center">
-          <p class="tc-mono tc-mono--hi" data-reveal="rise">Precio</p>
-          <h2 class="tc-display tc-h2" id="s-buy" data-reveal="words">Un precio. <span class="tc-hl">Todo incluido.</span></h2>
-          <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Pruébala 3 días gratis. Sin permanencia: cancelas cuando quieras desde tu portal de cliente.</p>
+          <p class="tc-mono tc-mono--hi" data-reveal="rise">Cómo conseguir TaskIn</p>
+          <h2 class="tc-display tc-h2" id="s-buy" data-reveal="words">La suscripción se contrata <span class="tc-hl">aquí, en la web.</span></h2>
+          <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Dentro de la app no hay pagos: eliges tu plan en esta página y luego activas tu cuenta en el móvil. Los dos planes incluyen 3 días gratis y no tienen permanencia.</p>
         </header>
 
         <div class="tc-appdl p-taskin-plans">
@@ -356,11 +356,14 @@
           </article>
         </div>
 
-        <ul class="tc-facts tc-appdl__steps" data-reveal="rise">
-          <li><svg class="tc-ico" aria-hidden="true"><use href="#i-card"/></svg> <span><b>1. Suscríbete</b> con Stripe, pago seguro. Usa el correo con el que quieras entrar en la app.</span></li>
-          <li><svg class="tc-ico" aria-hidden="true"><use href="#i-mobile"/></svg> <span><b>2. Instala TaskIn</b> en tu Android y pulsa «Activar mi cuenta» con ese correo y una contraseña.</span></li>
-          <li><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> <span><b>3. A trabajar.</b> Un tour guiado te enseña la app con datos de ejemplo.</span></li>
-        </ul>
+        <h3 class="tc-h3 p-taskin-how__t" data-reveal="rise">Así se empieza, en cuatro pasos</h3>
+        <ol class="p-taskin-how" data-stagger style="--step:60ms">
+          <li class="tc-leaf tc-leaf--raised tc-leaf--tl" data-reveal="rise"><svg class="tc-ico" aria-hidden="true"><use href="#i-card"/></svg> <b>Paga con tu correo</b> <span>Pulsa «Empezar» en el plan mensual o anual y paga con Stripe. Apunta bien el correo: es el que usarás en la app.</span></li>
+          <li class="tc-leaf tc-leaf--raised tc-leaf--tr" data-reveal="rise"><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> <b>Tu cuenta se activa sola</b> <span>En cuanto se confirma el pago, tu cuenta queda lista. No tienes que esperar a nadie ni rellenar nada más.</span></li>
+          <li class="tc-leaf tc-leaf--raised tc-leaf--tl" data-reveal="rise"><svg class="tc-ico" aria-hidden="true"><use href="#i-mobile"/></svg> <b>Instala y activa</b> <span>Descarga TaskIn desde Google Play, pulsa «Activar mi cuenta», escribe el mismo correo con el que pagaste y elige tu contraseña.</span></li>
+          <li class="tc-leaf tc-leaf--raised tc-leaf--br" data-reveal="rise"><svg class="tc-ico" aria-hidden="true"><use href="#i-refresh"/></svg> <b>Gestiona tu plan</b> <span>Para cancelar, cambiar la tarjeta o descargar tus facturas, entra en tu <a href="https://billing.stripe.com/p/login/bJe3cvbb07uk6Yhddgcs800" rel="noopener" data-track="taskin_portal_paso">portal de cliente</a> con tu correo.</span></li>
+        </ol>
+        <p class="p-taskin-note">¿Ya instalaste la app y no sabías dónde se paga? Es aquí: elige un plan arriba con el correo que vayas a usar y luego pulsa «Activar mi cuenta» en la app. Si cancelas o falla el cobro, TaskIn pasa a solo lectura: no pierdes nada de lo que hiciste, pero no puedes crear trabajos nuevos hasta que reactives el plan.</p>
 
         <div class="tc-cta-row" style="justify-content:center;margin-top:clamp(22px,2.4vw,32px)">
           <span class="tc-btn tc-btn--secondary p-taskin-soon" aria-disabled="true"><span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-dl"/></svg> Google Play, muy pronto</span></span>
@@ -394,8 +397,12 @@
               <div class="tc-acc__a"><p>Sí. En cada línea eliges IVA o IPSI y su porcentaje, y el resumen del trimestre separa lo de cada impuesto para tu gestoría. Si además necesitas facturación VeriFactu con stock y varios usuarios, mira <a href="/productos/trustinfacts">TrustInFacts</a>.</p></div>
             </details>
             <details class="tc-acc__item" name="faq-taskin" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Por qué no puedo pagar dentro de la app?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>La suscripción se contrata en esta web, con Stripe, y así mantenemos el precio. Paga con tu correo en <a href="#precio">los planes de arriba</a>, abre la app, pulsa «Activar mi cuenta» con ese mismo correo y elige tu contraseña.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-taskin" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Qué pasa si cancelo?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
-              <div class="tc-acc__a"><p>Sigues usándola hasta el final del periodo pagado. Después la app queda en solo lectura: puedes consultar todo lo que hiciste, pero no crear trabajos nuevos.</p></div>
+              <div class="tc-acc__a"><p>Sigues usándola hasta el final del periodo pagado. Después, o si un cobro falla, la app queda en solo lectura: no pierdes tus datos y puedes consultar todo lo que hiciste, pero no crear trabajos nuevos. Cancelas desde tu <a href="https://billing.stripe.com/p/login/bJe3cvbb07uk6Yhddgcs800" rel="noopener">portal de cliente</a>.</p></div>
             </details>
             <details class="tc-acc__item" name="faq-taskin" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Funciona sin conexión?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>

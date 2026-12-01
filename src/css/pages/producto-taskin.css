@@ -100,3 +100,14 @@
   .p-taskin-feats { grid-template-columns: 1fr; }
 }
 .p-taskin-step h3 { font-size: clamp(1.15rem, 1rem + .6vw, 1.45rem); line-height: 1.15; letter-spacing: -.02em; }
+
+/* ---------- Cómo conseguirla: 4 pasos ---------- */
+.p-taskin-how__t { margin: clamp(36px, 4vw, 56px) 0 16px; text-align: center; }
+.p-taskin-how { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.4vw, 20px); counter-reset: how; list-style: none; padding: 0; margin: 0; }
+.p-taskin-how li { display: grid; align-content: start; gap: 8px; counter-increment: how; }
+.p-taskin-how li > .tc-ico { color: var(--accent-text); }
+.p-taskin-how b { font-size: 1.05rem; }
+.p-taskin-how b::before { content: counter(how) ". "; color: var(--accent-text); }
+.p-taskin-how span { color: var(--fg-2); font-size: .94rem; }
+@media (max-width: 1000px) { .p-taskin-how { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) { .p-taskin-how { grid-template-columns: 1fr; } }
