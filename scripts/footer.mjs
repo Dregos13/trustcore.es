@@ -44,6 +44,7 @@ const COLS = [
     ['TrustInFacts', '/productos/trustinfacts'],
     ['TrustInTime', '/productos/trustintime'],
     ['GenAI', '/productos/genai'],
+    ['TaskIn', '/productos/taskin'],
     ['Orquesta', '/productos/orquesta'],
     ['Corrector Fiscal', '/productos/corrector-fiscal'],
     ['Nido', '/productos/nido'],

@@ -449,3 +449,13 @@
 @media (max-width: 760px) { .p-productos-tools { grid-template-columns: 1fr; } }
 .p-productos-tools > .p-productos-app.p-productos-tool { margin-top: 0; grid-template-columns: minmax(0, 1fr); }
 .p-productos-tools > .p-productos-app.p-productos-tool > * { grid-column: 1; }
+
+/* ---------- 11 · En el móvil: TaskIn (el teléfono dibujado es .p-taskin-phone, en producto-taskin.css) ---------- */
+.p-productos-app.p-productos-mobile { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(24px, 4vw, 64px); align-items: center; max-width: 1080px; margin-inline: auto; }
+.p-productos-mobile > .p-productos-mobile__copy { grid-column: 1; grid-row: 1; display: grid; gap: 16px; align-content: start; }
+.p-productos-mobile > .p-productos-mobile__shot { grid-column: 2; grid-row: 1; display: flex; justify-content: center; }
+.p-productos-mobile .p-taskin-phone { width: clamp(220px, 22vw, 270px); transform: rotate(2deg); }
+@media (max-width: 760px) {
+  .p-productos-app.p-productos-mobile { grid-template-columns: minmax(0, 1fr); row-gap: 28px; }
+  .p-productos-mobile > .p-productos-mobile__shot { grid-column: 1; grid-row: 2; }
+}

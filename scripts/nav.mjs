@@ -9,7 +9,7 @@
  *   · la píldora flotante con megamenú de productos y dos menús cortos
  *   · la hoja móvil a pantalla completa
  *
- *   Productos ▾   Para tu empresa: TrustInFacts · TrustInTime · GenAI
+ *   Productos ▾   Para tu empresa: TrustInFacts · TrustInTime · GenAI · TaskIn
  *                 Apps del estudio: Orquesta · Corrector Fiscal · Nido      [Ver todos]
  *   Soluciones ▾  Tiendas · Instaladores · Gestorías · IPSI Ceuta y Melilla · Comparativa con un ERP
  *   Precios
@@ -42,6 +42,7 @@ const PRODUCTS = [
     { name: 'TrustInFacts', href: '/productos/trustinfacts', icon: 'invoice', desc: 'Facturación VeriFactu, IVA e IPSI', tag: 'Facturación' },
     { name: 'TrustInTime', href: '/productos/trustintime', icon: 'clock', desc: 'Control horario, fichaje y ausencias', tag: 'Control horario' },
     { name: 'GenAI', href: '/productos/genai', icon: 'spark', desc: 'Contenido para redes, con tu aprobación', tag: 'Redes sociales' },
+    { name: 'TaskIn', href: '/productos/taskin', icon: 'tool', desc: 'Avisos, visitas y facturas para técnicos', tag: 'Móvil' },
   ]},
   { label: 'Apps del estudio', items: [
     { name: 'Orquesta', href: '/productos/orquesta', icon: 'graph', desc: 'Dirige un equipo de IAs', tag: 'Escritorio' },
