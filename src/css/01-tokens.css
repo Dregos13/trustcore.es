@@ -93,9 +93,9 @@
   --z-thread: 1;
   --z-content: 2;
   --z-grain: 3;
-  --z-bot: 50;
   --z-sheet: 55;
   --z-nav: 60;
+  --z-bot: 65;      /* widget de TrusTy: sobre la navegación, bajo cookies y toasts */
   --z-cookie: 70;
   --z-toast: 80;
   --z-veil: 150;

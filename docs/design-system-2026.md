@@ -213,7 +213,11 @@ si de verdad falta algo general, se anota como pendiente en vez de editar `src/c
 
 Imprescindible: `<body class="tc-body">`, `<main id="main-content">`, los marcadores `<!--NAV-->` y
 `<!--FOOTER-->`, y los dos scripts con `defer`. El motor añade solo el lienzo del hilo, el diálogo de
-agenda, el asistente TrusTy y el banner de cookies: no se escriben en la página.
+agenda y el banner de cookies, y carga el asistente TrusTy: no se escriben en la página.
+
+TrusTy es el agente de voz y chat de ElevenLabs. El elemento `<elevenlabs-convai>` lo escribe
+`scripts/footer.mjs` dentro del bloque del pie (con la versión del script fijada en `TRUSTY_VERSION`;
+las `_plantilla*.html` no lo llevan), y `src/js/chrome.js` carga el script tras el evento `load`.
 
 Lo que **no** va en la página: iconos `<symbol>` (los inyecta `nav.mjs`), cabecera, pie, script de
 arranque, `<canvas>` del hilo, `<dialog>` de agenda.
@@ -224,8 +228,9 @@ arranque, `<canvas>` del hilo, `<dialog>` de agenda.
   reservan su hueco (`padding-top: calc(var(--nav-h) + …)`); las anclas, también (`scroll-padding-top`).
 - En la primera visita el banner de cookies ocupa la **esquina inferior derecha** (400 × ~205 px en
   escritorio; todo el ancho en móvil). No pongas ahí el único CTA de la primera pantalla.
-- La burbuja de TrusTy vive en esa misma esquina: no aparece mientras el banner está abierto y, pasada
-  media pantalla de scroll, se queda en un círculo de 52 px.
+- El widget de TrusTy vive en esa misma esquina: no aparece mientras el banner de cookies o la hoja de
+  navegación móvil están abiertos. En móvil usa la variante mínima (~150 × 56 px); abierto, ocupa la
+  pantalla completa por encima de la navegación (`--z-bot`, entre `--z-nav` y `--z-cookie`).
 - Las capturas de `shoot2`/`check-overflow` aceptan las cookies por ti; `shoot.mjs` no (verás el banner).
 
 ## 4. Fondo y tono
@@ -743,7 +748,7 @@ sistema: una regla tuya gana siempre a una del sistema sin `!important` ni selec
 - Solo tokens (`var(--navy)`, `var(--r-lg)`, `var(--leaf)`, `var(--sh-2)`, `var(--e-out)`, `var(--d-3)`,
   `var(--fg-2)`…). Ni colores, ni radios, ni sombras, ni duraciones nuevas. Lista en `src/css/01-tokens.css`.
 - Estados ocultos, siempre con `.motion` delante. Bucles, con `.is-live`.
-- Nada de `@import`, ni reglas sobre `html`, `body`, `main`, `.tc-nav`, `.tc-foot`, `.tc-bot`.
+- Nada de `@import`, ni reglas sobre `html`, `body`, `main`, `.tc-nav`, `.tc-foot`, `elevenlabs-convai`.
 - Nada cuadrado: radios `--r-sm`…`--r-xl`, `--r-pill`; tarjetas con esquina hoja.
 - Puntos de corte del sistema: 520, 760, 920, 1000 px.
 - JS propio: evita necesitarlo. Si hace falta, un `<script>` en línea al final que use `window.TC`
@@ -774,7 +779,7 @@ sistema: una regla tuya gana siempre a una del sistema sin `!important` ni selec
 
 Eventos que ya envía el motor: `tc_page_ready`, `cta_click`, `tc_demo_click`, `demo_modal_open`,
 `platform_tab`, `faq_open`, `billing_toggle`, `download_click`, `sim_factura_emitida`, `sim_fichaje`,
-`sim_fichaje_export`, `learn_video_open`, `filter`, `trusty_open`, `trusty_question`.
+`sim_fichaje_export`, `learn_video_open`, `filter`, `trusty_call` (al iniciar una conversación con TrusTy).
 
 ## 12. Descargas
 
