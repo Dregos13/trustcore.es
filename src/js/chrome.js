@@ -2,7 +2,7 @@
    TrustCore · motor "Flujo" · cromo del sitio
    Navegación (ocultar/mostrar, megamenú, hoja móvil, enlace activo),
    transición entre páginas, diálogos, toasts, agenda (calendario incrustado
-   bajo demanda) y asistente TrusTy.
+   bajo demanda) y carga diferida del asistente TrusTy (ElevenLabs).
    ========================================================================== */
 import { root, motion, fine, $, $$, esc, ico, store, track, onScroll } from './core.js';
 
@@ -325,240 +325,55 @@ function initTransitions() {
   window.addEventListener('pageshow', (e) => { if (e.persisted) root.classList.remove('is-leaving', 'is-arriving', 'is-arrived'); });
 }
 
-/* ---------- TrusTy: asistente de dudas con respuestas preparadas ----------
-   No es IA en vivo: preguntas frecuentes con respuestas del equipo y enlaces a
-   fuentes oficiales (AEAT/BOE) y a la propia web. Se inyecta desde aquí en
-   todas las páginas. */
+/* ---------- TrusTy: agente de voz y chat (ElevenLabs) ----------
+   El marcado <elevenlabs-convai> lo pone scripts/footer.mjs en todas las
+   páginas publicadas, con la URL del script (versión fijada) en data-src.
+   Aquí solo se carga ese script, y tarde: pesa ~480 KB comprimido, así que
+   espera al evento load y a un momento libre del hilo principal para no
+   competir con el primer pintado ni con la interacción.
+
+   Privacidad: sin `user-id`, el widget calcula una huella del navegador
+   (FingerprintJS) y la guarda en localStorage. Le damos en su lugar un id
+   aleatorio que solo vive en esta pestaña, y que se guarda en sessionStorage
+   únicamente cuando la persona inicia una conversación (para poder retomarla
+   al cambiar de página). Nada se guarda antes de pulsar. */
 function initAssistant() {
-  if (window.__tcBotMounted || !document.body) return;
-  if (root.hasAttribute('data-no-assistant') || document.body.hasAttribute('data-no-assistant')) return;
+  const el = document.querySelector('elevenlabs-convai[data-src]');
+  if (!el || root.hasAttribute('data-no-assistant') || document.body.hasAttribute('data-no-assistant')) return;
+  if (window.__tcBotMounted) return;
   window.__tcBotMounted = true;
 
-  const lang = location.pathname.indexOf('/en/') === 0 ? 'en' : location.pathname.indexOf('/fr/') === 0 ? 'fr' : 'es';
+  const UID_KEY = 'tc_trusty_uid';
+  let uid = null;
+  try { uid = sessionStorage.getItem(UID_KEY); } catch (e) { /* sin sessionStorage */ }
+  if (!uid) uid = (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : 'tc-' + Date.now().toString(36) + Math.random().toString(36).slice(2);
+  el.setAttribute('user-id', uid);
+  /* En móvil, la variante mínima (orbe + llamar + chat): la tarjeta completa
+     tapaba demasiado texto. En escritorio manda la configuración del agente. */
+  const narrow = window.matchMedia ? window.matchMedia('(max-width: 520px)') : null;
+  const fit = () => { if (narrow && narrow.matches) el.setAttribute('variant', 'tiny'); else el.removeAttribute('variant'); };
+  fit();
+  if (narrow && narrow.addEventListener) narrow.addEventListener('change', fit);
+  el.addEventListener('elevenlabs-convai:call', () => {
+    try { sessionStorage.setItem(UID_KEY, uid); } catch (e) { /* sin sessionStorage */ }
+    track('trusty_call');
+  });
 
-  const AEAT_VERIFACTU = 'https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html';
-  const AEAT_CEUTA = 'https://sede.agenciatributaria.gob.es/Sede/aduanas/islas-canarias-ciudades-ceuta-melilla/ceuta-melilla.html';
-  const BOE_RD1007 = 'https://www.boe.es/buscar/act.php?id=BOE-A-2023-24840';
-  const BOE_IPSI = 'https://www.boe.es/buscar/act.php?id=BOE-A-1991-7645';
-  const BOE_RDL8 = 'https://www.boe.es/buscar/act.php?id=BOE-A-2019-3481';
-  const link = (href, label, external) => '<a href="' + href + '"' + (external ? ' target="_blank" rel="noopener"' : '') + '>' + label + (external ? ' ↗' : '') + '</a>';
-
-  const I18N = {
-    es: {
-      open: '¿Dudas? Pregunta a TrusTy',
-      hint: 'Hola, soy TrusTy. ¿Te resuelvo una duda?',
-      title: 'TrusTy · dudas al instante',
-      note: 'Respuestas preparadas por el equipo, con fuentes. Para tu caso concreto, agenda una demo.',
-      hello: 'Hola, soy TrusTy. Elige una pregunta y te contesto con fuentes oficiales.',
-      more: '¿Otra duda? Escríbenos desde ' + link('/contacto', 'contacto') + '.',
-      close: 'Cerrar',
-      qa: [
-        { q: '¿Cuánto cuesta TrustCore?',
-          a: 'Control horario desde <strong>5,99 €/usuario/mes</strong> y facturación VeriFactu desde <strong>19,99 €/mes</strong>. Sin permanencia y con 14 días de prueba.<br>' + link('/precios', 'Ver todos los planes') },
-        { q: '¿Qué plazos tiene VeriFactu?',
-          a: 'Según la AEAT: empresas con Impuesto de Sociedades, <strong>1 de enero de 2027</strong>; el resto de obligados, <strong>1 de julio de 2027</strong>. Adaptarse antes evita el atasco de última hora.<br>' + link(AEAT_VERIFACTU, 'AEAT · plazos oficiales', true) + ' · ' + link(BOE_RD1007, 'BOE · RD 1007/2023', true) + ' · ' + link('/software-verifactu-ipsi-ceuta-melilla', 'Nuestra guía') },
-        { q: '¿IVA o IPSI en Ceuta y Melilla?',
-          a: 'En Ceuta y Melilla no se aplica IVA sino <strong>IPSI</strong> (Ley 8/1991), con tipos distintos por actividad. TrustinFacts lo aplica automáticamente en cada factura.<br>' + link(AEAT_CEUTA, 'AEAT · Ceuta y Melilla', true) + ' · ' + link(BOE_IPSI, 'BOE · Ley 8/1991', true) + ' · ' + link('/ipsi-ceuta-melilla-guia-practica', 'Guía práctica IPSI') },
-        { q: '¿Qué exige el control horario?',
-          a: 'El <strong>RDL 8/2019</strong> obliga a registrar la jornada diaria de cada persona, conservar los registros <strong>4 años</strong> y tenerlos disponibles para la Inspección — incluso con 1 solo empleado.<br>' + link(BOE_RDL8, 'BOE · RDL 8/2019', true) + ' · ' + link('/control-horario-obligatorio-guia-2026', 'Guía 2026') },
-        { q: '¿Puedo probarlo antes de pagar?',
-          a: 'Sí: demo guiada de 15 minutos y <strong>14 días de prueba gratis</strong>, sin tarjeta.<br><button type="button" class="tc-bot__cta" data-bot-demo>Agendar demo de 15 min</button>' },
-        { q: '¿Mis datos están seguros?',
-          a: 'Cloud <strong>100% europeo</strong> con cifrado AES-256, RGPD nativo y conservación legal de evidencias. Sin transferencias fuera de la UE.<br>' + link('/privacidad', 'Política de privacidad') }
-      ]
-    },
-    en: {
-      open: 'Questions? Ask TrusTy',
-      title: 'TrusTy · instant answers',
-      note: 'Prepared answers with official sources. For your specific case, book a demo.',
-      hello: 'Hi, I\'m TrusTy. Pick a question and I\'ll answer with official sources.',
-      more: 'Something else? Write to us via ' + link('/contacto', 'contact') + '.',
-      close: 'Close',
-      qa: [
-        { q: 'How much does TrustCore cost?',
-          a: 'Time tracking from <strong>€5.99/user/month</strong> and VeriFactu invoicing from <strong>€19.99/month</strong>. No lock-in, 14-day trial.<br>' + link('/en/pricing', 'See all plans') },
-        { q: 'What are the VeriFactu deadlines?',
-          a: 'Per the Spanish Tax Agency: corporate taxpayers by <strong>January 1, 2027</strong>; everyone else by <strong>July 1, 2027</strong>.<br>' + link(AEAT_VERIFACTU, 'AEAT · official deadlines', true) + ' · ' + link(BOE_RD1007, 'BOE · RD 1007/2023', true) },
-        { q: 'VAT or IPSI in Ceuta & Melilla?',
-          a: 'Ceuta and Melilla use <strong>IPSI</strong> instead of VAT (Law 8/1991). TrustinFacts applies it automatically on every invoice.<br>' + link(AEAT_CEUTA, 'AEAT · Ceuta & Melilla', true) + ' · ' + link('/en/ipsi-ceuta-melilla-guia-practica', 'Practical IPSI guide') },
-        { q: 'What does Spanish time-tracking law require?',
-          a: '<strong>RDL 8/2019</strong> requires daily working-time records for every employee, kept for <strong>4 years</strong> and available to the Labour Inspectorate.<br>' + link(BOE_RDL8, 'BOE · RDL 8/2019', true) + ' · ' + link('/en/control-horario-obligatorio-guia-2026', '2026 guide') },
-        { q: 'Can I try it before paying?',
-          a: 'Yes: a guided 15-minute demo and a <strong>14-day free trial</strong>, no card required.<br><button type="button" class="tc-bot__cta" data-bot-demo>Book a 15-min demo</button>' }
-      ]
-    },
-    fr: {
-      open: 'Des questions ? Demandez à TrusTy',
-      title: 'TrusTy · réponses immédiates',
-      note: 'Réponses préparées avec sources officielles. Pour votre cas précis, réservez une démo.',
-      hello: 'Bonjour, je suis TrusTy. Choisissez une question, je réponds avec des sources officielles.',
-      more: 'Autre chose ? Écrivez-nous via ' + link('/contacto', 'contact') + '.',
-      close: 'Fermer',
-      qa: [
-        { q: 'Combien coûte TrustCore ?',
-          a: 'Pointage dès <strong>5,99 €/utilisateur/mois</strong> et facturation VeriFactu dès <strong>19,99 €/mois</strong>. Sans engagement, essai de 14 jours.<br>' + link('/fr/tarifs', 'Voir les tarifs') },
-        { q: 'Quels sont les délais VeriFactu ?',
-          a: 'Selon l\'administration fiscale espagnole : sociétés à l\'IS avant le <strong>1er janvier 2027</strong> ; les autres avant le <strong>1er juillet 2027</strong>.<br>' + link(AEAT_VERIFACTU, 'AEAT · délais officiels', true) + ' · ' + link(BOE_RD1007, 'BOE · RD 1007/2023', true) },
-        { q: 'TVA ou IPSI à Ceuta et Melilla ?',
-          a: 'Ceuta et Melilla appliquent l\'<strong>IPSI</strong> au lieu de la TVA (loi 8/1991). TrustinFacts l\'applique automatiquement.<br>' + link(AEAT_CEUTA, 'AEAT · Ceuta et Melilla', true) + ' · ' + link('/fr/ipsi-ceuta-melilla-guia-practica', 'Guide pratique IPSI') },
-        { q: 'Qu\'exige le pointage en Espagne ?',
-          a: 'Le <strong>RDL 8/2019</strong> impose l\'enregistrement quotidien du temps de travail, conservé <strong>4 ans</strong> à disposition de l\'Inspection du travail.<br>' + link(BOE_RDL8, 'BOE · RDL 8/2019', true) + ' · ' + link('/fr/control-horario-obligatorio-guia-2026', 'Guide 2026') },
-        { q: 'Puis-je essayer avant de payer ?',
-          a: 'Oui : démo guidée de 15 minutes et <strong>14 jours d\'essai gratuit</strong>, sans carte.<br><button type="button" class="tc-bot__cta" data-bot-demo>Réserver une démo</button>' }
-      ]
-    }
+  const load = () => {
+    if (document.getElementById('tc-trusty-widget')) return;
+    const s = document.createElement('script');
+    s.id = 'tc-trusty-widget';
+    s.src = el.getAttribute('data-src');
+    s.async = true;
+    s.type = 'text/javascript';
+    document.body.appendChild(s);
   };
-  const t = I18N[lang];
-
-  /* TrusTy tiene cuerpo: una gota de luz con ojos que parpadean y siguen al puntero,
-     una antena que es el hilo de la página y un halo que respira. Todo SVG + CSS. */
-  const avatar = (id) =>
-    '<span class="tc-trusty" aria-hidden="true">' +
-      '<svg viewBox="0 0 64 64" focusable="false">' +
-        '<defs>' +
-          '<radialGradient id="tcty-b' + id + '" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="#E3F7FF"/><stop offset=".38" stop-color="#53CDFE"/><stop offset="1" stop-color="#2071D5"/></radialGradient>' +
-          '<radialGradient id="tcty-h' + id + '" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#53CDFE" stop-opacity=".0"/><stop offset=".8" stop-color="#53CDFE" stop-opacity=".35"/><stop offset="1" stop-color="#53CDFE" stop-opacity="0"/></radialGradient>' +
-        '</defs>' +
-        '<circle class="tc-trusty__halo" cx="32" cy="36" r="30" fill="url(#tcty-h' + id + ')"/>' +
-        '<g class="tc-trusty__float">' +
-          '<path class="tc-trusty__antenna" d="M32 15 C32 9 37 9 38 5" fill="none" stroke="#B3E8FF" stroke-width="2" stroke-linecap="round"/>' +
-          '<circle class="tc-trusty__tip" cx="38.4" cy="4.6" r="2.6" fill="#fff"/>' +
-          '<path class="tc-trusty__body" d="M32 14c11.6 0 21 9.4 21 21s-9.4 21-21 21H19a8 8 0 0 1-8-8V35c0-11.6 9.4-21 21-21z" fill="url(#tcty-b' + id + ')"/>' +
-          '<path d="M19 27c3-6 9-9 15-8.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>' +
-          '<g class="tc-trusty__face">' +
-            '<g class="tc-trusty__eyes">' +
-              '<ellipse cx="25" cy="35" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="40" cy="35" rx="4.6" ry="5.4" fill="#fff"/>' +
-              '<g class="tc-trusty__pupils"><circle cx="25.6" cy="35.6" r="2.5" fill="#040F3F"/><circle cx="40.6" cy="35.6" r="2.5" fill="#040F3F"/><circle cx="26.5" cy="34.6" r=".8" fill="#fff"/><circle cx="41.5" cy="34.6" r=".8" fill="#fff"/></g>' +
-            '</g>' +
-            '<path class="tc-trusty__mouth" d="M28 45.5c2.6 2.4 6.4 2.4 9 0" fill="none" stroke="#040F3F" stroke-width="2" stroke-linecap="round"/>' +
-          '</g>' +
-        '</g>' +
-      '</svg>' +
-    '</span>';
-
-  const box = document.createElement('div');
-  box.className = 'tc-bot';
-  box.innerHTML =
-    '<button type="button" class="tc-bot__fab" aria-expanded="false" aria-controls="tc-bot-panel" aria-label="' + t.open + '">' +
-      avatar('f') + '<span class="tc-bot__label" aria-hidden="true">' + t.open + '</span>' +
-    '</button>' +
-    '<section id="tc-bot-panel" class="tc-bot__panel" role="dialog" aria-label="' + t.title + '" hidden>' +
-      '<header class="tc-bot__head">' +
-        '<span class="tc-bot__avatar">' + avatar('p') + '</span>' +
-        '<div><strong>' + t.title + '</strong><small>' + t.note + '</small></div>' +
-        '<button type="button" class="tc-bot__close" aria-label="' + t.close + '">' + ico('close') + '</button>' +
-      '</header>' +
-      '<div class="tc-bot__body" aria-live="polite">' +
-        '<div class="tc-bot__msg tc-bot__msg--bot">' + t.hello + '</div>' +
-        '<div class="tc-bot__chips"></div>' +
-      '</div>' +
-    '</section>';
-  document.body.appendChild(box);
-
-  const fab = box.querySelector('.tc-bot__fab');
-  const panel = box.querySelector('.tc-bot__panel');
-  const body = box.querySelector('.tc-bot__body');
-  const chips = box.querySelector('.tc-bot__chips');
-
-  t.qa.forEach((item, i) => {
-    const chip = document.createElement('button');
-    chip.type = 'button';
-    chip.className = 'tc-bot__chip';
-    chip.textContent = item.q;
-    chip.addEventListener('click', () => {
-      const qEl = document.createElement('div');
-      qEl.className = 'tc-bot__msg tc-bot__msg--user';
-      qEl.textContent = item.q;
-      const aEl = document.createElement('div');
-      aEl.className = 'tc-bot__msg tc-bot__msg--bot';
-      aEl.innerHTML = item.a;
-      body.insertBefore(qEl, chips);
-      chip.remove();
-      const last = !chips.children.length;
-      const answer = () => {
-        body.insertBefore(aEl, chips);
-        if (last) {
-          const bye = document.createElement('div');
-          bye.className = 'tc-bot__msg tc-bot__msg--bot';
-          bye.innerHTML = t.more;
-          body.insertBefore(bye, chips);
-        }
-        const demoBtn = aEl.querySelector('[data-bot-demo]');
-        if (demoBtn) demoBtn.addEventListener('click', (ev) => { openCalendar(ev, 'trusty'); });
-        box.classList.remove('is-thinking');
-        chips.hidden = false;
-        /* la respuesta empieza a la vista: se lleva la pregunta arriba, no el final abajo */
-        body.scrollTop = Math.max(0, qEl.offsetTop - 12);
-      };
-      if (calm) { answer(); }
-      else {
-        const dots = document.createElement('div');
-        dots.className = 'tc-bot__msg tc-bot__msg--bot tc-bot__typing';
-        dots.innerHTML = '<i></i><i></i><i></i>';
-        body.insertBefore(dots, chips);
-        chips.hidden = true;
-        box.classList.add('is-thinking');
-        body.scrollTop = body.scrollHeight;
-        setTimeout(() => { dots.remove(); answer(); }, 720);
-      }
-      track('trusty_question', { q_index: i, lang });
-    });
-    chips.appendChild(chip);
-  });
-
-  const calm = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const fine = !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches);
-  if (!calm && fine) {
-    let raf = 0, px = 0, py = 0;
-    const look = () => {
-      raf = 0;
-      box.querySelectorAll('.tc-trusty').forEach((el) => {
-        const r = el.getBoundingClientRect();
-        if (!r.width) return;
-        const dx = px - (r.left + r.width / 2), dy = py - (r.top + r.height / 2);
-        const d = Math.hypot(dx, dy) || 1, k = Math.min(1, d / 220);
-        el.style.setProperty('--lx', ((dx / d) * 2.4 * k).toFixed(2) + 'px');
-        el.style.setProperty('--ly', ((dy / d) * 2.2 * k).toFixed(2) + 'px');
-      });
-    };
-    window.addEventListener('pointermove', (e) => { px = e.clientX; py = e.clientY; if (!raf) raf = requestAnimationFrame(look); }, { passive: true });
-  }
-
-  /* Saludo: una sola vez por sesión, solo en pantallas con sitio, y nunca sobre el banner de cookies. */
-  let hint = null;
-  const dropHint = () => { if (hint) { hint.remove(); hint = null; } };
-  try {
-    if (!sessionStorage.getItem('tc_trusty_hi') && window.innerWidth > 720) {
-      setTimeout(() => {
-        if (!panel.hidden || document.getElementById('tc-cookie-consent')) return;
-        sessionStorage.setItem('tc_trusty_hi', '1');
-        hint = document.createElement('button');
-        hint.type = 'button';
-        hint.className = 'tc-bot__hint';
-        hint.textContent = t.hint || t.open;
-        hint.addEventListener('click', () => { dropHint(); toggle(true); });
-        box.insertBefore(hint, fab);
-        box.classList.add('is-waving');
-        setTimeout(() => { box.classList.remove('is-waving'); }, 2400);
-        setTimeout(dropHint, 9000);
-      }, 7000);
-    }
-  } catch (e) { /* sin sessionStorage no hay saludo */ }
-
-  function toggle(open) {
-    dropHint();
-    panel.hidden = !open;
-    fab.setAttribute('aria-expanded', open ? 'true' : 'false');
-    box.classList.toggle('is-open', open);
-    if (open) { track('trusty_open'); panel.querySelector('.tc-bot__close').focus(); }
-  }
-  fab.addEventListener('click', () => { toggle(panel.hidden); });
-  /* pasada media pantalla la burbuja se queda en el icono: deja de tapar tarjetas y texto */
-  onScroll((y, vh) => { box.classList.toggle('is-compact', y > vh * 0.5); });
-  box.querySelector('.tc-bot__close').addEventListener('click', () => { toggle(false); fab.focus(); });
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && !panel.hidden && box.contains(document.activeElement)) { toggle(false); fab.focus(); }
-  });
+  const idle = () => {
+    if ('requestIdleCallback' in window) requestIdleCallback(load, { timeout: 4000 });
+    else setTimeout(load, 1500);
+  };
+  if (document.readyState === 'complete') idle();
+  else window.addEventListener('load', idle, { once: true });
 }
 
 export function initChrome() {

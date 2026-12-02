@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="/assets/css/site.2952f7cf.min.css">
+  <link rel="stylesheet" href="/assets/css/site.7529f72f.min.css">
   <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
 </head>
 <body class="tc-body p-legal">
@@ -139,7 +139,7 @@
           </nav>
           <p class="tc-mono tc-mono--hi p-legal-ord" data-reveal="rise" style="--delay:120ms">Cookies <i aria-hidden="true"><b></b><b></b><b class="is-on"></b><b></b></i> <span>03 / 04</span></p>
           <h1 class="tc-display tc-phero__title" id="hero-t" data-reveal="words" style="--delay:160ms">Política de cookies</h1>
-          <p class="tc-mono tc-meta p-legal-date" data-reveal="rise" style="--delay:460ms"><span><svg class="tc-ico tc-ico--sm" aria-hidden="true"><use href="#i-cal"/></svg> Última actualización: 17 de julio de 2026</span><span>7 apartados</span></p>
+          <p class="tc-mono tc-meta p-legal-date" data-reveal="rise" style="--delay:460ms"><span><svg class="tc-ico tc-ico--sm" aria-hidden="true"><use href="#i-cal"/></svg> Última actualización: 2 de diciembre de 2026</span><span>7 apartados</span></p>
           <nav class="p-legal-docs" aria-label="Documentos legales" data-vt="legal-docs" data-reveal="rise" style="--delay:560ms">
             <a href="/aviso-legal" data-track="legal_docs_aviso-legal"><span>01</span>Aviso legal</a>
             <a href="/privacidad" data-track="legal_docs_privacidad"><span>02</span>Privacidad</a>
@@ -211,6 +211,12 @@
                     <td data-label="Consentimiento">Las cookies analíticas solo se activan si aceptas analítica.</td>
                   </tr>
                   <tr>
+                    <th scope="row">Asistente virtual</th>
+                    <td data-label="Proveedor">TrustCore y ElevenLabs</td>
+                    <td data-label="Finalidad">Solo si inicias una conversación con TrusTy: guardar en <code>sessionStorage</code> un identificador aleatorio de la conversación (<code>tc_trusty_uid</code>), que se borra al cerrar la pestaña, para poder retomarla al cambiar de página; según cómo uses el asistente, ElevenLabs puede guardar también datos de esa sesión y el idioma que elijas. No se usan para analítica ni publicidad.</td>
+                    <td data-label="Consentimiento">No requieren consentimiento: son necesarias para el servicio que pides al pulsar. Si no usas el asistente, no se guarda nada.</td>
+                  </tr>
+                  <tr>
                     <th scope="row">Terceros por interacción</th>
                     <td data-label="Proveedor">Google Calendar, Stripe, Trustpilot</td>
                     <td data-label="Finalidad">Reservas de demo, pagos seguros o consulta de reseñas cuando haces clic o interactúas con esos servicios.</td>
@@ -227,6 +233,7 @@
               <li><strong>HubSpot:</strong> el formulario de contacto se envía desde nuestros servidores a HubSpot. No cargamos el script de formulario de HubSpot en el navegador.</li>
               <li><strong>Google Calendar:</strong> puede abrirse al solicitar una demo y se rige por las políticas de Google.</li>
               <li><strong>Stripe:</strong> procesa pagos en su propio entorno de checkout y puede usar cookies antifraude propias.</li>
+              <li><strong>ElevenLabs:</strong> da servicio al asistente virtual TrusTy. Al terminar de cargar la página, su código se descarga desde unpkg.com y pide a ElevenLabs la configuración del botón (como cualquier recurso externo, esa petición incluye tu dirección IP). No guarda nada en tu navegador ni envía ninguna conversación hasta que pulsas para hablar o escribir; entonces ElevenLabs recibe el audio y el texto que envías. El micrófono solo se usa si pulsas para llamar y lo permites en tu navegador.</li>
               <li><strong>Trustpilot:</strong> las reseñas se consultan mediante enlaces o elementos externos sujetos a sus propias políticas.</li>
             </ul>
             <h2 id="como-eliminar-o-bloquear-cookies-desde-el-navegador" data-reveal="rise">Cómo eliminar o bloquear cookies desde el navegador</h2>
@@ -386,6 +393,7 @@
     <p class="tc-foot__word" aria-hidden="true">TrustCore</p>
   </div>
 </footer>
+<elevenlabs-convai agent-id="agent_6601m8v76vwvfcvvak9kgv72x4kj" placement="bottom-right" data-src="https://unpkg.com/@elevenlabs/convai-widget-embed@0.28.1/dist/index.js"></elevenlabs-convai>
 <!--/FOOTER-->
 <script>
 /* /cookies · la ficha del hero refleja la elección guardada (la escribe consent.js) */
@@ -420,6 +428,6 @@
 </script>
 
   <script src="/assets/js/consent.bdd1909c.min.js" defer></script>
-  <script src="/assets/js/components.59853027.min.js" defer></script>
+  <script src="/assets/js/components.4ff7c62a.min.js" defer></script>
 </body>
 </html>

@@ -19,6 +19,14 @@
  * alteración de marca sino el modo de mostrar arte blanco sobre fondo oscuro,
  * y es el que ya venía usándose.
  *
+ * Tras el pie va el asistente TrusTy (agente de voz y chat de ElevenLabs): el
+ * elemento <elevenlabs-convai> y, en data-src, la URL de su script con la
+ * versión fijada. El script no se enlaza aquí: lo carga src/js/chrome.js
+ * después del evento load, para no pesar en la carga. Las plantillas
+ * (_plantilla*.html), que no se publican, llevan el pie sin el asistente.
+ * Para actualizar el widget: cambia TRUSTY_VERSION por la estable de npm
+ * (npm view @elevenlabs/convai-widget-embed version) y regenera.
+ *
  * Es idempotente: sustituye el bloque entre <!--FOOTER--> y <!--/FOOTER-->.
  * En una página nueva basta escribir `<!--FOOTER--><!--/FOOTER-->`.
  * Estilos: src/css/06-chrome.css (bloque "Pie").
@@ -38,6 +46,13 @@ const SKIP = new Set([
   'site/article.html',    // 301 → /blog en la CloudFront Function
   'site/comparativa.html' // 301 → /precios
 ]);
+
+// Plantillas de trabajo: no se publican (deploy.yml las excluye), sin asistente.
+const isTemplate = (f) => /(^|\/)_plantilla[^/]*\.html$/.test(f);
+
+const TRUSTY_AGENT = 'agent_6601m8v76vwvfcvvak9kgv72x4kj';
+const TRUSTY_VERSION = '0.28.1';
+const TRUSTY = `<elevenlabs-convai agent-id="${TRUSTY_AGENT}" placement="bottom-right" data-src="https://unpkg.com/@elevenlabs/convai-widget-embed@${TRUSTY_VERSION}/dist/index.js"></elevenlabs-convai>`;
 
 const COLS = [
   ['Productos', [
@@ -141,6 +156,7 @@ ${LEGAL.map(([t, h]) => `          <li><a href="${h}">${t}</a></li>`).join('\n')
   </div>
 </footer>
 <!--/FOOTER-->`;
+const FOOTER_TRUSTY = FOOTER.replace('</footer>\n<!--/FOOTER-->', () => `</footer>\n${TRUSTY}\n<!--/FOOTER-->`);
 
 let n = 0, skipped = 0;
 const missing = [];
@@ -149,11 +165,12 @@ for (const f of globSync('site/**/*.html', { cwd: ROOT })) {
   const file = join(ROOT, f);
   const before = readFileSync(file, 'utf8');
   let h = before;
+  const block = isTemplate(f.replace(/\\/g, '/')) ? FOOTER : FOOTER_TRUSTY;
 
   if (h.includes('<!--FOOTER-->')) {
-    h = h.replace(/(?:[ \t]*<!--\s*FOOTER\s*-->[ \t]*\n)?<!--FOOTER-->[\s\S]*?<!--\/FOOTER-->/, () => FOOTER);
+    h = h.replace(/(?:[ \t]*<!--\s*FOOTER\s*-->[ \t]*\n)?<!--FOOTER-->[\s\S]*?<!--\/FOOTER-->/, () => block);
   } else if (/<footer[\s>]/.test(h)) {
-    h = h.replace(/[ \t]*<footer[\s\S]*?<\/footer>/, () => FOOTER);
+    h = h.replace(/[ \t]*<footer[\s\S]*?<\/footer>/, () => block);
   } else {
     missing.push(f);
     continue;
