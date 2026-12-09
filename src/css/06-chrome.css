@@ -163,6 +163,10 @@ html.is-sheet-open { overflow: hidden; }
 .tc-foot__contact a:hover { color: var(--cyan); }
 .tc-foot__note { margin-top: 6px !important; font-family: var(--f-mono); font-size: .64rem; letter-spacing: .05em; text-transform: uppercase; color: var(--on-dark-3); }
 .tc-foot__awards { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+/* Sello oficial TOP101: tal cual lo entrega la organización (versión negativo sobre el navy) */
+.tc-foot__seal { display: block; width: min(100%, 280px); margin-top: 22px; transition: opacity var(--d-2); }
+.tc-foot__seal img { display: block; width: 100%; height: auto; }
+.tc-foot__seal:hover { opacity: .85; }
 .tc-foot__title { margin: 0 0 14px !important; font-family: var(--f-mono); font-size: var(--t-mono); font-weight: 400; letter-spacing: .06em; text-transform: uppercase; color: var(--on-dark-3); }
 .tc-foot li + li { margin-top: 2px; }
 .tc-foot li a, .tc-foot li button { display: inline-flex; min-height: 34px; align-items: center; color: var(--on-dark-2); text-align: left; transition: color var(--d-2), transform var(--d-2) var(--e-out); }

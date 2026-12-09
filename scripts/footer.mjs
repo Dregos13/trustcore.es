@@ -6,7 +6,7 @@
  * artículo se llega a productos y a precios.
  *
  * Estructura:
- *   Marca + contacto + premios │ Productos │ Soluciones │ Recursos │ Legal + Trustpilot
+ *   Marca + contacto + sello TOP101 + premios │ Productos │ Soluciones │ Recursos │ Legal + Trustpilot
  *   Avales institucionales
  *   Copyright · palabra gigante
  *
@@ -119,8 +119,10 @@ const FOOTER = `<!--FOOTER-->
           <li><a href="mailto:info@trustcore.es" data-track="footer_mail">${ico('mail')} info@trustcore.es</a></li>
         </ul>
         <p class="tc-foot__note">Respuesta en menos de 1 h en horario laboral</p>
+        <a class="tc-foot__seal" href="https://www.top101spainupnation.com/empresas-top101-2026/" target="_blank" rel="noopener" data-track="footer_top101">
+          <img src="/assets/sellos/top101-2026-negativo.svg" alt="Sello Empresa TOP101 Spain Up Nation 2026: Ministerio de Industria y Turismo, Enisa y Foro ADR" width="630" height="120" loading="lazy">
+        </a>
         <div class="tc-foot__awards">
-          <span class="tc-chip tc-chip--gold">${ico('award')} TOP101 Spain Up Nation 2026</span>
           <span class="tc-chip tc-chip--gold">${ico('trophy')} Alhambra Venture 2026</span>
           <span class="tc-chip tc-chip--hi">${ico('award')} #1 CeutaTech 2026</span>
         </div>

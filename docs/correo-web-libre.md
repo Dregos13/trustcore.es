@@ -3,7 +3,7 @@
 De CEO a CEO: corto, de tú a tú, con la realidad por delante. Va firmado con la firma corporativa.
 
 **Para enviarlo con la firma:** abre `docs/correo-web-libre.html` en el navegador, pulsa «Copiar correo» y pégalo en Gmail.
-El logo de la firma está alojado en `https://www.trustcore.es/assets/firma/trustcore-logo.png`, así que se ve en
+El logo de la firma está alojado en `https://www.trustcore.es/assets/firma/trustcore-logo.png` (y el sello TOP101 en `https://www.trustcore.es/assets/firma/top101-2026.png`), así que se ve en
 Gmail y Outlook (las imágenes pegadas dentro del HTML, en base64, Gmail las quita).
 
 Cambia lo que va entre [corchetes]. A varias personas a la vez: direcciones en **CCO**.

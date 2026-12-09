@@ -312,3 +312,9 @@ a.p-quienes-award small { color: var(--gold-fg); }
 /* ---------- Cierre ---------- */
 .p-quienes .p-quienes-pool__t { max-width: 15ch; font-size: clamp(2.2rem, 1rem + 5.4vw, 5.4rem); }
 .p-quienes-pool__more { justify-self: center; color: var(--on-dark); }
+
+/* Sello oficial TOP101 (versión negativo sobre las tarjetas navy) */
+.p-quienes-seal { display: block; width: min(100%, 300px); height: auto; margin-block: 4px 2px; }
+.p-quienes-seal img { display: block; width: 100%; height: auto; }
+.p-quienes-seal--rec { margin-block: 6px 4px; transition: opacity var(--d-2); }
+.p-quienes-seal--rec:hover { opacity: .85; }
