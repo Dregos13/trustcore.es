@@ -1,5 +1,5 @@
 {
-  "_": "Plazas del precio de lanzamiento de Web Libre. Se cambia con node scripts/web-libre-plazas.mjs, no a mano. Es público: nunca nombres de clientes.",
+  "_": "Copia de reserva de las plazas de lanzamiento de Web Libre. La verdad está en Supabase (weblibre_plazas); se actualiza con node scripts/web-libre-plazas.mjs aplicar. Es público: nunca nombres de clientes.",
   "total": 10,
   "descuento": 45,
   "ocupadas": [

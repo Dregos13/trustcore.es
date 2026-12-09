@@ -644,24 +644,50 @@ function initTables() {
 }
 
 /* ---------- Web Libre · plazas del precio de lanzamiento ----------
-   El HTML ya trae el número (lo escribe scripts/web-libre-plazas.mjs). Aquí se vuelve
-   a leer el JSON sin caché, por si la página que se ve es anterior al último cambio. */
+   La verdad está en Supabase (tabla weblibre_plazas): el aviso de Stripe apunta una plaza por cada señal pagada.
+   El HTML trae el último número escrito por scripts/web-libre-plazas.mjs; aquí se pide el de ahora a la función
+   pública (y, si no responde, al JSON estático de la web). Tras pagar, Stripe vuelve con ?senal=cs_…: se espera a
+   que llegue el aviso y se da las gracias. */
+const WL_LIVE = 'https://pvecudkwwrqkgyjldbxv.supabase.co/functions/v1/weblibre-plazas';
+const wlGet = (u) => fetch(u, { cache: 'no-store', credentials: 'omit', referrerPolicy: 'no-referrer' }).then((r) => (r.ok ? r.json() : Promise.reject(r.status)));
+const wlLoad = () => wlGet(WL_LIVE).catch(() => wlGet('/data/web-libre-plazas.json'));
+
+function wlRender(d) {
+  if (!d || !(d.total > 0) || !Array.isArray(d.ocupadas)) return;
+  const taken = Math.min(d.total, d.ocupadas.length);
+  const left = d.total - taken;
+  $$('[data-wl-quedan]').forEach((el) => { el.textContent = String(left); });
+  $$('[data-wl-seats]').forEach((el) => {
+    el.innerHTML = Array.from({ length: d.total }, (_, i) => (i < taken ? '<i class="is-taken"></i>' : '<i></i>')).join('');
+  });
+  $$('[data-wl-oferta]').forEach((el) => { el.hidden = left === 0; });
+  $$('[data-wl-normal]').forEach((el) => { el.hidden = left > 0; });
+}
+
 function initWlPlazas() {
-  if (!document.querySelector('[data-wl-quedan], [data-wl-seats], [data-wl-oferta]')) return;
-  fetch('/data/web-libre-plazas.json', { cache: 'no-store' })
-    .then((r) => (r.ok ? r.json() : null))
-    .then((d) => {
-      if (!d || !(d.total > 0) || !Array.isArray(d.ocupadas)) return;
-      const taken = Math.min(d.total, d.ocupadas.length);
-      const left = d.total - taken;
-      document.querySelectorAll('[data-wl-quedan]').forEach((el) => { el.textContent = String(left); });
-      document.querySelectorAll('[data-wl-seats]').forEach((el) => {
-        el.innerHTML = Array.from({ length: d.total }, (_, i) => (i < taken ? '<i class="is-taken"></i>' : '<i></i>')).join('');
-      });
-      document.querySelectorAll('[data-wl-oferta]').forEach((el) => { el.hidden = left === 0; });
-      document.querySelectorAll('[data-wl-normal]').forEach((el) => { el.hidden = left > 0; });
-    })
-    .catch(() => {});
+  const q = new URLSearchParams(window.location.search).get('senal');
+  const senal = q && /^cs_(live|test)_[A-Za-z0-9]{10,200}$/.test(q) ? q : null;
+  if (!senal && !$('[data-wl-quedan], [data-wl-seats], [data-wl-oferta]')) return;
+  wlLoad().then(wlRender).catch(() => {});
+  if (!senal) return;
+  const box = $('[data-wl-gracias]');
+  if (box) {
+    box.hidden = false;
+    setTimeout(() => box.scrollIntoView({ block: 'center', behavior: 'smooth' }), 600);
+  }
+  let tries = 0;
+  const again = (ms) => {
+    if (++tries < 20) return setTimeout(poll, ms);
+    if (box) box.setAttribute('data-state', 'tarde');
+  };
+  const poll = () => wlGet(WL_LIVE + '?senal=' + encodeURIComponent(senal)).then((r) => {
+    if (!r || !r.registrada) return again(2000);
+    if (box) box.setAttribute('data-state', 'ok');
+    toast('Plaza reservada. ¡Gracias!');
+    track('weblibre_senal_ok');
+    wlLoad().then(wlRender).catch(() => {});
+  }, () => again(3000));
+  poll();
 }
 
 export function initUI() {

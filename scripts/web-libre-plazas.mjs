@@ -1,19 +1,19 @@
 #!/usr/bin/env node
 /**
- * web-libre-plazas.mjs — el contador de plazas del precio de lanzamiento de Web Libre.
+ * web-libre-plazas.mjs — el contador de plazas del precio de lanzamiento de Web Libre (−45 %, 10 empresas).
  *
- * La verdad está en site/data/web-libre-plazas.json (público, sin nombres de clientes).
- * Este script lo cambia y escribe el mismo número en todo el HTML de site/, para que la
- * página salga bien aunque no cargue el JavaScript. En el navegador, ui.js vuelve a leer
- * el JSON (sin caché) y corrige lo que haga falta.
+ * La verdad está en Supabase (proyecto CorrectorFiscalLicencias, tabla weblibre_plazas):
+ *   - Cada señal pagada con los enlaces de Stripe ocupa una plaza sola (stripe-webhook).
+ *   - Las que se pagan por otra vía (transferencia) se apuntan a mano en el editor SQL de Supabase:
+ *       insert into weblibre_plazas (origen, pack, note) values ('manual', 'pro', 'transferencia de …');
+ *   - Para devolver una plaza: delete from weblibre_plazas where id = '…';
+ * La web pide el número en vivo a la función pública weblibre-plazas, así que no hace falta publicar nada.
  *
- *   node scripts/web-libre-plazas.mjs                       estado
- *   node scripts/web-libre-plazas.mjs ocupar --pack pro     un cliente ha aceptado (basico | pro; opcional)
- *                                    [--fecha 2026-12-20]
- *   node scripts/web-libre-plazas.mjs liberar               quita la última (un cliente se echó atrás)
- *   node scripts/web-libre-plazas.mjs aplicar               solo reescribe el HTML con el JSON actual
+ * Este script solo copia el estado actual a la web, para que el HTML (y el JSON de reserva que se usa si
+ * Supabase no responde) no se queden atrás:
  *
- * Después: commit + push a main (el despliegue publica site/ solo).
+ *   node scripts/web-libre-plazas.mjs           estado
+ *   node scripts/web-libre-plazas.mjs aplicar   escribe site/data/web-libre-plazas.json y el número en el HTML
  *
  * Marcas que entiende, en cualquier página:
  *   data-wl-quedan   su texto es el número de plazas libres
@@ -26,46 +26,42 @@ import { glob } from 'node:fs/promises';
 import { join, resolve, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+const LIVE = 'https://pvecudkwwrqkgyjldbxv.supabase.co/functions/v1/weblibre-plazas';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const SITE = join(ROOT, 'site');
 const DATA = join(SITE, 'data', 'web-libre-plazas.json');
 
-const args = process.argv.slice(2);
-const cmd = args[0] && !args[0].startsWith('--') ? args[0] : 'estado';
-const opt = (name) => { const i = args.indexOf('--' + name); return i > -1 ? args[i + 1] : undefined; };
-
-const data = JSON.parse(readFileSync(DATA, 'utf8'));
-const quedan = () => Math.max(0, data.total - data.ocupadas.length);
-
-if (cmd === 'ocupar') {
-  const pack = opt('pack');
-  if (pack !== undefined && !['basico', 'pro'].includes(pack)) fail('El pack es basico o pro (o no lo pongas)');
-  if (quedan() === 0) fail('No quedan plazas: las ' + data.total + ' están ocupadas.');
-  const fecha = opt('fecha') || new Date().toISOString().slice(0, 10);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) fail('La fecha va como AAAA-MM-DD.');
-  data.ocupadas.push(pack ? { fecha, pack } : { fecha });
-  save();
-} else if (cmd === 'liberar') {
-  if (!data.ocupadas.length) fail('No hay plazas ocupadas.');
-  data.ocupadas.pop();
-  save();
-} else if (cmd !== 'aplicar' && cmd !== 'estado') {
-  fail('Orden desconocida: ' + cmd + ' (estado | ocupar | liberar | aplicar)');
+const cmd = process.argv[2] || 'estado';
+if (!['estado', 'aplicar'].includes(cmd)) {
+  console.error(`Orden desconocida: ${cmd} (estado | aplicar).\nLas plazas se ocupan solas con cada señal pagada en Stripe; las manuales, en Supabase (ver la cabecera de este script).`);
+  process.exit(1);
 }
 
-const changed = cmd === 'estado' ? [] : await bake();
-console.log(`Web Libre · lanzamiento −${data.descuento} %: ${quedan()} de ${data.total} plazas libres` +
-  (data.ocupadas.length ? `\n  ocupadas: ${data.ocupadas.map((o) => `${o.fecha}${o.pack ? ` (${o.pack})` : ''}`).join(', ')}` : ''));
-if (changed.length) console.log('  HTML actualizado: ' + changed.join(', '));
-if (cmd !== 'estado' && quedan() === 0) console.log('  Plazas agotadas: la oferta ya no se ve en la web.');
+const res = await fetch(LIVE, { cache: 'no-store' });
+if (!res.ok) { console.error(`Supabase no responde (${res.status}).`); process.exit(1); }
+const live = await res.json();
+if (!(live.total > 0) || !Array.isArray(live.ocupadas)) { console.error('Respuesta inesperada de Supabase.'); process.exit(1); }
 
-function save() { writeFileSync(DATA, JSON.stringify(data, null, 2) + '\n'); }
-function fail(msg) { console.error(msg); process.exit(1); }
+const quedan = Math.max(0, live.total - live.ocupadas.length);
+console.log(`Web Libre · lanzamiento −${live.descuento} %: ${quedan} de ${live.total} plazas libres` +
+  (live.ocupadas.length ? `\n  ocupadas: ${live.ocupadas.map((o) => `${o.fecha}${o.pack ? ` (${o.pack})` : ''}`).join(', ')}` : ''));
 
-async function bake() {
-  const n = quedan();
-  const off = n === 0;
-  const seats = Array.from({ length: data.total }, (_, i) => (i < data.ocupadas.length ? '<i class="is-taken"></i>' : '<i></i>')).join('');
+if (cmd === 'aplicar') {
+  const data = {
+    _: 'Copia de reserva de las plazas de lanzamiento de Web Libre. La verdad está en Supabase (weblibre_plazas); se actualiza con node scripts/web-libre-plazas.mjs aplicar. Es público: nunca nombres de clientes.',
+    total: live.total,
+    descuento: live.descuento,
+    ocupadas: live.ocupadas,
+  };
+  writeFileSync(DATA, JSON.stringify(data, null, 2) + '\n');
+  const changed = await bake(live.total, live.ocupadas.length);
+  console.log('  ' + relative(ROOT, DATA) + (changed.length ? ', ' + changed.join(', ') : '') + ' al día');
+  if (quedan === 0) console.log('  Plazas agotadas: la oferta ya no se ve en la web.');
+}
+
+async function bake(total, taken) {
+  const off = total - taken <= 0;
+  const seats = Array.from({ length: total }, (_, i) => (i < taken ? '<i class="is-taken"></i>' : '<i></i>')).join('');
   const setHidden = (tag, hide) => {
     const clean = tag.replace(/\shidden(?=[\s>])/, '');
     return hide ? clean.replace(/>$/, ' hidden>') : clean;
@@ -76,7 +72,7 @@ async function bake() {
     const html = readFileSync(path, 'utf8');
     if (!html.includes('data-wl-')) continue;
     const out = html
-      .replace(/(<[^>]*\sdata-wl-quedan[^>]*>)\d+(<)/g, `$1${n}$2`)
+      .replace(/(<[^>]*\sdata-wl-quedan[^>]*>)\d+(<)/g, `$1${Math.max(0, total - taken)}$2`)
       .replace(/(<span[^>]*\sdata-wl-seats[^>]*>)(?:<i[^>]*><\/i>)*(<\/span>)/g, `$1${seats}$2`)
       .replace(/<[a-z]+[^>]*\sdata-wl-oferta[^>]*>/g, (t) => setHidden(t, off))
       .replace(/<[a-z]+[^>]*\sdata-wl-normal[^>]*>/g, (t) => setHidden(t, !off));

@@ -278,3 +278,19 @@
 }
 /* sin plazas el bloque de lanzamiento se oculta: los planes heredan su separación del titular */
 .tc-head + .p-wl-launch[hidden] + .p-wl-plans { margin-top: clamp(40px, 5vw, 72px); }
+
+/* Señal: botones de pago (Stripe) dentro del bloque de lanzamiento */
+.p-wl-launch__pay { display: grid; gap: 10px; width: 100%; margin-top: 4px; padding-top: 16px; border-top: 1px solid var(--line); }
+.p-wl-launch__pay p { margin: 0; color: var(--fg-2); font-size: var(--t-small); }
+.p-wl-launch__pay p b { color: var(--fg); }
+.p-wl-launch__btns { display: flex; flex-wrap: wrap; gap: 10px; }
+
+/* Vuelta de Stripe con ?senal=: aviso de gracias (estados espera / ok / tarde) */
+.p-wl-thanks { display: grid; grid-template-columns: auto 1fr; align-items: center; gap: 12px 16px; max-width: 760px; margin: 0 auto clamp(28px, 4vw, 48px); padding: 18px 22px; }
+.p-wl-thanks > .tc-ico { width: 28px; height: 28px; color: var(--ok-fg); }
+.p-wl-thanks p { margin: 0; }
+.p-wl-thanks [data-when] { display: none; }
+.p-wl-thanks[data-state="espera"] [data-when="espera"],
+.p-wl-thanks[data-state="ok"] [data-when="ok"],
+.p-wl-thanks[data-state="tarde"] [data-when="tarde"] { display: block; }
+.p-wl-thanks[hidden] { display: none; }
