@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="128" height="128" role="img" aria-label="TrusTy">
+  <!-- TrusTy, el personaje del asistente. Avatar del widget de ElevenLabs
+       (atributo avatar-image-url que pone scripts/footer.mjs). El widget lo
+       recorta en círculo: todo el personaje cabe dentro del radio. -->
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="38%" r="70%"><stop offset="0" stop-color="#0B2A7A"/><stop offset="1" stop-color="#040F3F"/></radialGradient>
+    <radialGradient id="body" cx="34%" cy="26%" r="85%"><stop offset="0" stop-color="#E3F7FF"/><stop offset=".38" stop-color="#53CDFE"/><stop offset="1" stop-color="#2071D5"/></radialGradient>
+    <radialGradient id="halo" cx="50%" cy="50%" r="50%"><stop offset=".55" stop-color="#53CDFE" stop-opacity="0"/><stop offset=".8" stop-color="#53CDFE" stop-opacity=".35"/><stop offset="1" stop-color="#53CDFE" stop-opacity="0"/></radialGradient>
+  </defs>
+  <style>
+    .eyes { transform-box: fill-box; transform-origin: center; animation: blink 5.4s infinite; }
+    @keyframes blink { 0%, 44%, 48%, 92%, 100% { transform: scaleY(1); } 46%, 94%, 97% { transform: scaleY(.08); } 95.5% { transform: scaleY(1); } }
+    @media (prefers-reduced-motion: reduce) { .eyes { animation: none; } }
+  </style>
+  <rect width="64" height="64" fill="url(#bg)"/>
+  <g transform="translate(32 33) scale(.88) translate(-32 -29)">
+    <circle cx="32" cy="36" r="30" fill="url(#halo)"/>
+    <path d="M32 15 C32 9 37 9 38 5" fill="none" stroke="#B3E8FF" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="38.4" cy="4.6" r="2.6" fill="#fff"/>
+    <path d="M32 14c11.6 0 21 9.4 21 21s-9.4 21-21 21H19a8 8 0 0 1-8-8V35c0-11.6 9.4-21 21-21z" fill="url(#body)"/>
+    <path d="M19 27c3-6 9-9 15-8.6" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round"/>
+    <g class="eyes">
+      <ellipse cx="25" cy="35" rx="4.6" ry="5.4" fill="#fff"/><ellipse cx="40" cy="35" rx="4.6" ry="5.4" fill="#fff"/>
+      <circle cx="25.6" cy="35.6" r="2.5" fill="#040F3F"/><circle cx="40.6" cy="35.6" r="2.5" fill="#040F3F"/>
+      <circle cx="26.5" cy="34.6" r=".8" fill="#fff"/><circle cx="41.5" cy="34.6" r=".8" fill="#fff"/>
+    </g>
+    <path d="M28 45.5c2.6 2.4 6.4 2.4 9 0" fill="none" stroke="#040F3F" stroke-width="2" stroke-linecap="round"/>
+  </g>
+</svg>

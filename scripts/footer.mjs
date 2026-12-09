@@ -52,7 +52,10 @@ const isTemplate = (f) => /(^|\/)_plantilla[^/]*\.html$/.test(f);
 
 const TRUSTY_AGENT = 'agent_6601m8v76vwvfcvvak9kgv72x4kj';
 const TRUSTY_VERSION = '0.28.1';
-const TRUSTY = `<elevenlabs-convai agent-id="${TRUSTY_AGENT}" placement="bottom-right" data-src="https://unpkg.com/@elevenlabs/convai-widget-embed@${TRUSTY_VERSION}/dist/index.js"></elevenlabs-convai>`;
+// Avatar: el personaje TrusTy en lugar del orbe por defecto de ElevenLabs.
+// assets/ se sirve `immutable` (deploy.yml): si cambias el SVG, sube ?v=.
+const TRUSTY_AVATAR = '/assets/trusty-avatar.svg?v=1';
+const TRUSTY = `<elevenlabs-convai agent-id="${TRUSTY_AGENT}" placement="bottom-right" avatar-image-url="${TRUSTY_AVATAR}" data-src="https://unpkg.com/@elevenlabs/convai-widget-embed@${TRUSTY_VERSION}/dist/index.js"></elevenlabs-convai>`;
 
 const COLS = [
   ['Productos', [
