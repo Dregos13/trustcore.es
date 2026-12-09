@@ -89,14 +89,17 @@ body.tc-body::before {
 .tc-mono b, .tc-mono strong { font-weight: 600; color: inherit; }
 .tc-mono--hi { color: var(--accent-text); }
 .tc-mono--plain { text-transform: none; letter-spacing: 0; }
-.tc-num { font-family: var(--f-mono); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+/* Cifras: en la letra del texto que las rodea (la mono separaba el € del número), con dígitos de ancho fijo */
+.tc-num { font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
 
 /* Palabra con énfasis: degradado frío, nunca cursiva */
 .tc-hl {
   background: var(--hl);
   -webkit-background-clip: text; background-clip: text;
   color: transparent; -webkit-text-fill-color: transparent;
+  -webkit-box-decoration-break: clone; box-decoration-break: clone;
 }
+@media (forced-colors: active) { .tc-hl { background: none; color: CanvasText; -webkit-text-fill-color: CanvasText; } }
 
 /* Etiqueta con regla delante */
 .tc-eyebrow { display: inline-flex; align-items: center; gap: 12px; }

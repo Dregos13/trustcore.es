@@ -38,10 +38,16 @@ function prepareWords(el) {
   if (el.classList.contains('is-split')) return;
   if (motion) {
     splitWords(el);
-    /* el degradado de .tc-hl no sobrevive a un span con transform: se aplica a cada palabra */
+    /* el degradado de .tc-hl no sobrevive a un span con transform (Safari lo pinta vacío
+       o en negro hasta que acaba la animación): va en un span interior, sin transform */
     $$('.tc-hl', el).forEach((h) => {
       h.classList.remove('tc-hl');
-      $$('.tc-w__i', h).forEach((w) => { w.classList.add('tc-hl'); });
+      $$('.tc-w__i', h).forEach((w) => {
+        const s = document.createElement('span');
+        s.className = 'tc-hl';
+        while (w.firstChild) s.appendChild(w.firstChild);
+        w.appendChild(s);
+      });
     });
   }
   el.classList.add('is-split');

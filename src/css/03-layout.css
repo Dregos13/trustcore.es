@@ -83,6 +83,12 @@ main > .tc-sec + .tc-sec, main > .tc-sec + .tc-pool { margin-top: -1px; }
 
 /* ---------- Hilo de luz ---------- */
 .tc-thread { position: fixed; inset: 0; z-index: var(--z-thread); width: 100%; height: 100%; pointer-events: none; }
+/* En móvil no hay margen para el hilo: rozaba el texto y sus nudos se montaban en los títulos */
+@media (max-width: 640px) {
+  .tc-thread, .tc-flow-node { display: none !important; }
+  /* sin hilo, las listas que le dejaban sitio se alinean con su título */
+  .tc-steps, .tc-steps--brick { padding-left: 0 !important; }
+}
 /* Puntos por los que pasa el hilo. Los coloca el CSS (así cambian solos en cada
    punto de corte) y los lee el motor. El contenedor de referencia es
    .tc-sec__in (o cualquier ancestro posicionado). */

@@ -348,3 +348,47 @@
 .p-wl-split li > span { white-space: nowrap; }
 .p-wl-split .tc-num { font-family: inherit; letter-spacing: 0; }
 .p-wl-split small { flex-basis: 100%; }
+
+/* ===== Repaso de maquetación (Impeccable · layout + polish) ===== */
+
+/* Tarjetas del problema: alineadas arriba y de la misma altura, sin escalera */
+.p-wl-pains.tc-stair > * { margin-top: 0; }
+.p-wl-pains { align-items: stretch; }
+
+/* Planes: los dos a la misma altura; la etiqueta del Pro va dentro de la tarjeta, sin pisar el borde */
+.p-wl-plans { align-items: stretch; }
+.p-wl-plans .tc-plan--featured { margin-top: 0; padding-block: clamp(24px, 2.8vw, 40px); }
+.p-wl-plans .tc-plan__flag { position: static; justify-self: start; order: -1; margin-bottom: -6px; }
+
+
+/* Bloque del −45 %: el texto arriba, junto al contador, sin el hueco vacío */
+.p-wl-launch { align-items: start; }
+.p-wl-launch__copy { display: grid; gap: 14px; justify-items: start; }
+
+/* «Partimos de lo que ya tienes»: la web de ahora se distingue (gris, apagada) y los rótulos se leen */
+.p-wl-v1__old { background: #E6EBF3; box-shadow: inset 0 0 0 1px #C3CEDF; }
+.p-wl-v1__old i { background: #B4C1D6; }
+.p-wl-v1 em { font-size: .64rem; color: var(--fg-2); }
+
+/* Caso real: barras más gruesas, cifras grandes y el ahorro destacado */
+.p-wl-bar__track { height: 26px; }
+@media (min-width: 641px) { .p-wl-bar { grid-template-columns: 11rem minmax(0, 1fr) 11.5rem; } }
+.p-wl-bar__v { font-size: clamp(1.35rem, 2.2vw, 1.8rem); font-weight: 700; letter-spacing: -.02em; }
+.p-wl-save { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; margin: 6px 0 0; }
+.p-wl-save b { font-family: var(--f-display); font-size: clamp(2.6rem, 5vw, 3.8rem); line-height: 1; letter-spacing: -.04em; color: var(--accent-text); }
+.p-wl-save span { font-size: 1.05rem; color: var(--fg-2); }
+
+/* «¿Es para ti?»: etiquetas legibles (mínimo 12 px) */
+.p-wl-fit .tc-chip { font-size: .75rem; }
+.p-wl-plans .tc-plan__flag { font-size: .72rem; }
+
+/* Sin palabras sueltas en la última línea */
+main p { text-wrap: pretty; }
+
+/* Tarjetas en fila: todas con el mismo margen superior que la de la esquina grande, para que el texto arranque a la misma altura */
+.p-wl-pains > .tc-leaf, .p-wl-plans > .tc-leaf { padding-top: clamp(34px, 4.6vw, 72px); }
+.p-wl-fit > .tc-leaf--lg { padding-top: clamp(34px, 4.6vw, 72px); }
+/* Planes: el botón siempre abajo, a la misma altura en las dos tarjetas */
+.p-wl-plans > .tc-plan { display: flex; flex-direction: column; gap: 18px; }
+.p-wl-plans > .tc-plan > :last-child { margin-top: auto; }
+.p-wl-plans .tc-plan__flag { align-self: flex-start; }

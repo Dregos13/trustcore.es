@@ -346,7 +346,7 @@ html:not(.js) .tc-tabs__panel[hidden] { display: block !important; margin-top: 3
 .tc-table thead th { font-family: var(--f-mono); font-size: var(--t-mono); font-weight: 500; letter-spacing: .06em; text-transform: uppercase; color: var(--fg-3); white-space: nowrap; vertical-align: bottom; }
 .tc-table tbody th { font-weight: 600; color: var(--fg); }
 .tc-table td { color: var(--fg-2); }
-.tc-table .tc-num, .tc-table td[data-num] { font-family: var(--f-mono); font-variant-numeric: tabular-nums; white-space: nowrap; color: var(--fg); }
+.tc-table .tc-num, .tc-table td[data-num] { font-variant-numeric: tabular-nums; font-weight: 600; white-space: nowrap; color: var(--fg); }
 .tc-table tfoot td, .tc-table tfoot th { font-weight: 600; color: var(--fg); border-top: 1px solid var(--line); }
 /* columna destacada (la nuestra en una comparativa, el plan recomendado) */
 .tc-table .is-us { background: color-mix(in srgb, var(--accent) 9%, transparent); color: var(--fg); }
