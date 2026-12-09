@@ -216,3 +216,65 @@
   .p-wl-island { grid-template-columns: 1fr; }
   .p-wl-island__side { justify-self: stretch; max-width: none; }
 }
+
+/* ---------- Precio de lanzamiento: −45 % para las 10 primeras empresas ----------
+   El número y los puntos los escribe scripts/web-libre-plazas.mjs (y ui.js los
+   refresca desde /data/web-libre-plazas.json). Con 0 plazas, [data-wl-oferta] lleva hidden. */
+[data-wl-oferta][hidden], [data-wl-normal][hidden] { display: none; }
+
+/* Las 10 plazas: libres encendidas, ocupadas apagadas */
+.p-wl-seats { display: inline-flex; flex-wrap: wrap; gap: 5px; vertical-align: middle; }
+.p-wl-seats i { width: 12px; height: 12px; border-radius: 4px 4px 4px 1px; background: var(--accent); box-shadow: 0 0 0 1px color-mix(in srgb, var(--accent) 60%, transparent), 0 0 10px color-mix(in srgb, var(--accent) 45%, transparent); }
+.p-wl-seats i.is-taken { background: transparent; box-shadow: inset 0 0 0 1px var(--line); }
+.p-wl-seats--lg { gap: 8px; }
+.p-wl-seats--lg i { width: clamp(18px, 2.4vw, 26px); height: clamp(18px, 2.4vw, 26px); border-radius: 8px 8px 8px 2px; }
+/* la siguiente plaza que se va a ocupar late, solo mientras se ve */
+.motion .is-live .p-wl-seats i:not(.is-taken):first-child,
+.motion .is-live .p-wl-seats i.is-taken + i:not(.is-taken) { animation: p-wl-seat 2.4s var(--e-inout) infinite; }
+@keyframes p-wl-seat { 50% { transform: scale(.82); opacity: .55; } }
+
+.p-wl-off { display: inline-grid; place-items: center; padding: 6px 12px; border-radius: var(--r-md) var(--r-md) var(--r-md) var(--r-xs); background: var(--gold); color: var(--navy-deep); font-family: var(--f-display); font-weight: 700; letter-spacing: -.03em; line-height: 1; white-space: nowrap; }
+
+/* Aviso compacto (hero de /web-libre y las islas de portada, /precios y /productos) */
+.p-wl-promo { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 6px 14px; width: 100%; max-width: 460px; padding: 14px 16px; border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--r-xs); background: color-mix(in srgb, var(--gold) 9%, transparent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--gold) 45%, transparent); color: var(--fg); text-decoration: none; transition: background var(--d-2) var(--e-out), transform var(--d-2) var(--e-out); }
+.p-wl-promo:hover { background: color-mix(in srgb, var(--gold) 15%, transparent); transform: translateY(-1px); }
+.p-wl-promo .p-wl-off { grid-row: span 2; font-size: 1.45rem; padding: 12px 12px; }
+.p-wl-promo__txt { font-size: var(--t-small); line-height: 1.35; }
+.p-wl-promo__txt b { color: var(--gold-fg); font-weight: 600; }
+.p-wl-promo__left { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-family: var(--f-mono); font-size: .7rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2); }
+.p-wl-promo__left b { color: var(--fg); font-weight: 600; }
+
+/* Bloque grande en la sección de precios de /web-libre */
+.p-wl-launch { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(24px, 4vw, 52px); margin-bottom: clamp(20px, 3vw, 32px); }
+.p-wl-launch__copy { display: grid; justify-items: start; gap: 14px; }
+.p-wl-launch__copy p { color: var(--fg-2); }
+.p-wl-launch__copy .p-wl-off { font-size: clamp(1.6rem, 1.2rem + 1.4vw, 2.2rem); padding: 10px 16px; }
+.p-wl-launch__count { display: grid; gap: 14px; justify-items: start; padding: clamp(20px, 3vw, 28px); border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--r-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.p-wl-launch__big { display: flex; align-items: baseline; flex-wrap: wrap; gap: 4px 12px; margin: 0; }
+.p-wl-launch__big .tc-num { font-family: var(--f-display); font-size: clamp(3.4rem, 2.4rem + 3vw, 5rem); font-weight: 600; line-height: .9; letter-spacing: -.05em; color: var(--accent-text); }
+.p-wl-launch__big small { font-family: var(--f-mono); font-size: .74rem; letter-spacing: .04em; text-transform: uppercase; color: var(--fg-2); }
+.p-wl-launch__count .tc-small { color: var(--fg-3); }
+@media (max-width: 820px) { .p-wl-launch { grid-template-columns: 1fr; } }
+
+/* Precio de antes, tachado */
+.p-wl-was { color: var(--fg-3); font-weight: 500; text-decoration-thickness: 2px; text-decoration-color: color-mix(in srgb, var(--gold) 80%, transparent); }
+.tc-plan__price .p-wl-was { flex-basis: 100%; font-family: var(--f-display); font-size: 1.3rem; letter-spacing: -.02em; }
+.p-wl-island__prices .p-wl-was { margin-right: 6px; font-size: .62em; }
+.p-wl-promo__n { white-space: nowrap; }
+.tc-phero__side .p-wl-promo { margin-bottom: clamp(14px, 2vw, 22px); }
+/* /precios: el precio rebajado con el de antes encima, sin apretar el nombre del pack */
+.p-wl-island__prices b { white-space: nowrap; }
+.p-wl-island__prices .tc-num[data-wl-oferta] { display: grid; justify-items: end; }
+.p-wl-island__prices .tc-num[data-wl-oferta] .p-wl-was { margin: 0 0 2px; font-size: .5em; }
+@media (max-width: 560px) {
+  .p-wl-promo { grid-template-columns: auto minmax(0, 1fr); padding: 12px 14px; }
+  .p-wl-promo .p-wl-off { grid-row: auto; font-size: 1.1rem; padding: 8px 10px; }
+  .p-wl-promo__left { grid-column: 1 / -1; }
+}
+.p-wl-island__prices .tc-num { white-space: nowrap; }
+@media (max-width: 560px) {
+  .p-wl-island__prices li { grid-template-columns: 1fr; }
+  .p-wl-island__prices .tc-num[data-wl-oferta] { justify-items: start; }
+}
+/* sin plazas el bloque de lanzamiento se oculta: los planes heredan su separación del titular */
+.tc-head + .p-wl-launch[hidden] + .p-wl-plans { margin-top: clamp(40px, 5vw, 72px); }

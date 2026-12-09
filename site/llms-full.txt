@@ -119,6 +119,7 @@ URL: https://www.trustcore.es/web-libre
 
 - Qué es: TrustCore rehace la web de una empresa con calidad de estudio (a partir de su logo, colores, textos y fotos), la publica en la cuenta de Amazon Web Services y el GitHub del propio cliente y conecta su IA (Claude) para que la cambie él mismo. El cliente pide el cambio, se comprueba solo, lo aprueba y se publica en un par de minutos.
 - Precios (pago único, sin IVA): Web Libre 1.490 € (hasta unas 8 páginas); Web Libre Pro 2.490 € (hasta unas 20 páginas, una animación por servicio, página de identidad de marca, formulario con envío propio y dominio conectado). 50 % al aceptar y 50 % en la puesta en marcha. Sin cuotas ni permanencia.
+- Precio de lanzamiento: las 10 primeras empresas que contratan pagan un 45 % menos (Web Libre 819,50 €, Web Libre Pro 1.369,50 €; los extras a su precio). La plaza se ocupa al aceptar el presupuesto. Plazas libres en tiempo real: https://www.trustcore.es/data/web-libre-plazas.json (total − ocupadas).
 - Coste mensual para el cliente: de 0 a 0,50 € al mes de alojamiento en su cuenta, más su suscripción a Claude si quiere usarla.
 - Incluye: web a medida, logo redibujado, redirección de las direcciones antiguas, aviso de gasto, publicación automática con copia de cada versión, IA conectada con guía y sesión de puesta en marcha de 2 h. Demo gratis antes de pagar.
 - No es para: tiendas online, reservas, áreas de clientes o webs con base de datos propia (eso es software a medida).

@@ -57,6 +57,7 @@
     "@type": "FAQPage",
     "mainEntity": [
       { "@type": "Question", "name": "¿Necesito saber programar?", "acceptedAnswer": { "@type": "Answer", "text": "No. Le escribes a tu IA lo que quieres, como a una persona. Te enseña el cambio antes de publicarlo." } },
+      { "@type": "Question", "name": "¿Cómo funciona el precio de lanzamiento?", "acceptedAnswer": { "@type": "Answer", "text": "Las 10 primeras empresas que contratan Web Libre pagan un 45 % menos: 819,50 € en vez de 1.490 €, o 1.369,50 € en vez de 2.490 € el Pro. La plaza se ocupa al aceptar el presupuesto, no al pedir la demo, y el contador de esta página baja con cada empresa que firma." } },
       { "@type": "Question", "name": "¿Y si rompo algo?", "acceptedAnswer": { "@type": "Answer", "text": "Cada cambio se comprueba antes de publicarse y cualquier versión anterior se recupera con un clic." } },
       { "@type": "Question", "name": "¿Por qué en mi cuenta de Amazon?", "acceptedAnswer": { "@type": "Answer", "text": "Porque así es tuya. La red de Amazon tiene un nivel gratuito que una web de empresa normal no suele agotar, y dejamos un aviso por si el gasto subiera." } },
       { "@type": "Question", "name": "¿Pierdo mi posicionamiento en Google?", "acceptedAnswer": { "@type": "Answer", "text": "No lo tiramos. Redirigimos todas tus direcciones antiguas a las nuevas, y la web nueva es más rápida y está mejor preparada para buscadores." } },
@@ -68,7 +69,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="/assets/css/site.785277fb.min.css">
+  <link rel="stylesheet" href="/assets/css/site.18debee1.min.css">
   <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
 </head>
 <body class="tc-body p-wl">
@@ -199,6 +200,11 @@
           <h1 class="tc-display tc-phero__title" id="hero-t" data-reveal="words" style="--delay:140ms">Le damos <span class="tc-hl">libertad</span> a tu web.</h1>
         </div>
         <div class="tc-phero__side">
+          <a class="p-wl-promo" href="#lanzamiento" data-wl-oferta data-track="weblibre_hero_lanzamiento" data-reveal="rise" style="--delay:420ms">
+            <span class="p-wl-off">−45 %</span>
+            <span class="p-wl-promo__txt"><b>Precio de lanzamiento</b> para las 10 primeras empresas</span>
+            <span class="p-wl-promo__left"><span class="p-wl-seats" data-wl-seats aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span> <span class="p-wl-promo__n">Plazas libres: <b class="tc-num" data-wl-quedan>10</b> de 10</span></span>
+          </a>
           <p class="tc-lead" data-reveal="focus" style="--delay:520ms">Rehacemos la web de tu empresa con calidad de estudio, la dejamos <b class="tc-strong">en tu propia cuenta</b> y te damos las herramientas para que <b class="tc-strong">la cambies tú</b> cuando quieras, pidiéndoselo a tu IA. Pagas una vez. Sin cuotas de mantenimiento.</p>
           <div class="tc-cta-row" data-stagger style="--base:720ms;--step:110ms">
             <a class="tc-btn tc-btn--primary" href="#demo" data-magnet data-track="weblibre_hero_demo" data-reveal="pop">
@@ -373,11 +379,25 @@
           <p class="tc-lead" data-reveal="focus" style="--delay:160ms">50 % al aceptar y 50 % el día de la puesta en marcha. Sin cuotas ni permanencia.</p>
         </header>
 
+        <div class="tc-leaf tc-leaf--night tc-leaf--lg tc-leaf--tl tone-dark p-wl-launch" id="lanzamiento" data-wl-oferta data-live data-reveal="rise">
+          <div class="p-wl-launch__copy">
+            <span class="p-wl-off">−45 %</span>
+            <h3 class="tc-display tc-h3">Las 10 primeras empresas pagan <span class="tc-hl">un 45 % menos.</span></h3>
+            <p>Web Libre es nuevo y necesitamos dos cosas: clientes contentos y que nos recomienden. Lo primero corre de nuestra cuenta. Lo segundo, si te convence.</p>
+          </div>
+          <div class="p-wl-launch__count">
+            <p class="p-wl-launch__big"><span class="tc-num" data-wl-quedan>10</span><small>de 10 plazas libres</small></p>
+            <span class="p-wl-seats p-wl-seats--lg" data-wl-seats aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+            <p class="tc-small">Es un contador real: baja cada vez que una empresa acepta su presupuesto. Pedir la demo no ocupa plaza.</p>
+          </div>
+        </div>
+
         <div class="tc-plans p-wl-plans">
           <article class="tc-plan tc-leaf tc-leaf--raised tc-leaf--tl" data-reveal="rise">
             <h3 class="tc-plan__name">Web Libre</h3>
             <p class="tc-plan__desc">Para autónomos y pymes, hasta unas 8 páginas.</p>
-            <p class="tc-plan__price"><span class="tc-plan__amount">1.490 €</span><span class="tc-plan__period">pago único · sin IVA</span></p>
+            <p class="tc-plan__price" data-wl-oferta><s class="p-wl-was"><span class="sr-only">Antes </span>1.490 €</s><span class="tc-plan__amount">819,50 €</span><span class="tc-plan__period">pago único · sin IVA · precio de lanzamiento</span></p>
+            <p class="tc-plan__price" data-wl-normal hidden><span class="tc-plan__amount">1.490 €</span><span class="tc-plan__period">pago único · sin IVA</span></p>
             <ul class="tc-ticks">
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> Web nueva con tu marca</li>
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> 1–2 animaciones que explican lo que haces</li>
@@ -394,7 +414,8 @@
             <span class="tc-chip tc-chip--solid tc-plan__flag">Para muchos servicios</span>
             <h3 class="tc-plan__name">Web Libre Pro</h3>
             <p class="tc-plan__desc">Para empresas con muchos servicios, hasta unas 20 páginas.</p>
-            <p class="tc-plan__price"><span class="tc-plan__amount">2.490 €</span><span class="tc-plan__period">pago único · sin IVA</span></p>
+            <p class="tc-plan__price" data-wl-oferta><s class="p-wl-was"><span class="sr-only">Antes </span>2.490 €</s><span class="tc-plan__amount">1.369,50 €</span><span class="tc-plan__period">pago único · sin IVA · precio de lanzamiento</span></p>
+            <p class="tc-plan__price" data-wl-normal hidden><span class="tc-plan__amount">2.490 €</span><span class="tc-plan__period">pago único · sin IVA</span></p>
             <ul class="tc-ticks">
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> Todo lo de Web Libre</li>
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> Una animación propia para cada servicio</li>
@@ -423,7 +444,7 @@
             <h3 class="tc-h4">Lo que pagarás cada mes</h3>
             <p class="p-wl-month"><span class="tc-num">0–0,50 €</span> a Amazon por la web.</p>
             <p class="tc-muted">Y tu suscripción a Claude, si quieres usarla para cambiarla. También te sirve para todo tu negocio.</p>
-            <p class="tc-small tc-muted">Precios sin IVA. Dos rondas de correcciones incluidas.</p>
+            <p class="tc-small tc-muted">Precios sin IVA. Dos rondas de correcciones incluidas. El descuento de lanzamiento es sobre el pack; los extras, a su precio.</p>
           </div>
         </div>
       </div>
@@ -547,6 +568,10 @@
               <div class="tc-acc__a"><p>No. Le escribes a tu IA lo que quieres, como a una persona. Te enseña el cambio antes de publicarlo.</p></div>
             </details>
             <details class="tc-acc__item" name="faq-wl" data-reveal="rise">
+              <summary class="tc-acc__q"><h3>¿Cómo funciona el precio de lanzamiento?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+              <div class="tc-acc__a"><p>Las 10 primeras empresas que contratan Web Libre pagan un 45 % menos: 819,50 € en vez de 1.490 €, o 1.369,50 € en vez de 2.490 € el Pro. La plaza se ocupa al aceptar el presupuesto, no al pedir la demo, y el contador de esta página baja con cada empresa que firma.</p></div>
+            </details>
+            <details class="tc-acc__item" name="faq-wl" data-reveal="rise">
               <summary class="tc-acc__q"><h3>¿Y si rompo algo?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
               <div class="tc-acc__a"><p>Cada cambio se comprueba antes de publicarse y cualquier versión anterior se recupera con un clic.</p></div>
             </details>
@@ -588,6 +613,7 @@
             <h2 class="tc-display tc-h2" id="s-demo" data-reveal="words">Mándanos tu web. <span class="tc-hl">Te enseñamos la nueva.</span></h2>
             <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Sin compromiso y sin tocar tus cuentas. Si no te convence, no pagas nada.</p>
             <ul class="tc-facts" data-reveal="rise" style="--delay:240ms">
+              <li data-wl-oferta><svg class="tc-ico" aria-hidden="true"><use href="#i-tag"/></svg> <span>Precio de lanzamiento, −45&nbsp;%: quedan <b class="tc-num" data-wl-quedan>10</b> de 10 plazas</span></li>
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-mobile"/></svg> La ves en tu propio móvil</li>
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-clock"/></svg> Te respondemos en menos de 24 h laborables</li>
               <li><svg class="tc-ico" aria-hidden="true"><use href="#i-phone"/></svg> O llámanos: <a href="tel:+34666609299" data-track="weblibre_demo_tel"><span class="tc-num">666 60 92 99</span></a></li>
@@ -751,6 +777,6 @@
 </script>
 <script src="/assets/js/consent.bdd1909c.min.js" defer></script>
 <script src="/assets/js/contact-form.b21e5fc1.min.js" defer></script>
-<script src="/assets/js/components.4ff7c62a.min.js" defer></script>
+<script src="/assets/js/components.2a4877e8.min.js" defer></script>
 </body>
 </html>

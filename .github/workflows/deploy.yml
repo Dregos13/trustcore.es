@@ -41,6 +41,7 @@ jobs:
             --exclude "*.html" \
             --exclude "*.xml" \
             --exclude "*.txt" \
+            --exclude "data/*" \
             --exclude "assets/js/components.js" \
             --exclude "assets/js/consent.js" \
             --exclude "assets/js/contact-form.js"
@@ -51,6 +52,7 @@ jobs:
             --include "*.html" \
             --include "*.xml" \
             --include "*.txt" \
+            --include "data/*" \
             --exclude "videos/*" \
             --exclude "descargas/*" \
             --exclude "_plantilla*.html"

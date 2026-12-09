@@ -643,6 +643,27 @@ function initTables() {
   });
 }
 
+/* ---------- Web Libre · plazas del precio de lanzamiento ----------
+   El HTML ya trae el número (lo escribe scripts/web-libre-plazas.mjs). Aquí se vuelve
+   a leer el JSON sin caché, por si la página que se ve es anterior al último cambio. */
+function initWlPlazas() {
+  if (!document.querySelector('[data-wl-quedan], [data-wl-seats], [data-wl-oferta]')) return;
+  fetch('/data/web-libre-plazas.json', { cache: 'no-store' })
+    .then((r) => (r.ok ? r.json() : null))
+    .then((d) => {
+      if (!d || !(d.total > 0) || !Array.isArray(d.ocupadas)) return;
+      const taken = Math.min(d.total, d.ocupadas.length);
+      const left = d.total - taken;
+      document.querySelectorAll('[data-wl-quedan]').forEach((el) => { el.textContent = String(left); });
+      document.querySelectorAll('[data-wl-seats]').forEach((el) => {
+        el.innerHTML = Array.from({ length: d.total }, (_, i) => (i < taken ? '<i class="is-taken"></i>' : '<i></i>')).join('');
+      });
+      document.querySelectorAll('[data-wl-oferta]').forEach((el) => { el.hidden = left === 0; });
+      document.querySelectorAll('[data-wl-normal]').forEach((el) => { el.hidden = left > 0; });
+    })
+    .catch(() => {});
+}
+
 export function initUI() {
   initTabs();
   initAccordion();
@@ -650,6 +671,7 @@ export function initUI() {
   initDownloads();
   initAppDownloads();
   initAppBuy();
+  initWlPlazas();
   initBelt();
   initSimFactura();
   initSimFichaje();

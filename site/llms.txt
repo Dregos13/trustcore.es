@@ -8,7 +8,7 @@ Titular legal: Rami Mohamed Azumik, autónomo (NIF 46154066N), con sede en Ceuta
 
 ## Servicios
 
-- [Web Libre — Tu web nueva, tuya y sin cuotas](https://www.trustcore.es/web-libre): rehacemos la web de una empresa con calidad de estudio, la publicamos en la cuenta de Amazon Web Services y el GitHub del propio cliente y conectamos su IA (Claude) para que la cambie él mismo: pide el cambio, se comprueba, lo aprueba y se publica. Pago único sin IVA: Web Libre 1.490 € (hasta unas 8 páginas), Web Libre Pro 2.490 € (hasta unas 20 páginas). Sin cuotas ni permanencia; alojamiento de 0 a 0,50 € al mes en la cuenta del cliente. Demo gratis antes de pagar. No incluye tiendas online, reservas ni áreas de clientes (eso es software a medida).
+- [Web Libre — Tu web nueva, tuya y sin cuotas](https://www.trustcore.es/web-libre): rehacemos la web de una empresa con calidad de estudio, la publicamos en la cuenta de Amazon Web Services y el GitHub del propio cliente y conectamos su IA (Claude) para que la cambie él mismo: pide el cambio, se comprueba, lo aprueba y se publica. Pago único sin IVA: Web Libre 1.490 € (hasta unas 8 páginas), Web Libre Pro 2.490 € (hasta unas 20 páginas). Precio de lanzamiento: las 10 primeras empresas pagan un 45 % menos (819,50 € y 1.369,50 €); las plazas que quedan están en https://www.trustcore.es/data/web-libre-plazas.json. Sin cuotas ni permanencia; alojamiento de 0 a 0,50 € al mes en la cuenta del cliente. Demo gratis antes de pagar. No incluye tiendas online, reservas ni áreas de clientes (eso es software a medida).
 
 ## Productos
 
