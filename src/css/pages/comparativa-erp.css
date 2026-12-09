@@ -175,7 +175,7 @@
 .p-cmp-dec__list { font-size: 1.05rem; font-weight: 500; }
 .p-cmp-dec__note { margin-top: 6px; max-width: 34rem; }
 .p-cmp-dec__btn { margin-top: 6px; }
-.p-cmp-dec__src { grid-column: 8 / span 5; display: grid; gap: 14px; align-content: start; margin-top: clamp(40px, 9vw, 150px); }
+.p-cmp-dec__src { grid-column: 8 / span 5; display: grid; gap: 14px; align-content: start; }
 /* tc-sources numera con el contador list-item, que no avanza en <li> flex: contador propio */
 .p-cmp-src__list { gap: 0; font-size: .95rem; margin-top: 4px; counter-reset: p-cmp-src; }
 .p-cmp-src__list li { counter-increment: p-cmp-src; }

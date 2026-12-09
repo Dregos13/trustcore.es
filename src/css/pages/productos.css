@@ -202,11 +202,11 @@
 .p-productos-fan__nets li:nth-child(5) { --t: 3.6s; }
 
 /* ---------- Apps del estudio: trío escalonado ---------- */
-.p-productos-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 30px); align-items: start; }
+.p-productos-apps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(18px, 2vw, 30px); align-items: stretch; }
 .p-productos-app { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; align-content: start; padding: clamp(24px, 2.4vw, 34px); scroll-margin-top: calc(var(--nav-h) + 60px); }
 .p-productos-app > * { min-width: 0; }
-.p-productos-app:nth-child(2) { margin-top: clamp(40px, 5vw, 76px); --spot-c: color-mix(in srgb, var(--royal) 10%, transparent); }
-.p-productos-app:nth-child(3) { margin-top: clamp(80px, 10vw, 152px); --spot-c: color-mix(in srgb, var(--royal) 10%, transparent); }
+.p-productos-app:nth-child(2) { --spot-c: color-mix(in srgb, var(--royal) 10%, transparent); }
+.p-productos-app:nth-child(3) { --spot-c: color-mix(in srgb, var(--royal) 10%, transparent); }
 .p-productos-app__mock { position: relative; z-index: 2; min-width: 0; margin-bottom: 6px; }
 .p-productos-app__mock--pop { margin: calc(clamp(24px, 2.4vw, 34px) * -1 - 34px) -6px 6px 10px; }
 .p-productos-app__mock--pop .tc-win { rotate: 1.6deg; box-shadow: 0 0 0 1px var(--line-light), var(--sh-3); }
@@ -282,7 +282,6 @@
   .p-productos-app, .p-productos-app:nth-child(2) { grid-template-columns: minmax(0, 1fr); }
   .p-productos-app > *, .p-productos-app:nth-child(2) > *, .p-productos-app > .p-productos-app__mock, .p-productos-app:nth-child(2) > .p-productos-app__mock { grid-column: 1; grid-row: auto; }
   .p-productos-app__mock--pop { margin: -52px 0 6px; }
-  .p-productos-app:nth-child(3) { margin-top: 30px; }
   .p-productos-path ol { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 44px; }
   .p-productos-path li:nth-child(3)::after { background: linear-gradient(90deg, color-mix(in srgb, var(--cyan-soft) 24%, transparent), transparent); }
   .p-productos-path__run { display: none; }

@@ -70,7 +70,7 @@
 .tc-chip {
   display: inline-flex; align-items: center; gap: 8px;
   min-height: 30px; padding: 0 12px; border-radius: var(--r-pill);
-  font-family: var(--f-mono); font-size: .68rem; font-style: normal; font-weight: 400; letter-spacing: .04em; text-transform: uppercase;
+  font-family: var(--f-mono); font-size: .72rem; font-style: normal; font-weight: 400; letter-spacing: .04em; text-transform: uppercase;
   white-space: nowrap; justify-self: start;
   color: var(--fg-2); box-shadow: inset 0 0 0 1px var(--line); background: var(--chip-bg);
 }
@@ -119,7 +119,8 @@ button.tc-chip[aria-pressed="true"] { color: var(--btn-fg); background: var(--bt
 .tc-leaf--tr { border-radius: var(--r) var(--c) var(--r) var(--r); }
 .tc-leaf--sm { --r: var(--r-md); --c: var(--leaf-sm); padding: 22px; }
 .tc-leaf--lg { --r: var(--r-xl); --c: var(--leaf-lg); padding: clamp(28px, 4.4vw, 68px); }
-.tc-leaf--tl, .tc-leaf--tl.tc-leaf--lg { padding-top: clamp(34px, 4.6vw, 72px); }
+/* la esquina grande no necesita margen extra: el texto ya queda lejos de la curva,
+   y así arranca a la misma altura que en las tarjetas vecinas */
 .tc-leaf--glass {
   background: linear-gradient(160deg, rgba(179, 232, 255, .1), rgba(179, 232, 255, .03)); color: var(--on-dark);
   box-shadow: inset 0 0 0 1px rgba(179, 232, 255, .16), 0 30px 60px -40px rgba(2, 10, 42, .9);
@@ -236,7 +237,7 @@ a.tc-leaf { display: block; color: var(--ink); }
 .tone-dark .tc-mini li, .tc-leaf--glass .tc-mini li, .tc-leaf--night .tc-mini li { background: rgba(2, 10, 42, .34); }
 .tc-mini .tc-ico { color: var(--accent-text); margin-right: 8px; }
 .tc-mini__bar { width: 46%; height: 8px; border-radius: 6px; background: color-mix(in srgb, var(--fg) 16%, transparent); margin-right: 10px; }
-@media (max-width: 520px) { .tc-mini li { font-size: .86rem; padding-left: 12px; } .tc-mini .tc-chip { font-size: .6rem; padding: 0 9px; } }
+@media (max-width: 520px) { .tc-mini li { font-size: .86rem; padding-left: 12px; } .tc-mini .tc-chip { font-size: .68rem; padding: 0 9px; } }
 
 /* ---------- Pasos / línea de tiempo ----------
    .tc-steps (una columna, el hilo pasa por el margen) · .tc-steps--brick (dos
@@ -290,6 +291,8 @@ a.tc-leaf { display: block; color: var(--ink); }
 .tc-stat__n small { font-size: .42em; font-weight: 500; letter-spacing: -.02em; margin-left: .1em; }
 .tc-stat__d { color: var(--fg-2); font-size: .95rem; max-width: 24ch; }
 @media (max-width: 520px) { .tc-stat { padding-left: 14px; } }
+/* en móvil estrecho, una cifra por fila: dos no caben y la segunda se salía por la derecha */
+@media (max-width: 400px) { .tc-stats { grid-template-columns: minmax(0, 1fr); } }
 
 /* ---------- Pestañas ---------- */
 .tc-tabs__list { position: relative; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 6px; border-radius: var(--r-pill); background: var(--tabs-bg); max-width: 100%; }
@@ -390,9 +393,19 @@ html:not(.js) .tc-tabs__panel[hidden] { display: block !important; margin-top: 3
 .tc-plan__note .savings-note, .tc-plan__save { color: var(--ok-fg); font-weight: 600; }
 .tc-plan .tc-ticks { font-size: .95rem; gap: 10px; padding-top: 18px; border-top: 1px solid var(--line); }
 .tc-plan__cta { margin-top: 6px; display: grid; gap: 8px; }
-.tc-plan__flag { position: absolute; right: 22px; top: -13px; }
+/* Etiqueta del plan: dentro de la tarjeta (no pisa el borde); las tarjetas de la fila
+   reservan su hueco, para que los títulos sigan a la misma altura */
+.tc-plan__flag { position: absolute; top: clamp(18px, 2vw, 26px); left: clamp(24px, 2.8vw, 40px); right: auto; }
+:is(.tc-plans, .p-precios-plans):has(.tc-plan__flag) > .tc-plan { padding-top: calc(clamp(24px, 2.8vw, 40px) + 38px); }
+.tc-plan { align-content: start; }
+:is(.tc-plans, .p-precios-plans) { align-items: stretch; }
+:is(.tc-plans, .p-precios-plans) > .tc-plan { display: flex; flex-direction: column; gap: 18px; }
+:is(.tc-plans, .p-precios-plans) > .tc-plan > :last-child { margin-top: auto; }
+/* apiladas (una por fila) no hace falta reservar el hueco en las que no llevan etiqueta */
+@media (max-width: 640px) { .tc-plans > .tc-plan:not(:has(> .tc-plan__flag)) { padding-top: clamp(24px, 2.8vw, 40px); } }
+@media (max-width: 999px) { .p-precios-plans > .tc-plan:not(:has(> .tc-plan__flag)) { padding-top: clamp(24px, 2.8vw, 40px); } }
 .tc-plan--featured { box-shadow: var(--sh-3); }
-@media (min-width: 921px) { .tc-plan--featured { margin-top: -18px; padding-block: calc(clamp(24px, 2.8vw, 40px) + 18px); } }
+/* la destacada ya no sube: se distingue por color y sombra */
 
 /* ---------- Formularios ---------- */
 .tc-form { display: grid; gap: 18px; }
@@ -540,11 +553,11 @@ html:not(.js) .tc-tabs__panel[hidden] { display: block !important; margin-top: 3
 .tc-video__poster img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--d-4) var(--e-out); }
 .tc-video__play { position: absolute; left: 12px; bottom: 12px; width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--cyan); color: var(--navy-deep); box-shadow: 0 10px 24px -10px rgba(2, 10, 42, .9); transition: transform var(--d-3) var(--e-spring); }
 .tc-video__play .tc-ico { width: 18px; height: 18px; fill: currentColor; stroke: none; margin-left: 2px; }
-.tc-video__len { position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: var(--r-pill); background: rgba(2, 10, 42, .78); color: #fff; font-family: var(--f-mono); font-size: .62rem; }
+.tc-video__len { position: absolute; right: 10px; bottom: 10px; padding: 4px 9px; border-radius: var(--r-pill); background: rgba(2, 10, 42, .78); color: #fff; font-family: var(--f-mono); font-size: .7rem; }
 .tc-video__body { display: grid; gap: 4px; padding-inline: 10px; }
 .tc-video__title { font-family: var(--f-display); font-weight: 600; font-size: 1.12rem; letter-spacing: -.02em; line-height: 1.2; }
 .tc-video__desc { font-size: .88rem; color: var(--fg-2); line-height: 1.4; }
-.tc-video__state { font-family: var(--f-mono); font-size: .62rem; font-style: normal; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-3); margin-top: 4px; }
+.tc-video__state { font-family: var(--f-mono); font-size: .7rem; font-style: normal; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-3); margin-top: 4px; }
 .tc-video.is-ready { cursor: pointer; }
 .tc-video.is-ready:hover { transform: translateY(-6px); box-shadow: var(--sh-2); }
 .tc-video.is-ready:hover .tc-video__poster img { transform: scale(1.05); }
@@ -595,7 +608,7 @@ html:not(.motion) .tc-belt__track { flex-wrap: wrap; width: auto; justify-conten
 .tc-quote figcaption b { color: var(--fg); }
 .tc-award { justify-self: start; display: inline-flex; align-items: center; gap: 12px; padding: 10px 18px 10px 10px; border-radius: var(--r-pill); box-shadow: inset 0 0 0 1px rgba(212, 162, 61, .45); background: rgba(212, 162, 61, .08); color: var(--fg); font-size: .92rem; font-weight: 600; }
 .tc-award__ico { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(212, 162, 61, .2); color: var(--gold); flex: none; }
-.tc-award small { display: block; font-family: var(--f-mono); font-size: .62rem; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-3); }
+.tc-award small { display: block; font-family: var(--f-mono); font-size: .68rem; font-weight: 400; letter-spacing: .05em; text-transform: uppercase; color: var(--fg-3); }
 
 /* ---------- Simuladores "Pruébalo" ---------- */
 .tc-sim { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(20px, 3vw, 48px); align-items: center; }

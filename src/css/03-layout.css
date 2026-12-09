@@ -68,12 +68,9 @@ main > .tc-sec + .tc-sec, main > .tc-sec + .tc-pool { margin-top: -1px; }
 .tc-flowgrid > * { min-width: 0; }
 .tc-flowgrid--fill { grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--min, 280px)), 1fr)); }
 .tc-flowgrid--stretch { align-items: stretch; }
-/* Escalera: cada pieza baja un peldaño respecto a la anterior (rompe la rejilla) */
-@media (min-width: 921px) {
-  .tc-stair > :nth-child(3n+2) { margin-top: 28px; }
-  .tc-stair > :nth-child(3n+3) { margin-top: 56px; }
-  .tc-zig > :nth-child(even) { margin-top: 36px; }
-}
+/* .tc-stair / .tc-zig bajaban cada pieza un peldaño; ahora las piezas de una fila
+   van alineadas arriba y con la misma altura (el desnivel se leía como un fallo) */
+.tc-stair, .tc-zig { align-items: stretch; }
 
 @media (max-width: 920px) {
   .tc-split { grid-template-columns: 1fr; }

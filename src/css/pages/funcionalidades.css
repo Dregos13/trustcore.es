@@ -227,8 +227,7 @@ html:not(.js) .p-func-panel + .p-func-panel { padding-top: 40px; }
   .p-func-beats li + li::before { content: ""; position: absolute; right: calc(100% + 7px); top: 50%; width: 22px; height: 1px; background: var(--accent); opacity: .7; }
 }
 @media (min-width: 921px) {
-  .p-func-paths { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: start; }
-  .p-func-path:nth-child(2) { margin-top: 76px; }
+  .p-func-paths { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: stretch; }
 }
 
 /* ---------- Respuestas ---------- */

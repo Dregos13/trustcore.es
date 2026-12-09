@@ -122,7 +122,7 @@ html:not(.motion) .p-clientes-belt--b { display: none; }
 
 /* ---------- La regla de la casa ---------- */
 .p-clientes-rule { margin-top: 24px; max-width: 15.5em; font-size: clamp(2.1rem, 1rem + 4.6vw, 5.2rem); font-weight: 500; line-height: 1.02; letter-spacing: -.04em; text-wrap: balance; }
-.p-clientes-ledger { margin-top: clamp(44px, 6vw, 92px); display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: start; }
+.p-clientes-ledger { margin-top: clamp(44px, 6vw, 92px); display: grid; gap: clamp(16px, 2vw, 28px); grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr)); align-items: stretch; }
 .p-clientes-led { display: grid; gap: 14px; align-content: start; }
 .p-clientes-led__tag { display: flex; align-items: center; gap: 10px; }
 .p-clientes-led__mark { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; color: var(--fg-3); box-shadow: inset 0 0 0 1px var(--line); }
@@ -132,8 +132,6 @@ html:not(.motion) .p-clientes-belt--b { display: none; }
 .p-clientes-led--you .tc-link { margin-top: 6px; justify-self: start; }
 @media (min-width: 1100px) {
   .p-clientes-ledger { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, .96fr); }
-  .p-clientes-led:nth-child(2) { margin-top: 48px; }
-  .p-clientes-led:nth-child(3) { margin-top: 96px; }
 }
 
 /* ---------- Respuestas ---------- */

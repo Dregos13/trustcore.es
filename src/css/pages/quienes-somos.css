@@ -301,8 +301,7 @@ a.p-quienes-award small { color: var(--gold-fg); }
 }
 .p-quienes-person__quote .tc-ico { position: absolute; left: 22px; top: 24px; width: 24px; height: 24px; color: var(--royal); }
 @media (min-width: 921px) {
-  .p-quienes-team { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: start; }
-  .p-quienes-person:nth-child(2) { margin-top: 84px; }
+  .p-quienes-team { grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); align-items: stretch; }
 }
 @media (max-width: 520px) {
   .p-quienes-mono { width: 62px; height: 62px; font-size: 1.25rem; }

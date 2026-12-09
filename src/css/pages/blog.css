@@ -93,7 +93,6 @@
   .p-blog-grid > .p-blog-post { grid-column: span 4; }
   .p-blog-grid > .p-blog-post:nth-child(10n + 1), .p-blog-grid > .p-blog-post:nth-child(10n + 7) { grid-column: span 7; }
   .p-blog-grid > .p-blog-post:nth-child(10n + 2), .p-blog-grid > .p-blog-post:nth-child(10n + 6) { grid-column: span 5; }
-  .p-blog-grid > .p-blog-post:nth-child(3n) { top: 20px; }
   /* piezas anchas: texto + placa con el icono del tema */
   .p-blog-post--wide { grid-template-columns: minmax(0, 1fr) clamp(120px, 14vw, 190px); grid-template-rows: auto auto 1fr auto; column-gap: clamp(20px, 3vw, 44px); }
   .p-blog-post--wide > * { grid-column: 1; }

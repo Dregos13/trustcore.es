@@ -68,7 +68,7 @@
 .p-precios-seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: var(--r-pill); background: var(--tabs-bg); box-shadow: inset 0 0 0 1px var(--line); isolation: isolate; }
 html:not(.js) .p-precios-seg { display: none; }
 .p-precios-seg__opt { position: relative; z-index: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 0 20px; border-radius: var(--r-pill); font-size: .93rem; font-weight: 600; white-space: nowrap; color: var(--fg-2); cursor: pointer; transition: color var(--d-2) var(--e-soft); }
-.p-precios-seg__opt small { font-family: var(--f-mono); font-size: .6rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--ok-fg); transition: color var(--d-2); }
+.p-precios-seg__opt small { font-family: var(--f-mono); font-size: .68rem; font-weight: 400; letter-spacing: .04em; text-transform: uppercase; color: var(--ok-fg); transition: color var(--d-2); }
 .p-precios-seg__opt[aria-pressed="true"] { color: var(--tabs-on); }
 .p-precios-seg__opt[aria-pressed="true"] small { color: var(--ok-on-dark); }
 .p-precios-seg__ink { position: absolute; z-index: 0; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: var(--r-pill); background: var(--tabs-ink); box-shadow: var(--tabs-ink-sh); transition: transform var(--d-3) var(--e-spring); }
@@ -97,11 +97,6 @@ html:not(.js) .p-precios-seg { display: none; }
 
 @media (min-width: 1000px) {
   .p-precios-plans { grid-template-columns: minmax(0, 1fr) minmax(0, 1.14fr) minmax(0, 1fr); padding-top: 20px; }
-  .p-precios-plans--time > :first-child { margin-top: 44px; }
-  .p-precios-plans--time > :last-child { margin-top: 96px; }
-  .p-precios-plans--facts > :first-child { margin-top: 96px; }
-  .p-precios-plans--facts > :last-child { margin-top: 44px; }
-  .p-precios .tc-plan--featured { padding: clamp(36px, 3.6vw, 56px) clamp(28px, 3vw, 44px); }
   .p-precios-suite__mods { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 }
 @media (min-width: 640px) and (max-width: 999px) {
@@ -284,5 +279,5 @@ html:not(.js) .p-precios-seg { display: none; }
 @media (max-width: 359px) {
   .p-precios-console { padding-inline: 16px; }
   .p-precios-console .tc-billing { gap: 9px; }
-  .p-precios-console .tc-billing .tc-chip { padding: 0 9px; font-size: .6rem; letter-spacing: .02em; }
+  .p-precios-console .tc-billing .tc-chip { padding: 0 9px; font-size: .68rem; letter-spacing: .02em; }
 }

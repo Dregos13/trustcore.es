@@ -173,7 +173,6 @@
 @media (min-width: 921px) {
   .p-sector-start { grid-template-columns: minmax(0, 1.12fr) minmax(0, .88fr); align-items: start; }
   .p-sector-start__main { grid-row: span 2; }
-  .p-sector-start > :nth-child(2) { margin-top: 64px; }
 }
 
 /* secuencia de fichas que se encienden por turno */

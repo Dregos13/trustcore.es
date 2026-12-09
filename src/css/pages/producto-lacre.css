@@ -26,7 +26,7 @@
 .p-lacre-list b { font-weight: 600; }
 .p-lacre-list small { grid-column: 1 / -1; color: var(--fg-2); font-size: .9rem; }
 .p-lacre-free, .p-lacre-pro {
-  font-family: var(--f-mono); font-size: .62rem; letter-spacing: .06em; text-transform: uppercase;
+  font-family: var(--f-mono); font-size: .68rem; letter-spacing: .06em; text-transform: uppercase;
   padding: 3px 9px; border-radius: var(--r-pill); white-space: nowrap;
 }
 .p-lacre-free { color: var(--accent-text); box-shadow: inset 0 0 0 1px currentColor; }

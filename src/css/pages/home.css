@@ -133,7 +133,7 @@
 .p-home-app__more { grid-column: 1 / -1; }
 .p-home-app__more > :first-child { margin-top: 0; }
 .p-home-app--orquesta .p-home-app__claim { color: var(--cyan-soft); }
-.p-home-app--corrector { grid-column: 8 / span 5; margin-top: clamp(40px, 8vw, 130px); display: grid; gap: 24px; --spot-c: color-mix(in srgb, var(--royal) 10%, transparent); }
+.p-home-app--corrector { grid-column: 8 / span 5; display: grid; gap: 24px; --spot-c: color-mix(in srgb, var(--royal) 10%, transparent); }
 .p-home-app--corrector > .p-home-app__copy:first-of-type { padding-left: clamp(0px, 2vw, 28px); padding-top: 8px; }
 .p-home-app--corrector .tc-flow-pt--card { left: 70%; }
 .p-home-slot { position: relative; grid-column: 1 / -1; margin-top: clamp(0px, 2vw, 30px); }
