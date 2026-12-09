@@ -8,7 +8,7 @@
  * el JSON (sin caché) y corrige lo que haga falta.
  *
  *   node scripts/web-libre-plazas.mjs                       estado
- *   node scripts/web-libre-plazas.mjs ocupar --pack pro     un cliente ha aceptado (basico | pro)
+ *   node scripts/web-libre-plazas.mjs ocupar --pack pro     un cliente ha aceptado (basico | pro; opcional)
  *                                    [--fecha 2026-12-20]
  *   node scripts/web-libre-plazas.mjs liberar               quita la última (un cliente se echó atrás)
  *   node scripts/web-libre-plazas.mjs aplicar               solo reescribe el HTML con el JSON actual
@@ -39,11 +39,11 @@ const quedan = () => Math.max(0, data.total - data.ocupadas.length);
 
 if (cmd === 'ocupar') {
   const pack = opt('pack');
-  if (!['basico', 'pro'].includes(pack)) fail('Indica el pack: --pack basico | --pack pro');
+  if (pack !== undefined && !['basico', 'pro'].includes(pack)) fail('El pack es basico o pro (o no lo pongas)');
   if (quedan() === 0) fail('No quedan plazas: las ' + data.total + ' están ocupadas.');
   const fecha = opt('fecha') || new Date().toISOString().slice(0, 10);
   if (!/^\d{4}-\d{2}-\d{2}$/.test(fecha)) fail('La fecha va como AAAA-MM-DD.');
-  data.ocupadas.push({ fecha, pack });
+  data.ocupadas.push(pack ? { fecha, pack } : { fecha });
   save();
 } else if (cmd === 'liberar') {
   if (!data.ocupadas.length) fail('No hay plazas ocupadas.');
@@ -55,7 +55,7 @@ if (cmd === 'ocupar') {
 
 const changed = cmd === 'estado' ? [] : await bake();
 console.log(`Web Libre · lanzamiento −${data.descuento} %: ${quedan()} de ${data.total} plazas libres` +
-  (data.ocupadas.length ? `\n  ocupadas: ${data.ocupadas.map((o) => `${o.fecha} (${o.pack})`).join(', ')}` : ''));
+  (data.ocupadas.length ? `\n  ocupadas: ${data.ocupadas.map((o) => `${o.fecha}${o.pack ? ` (${o.pack})` : ''}`).join(', ')}` : ''));
 if (changed.length) console.log('  HTML actualizado: ' + changed.join(', '));
 if (cmd !== 'estado' && quedan() === 0) console.log('  Plazas agotadas: la oferta ya no se ve en la web.');
 

@@ -2,5 +2,12 @@
   "_": "Plazas del precio de lanzamiento de Web Libre. Se cambia con node scripts/web-libre-plazas.mjs, no a mano. Es público: nunca nombres de clientes.",
   "total": 10,
   "descuento": 45,
-  "ocupadas": []
+  "ocupadas": [
+    {
+      "fecha": "2026-12-09"
+    },
+    {
+      "fecha": "2026-12-09"
+    }
+  ]
 }
