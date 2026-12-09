@@ -294,3 +294,44 @@
 .p-wl-thanks[data-state="ok"] [data-when="ok"],
 .p-wl-thanks[data-state="tarde"] [data-when="tarde"] { display: block; }
 .p-wl-thanks[hidden] { display: none; }
+
+/* ---------- Retoques de maquetación (2026-12-09) ----------
+   La esquina «hoja» va en UNA esquina; en las cuatro recortaba los textos de las maquetas. */
+.p-wl-chat { gap: 12px; padding: 18px 20px 22px; border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--leaf-sm); }
+.p-wl-msg--ai { max-width: 100%; }
+.p-wl-diff span { white-space: nowrap; }
+/* «escribiendo…» ocupa el sitio de la respuesta (nunca se ven a la vez): sin hueco vacío en el chat */
+.motion .p-wl-stage.is-live .p-wl-typing { position: relative; z-index: 1; margin-bottom: -38px; }
+@media (max-width: 520px) {
+  .p-wl-chat { padding: 14px 16px 18px; }
+  .p-wl-diff { font-size: .6rem; }
+}
+
+.p-wl-trio__vis,
+.p-wl-trio__item:nth-child(2) .p-wl-trio__vis { border-radius: var(--leaf-sm) var(--r-lg) var(--r-lg) var(--r-lg); }
+.p-wl-v3__steps { justify-content: center; }
+
+.p-wl-promo__txt { text-wrap: balance; }
+
+/* Extras y «cada mes»: mismo ancho que los planes, misma altura, nota separada */
+.tc-split.p-wl-after { max-width: 920px; align-items: stretch; }
+.p-wl-after > .tc-leaf--tint { display: grid; align-content: start; gap: 10px; }
+.p-wl-after > .tc-leaf--tint .tc-h4 { margin-bottom: 4px; }
+.p-wl-month { margin-bottom: 0; }
+.p-wl-after .tc-small { margin-top: 6px; padding-top: 14px; border-top: 1px solid var(--line); }
+
+/* Tabla a 3 años: el detalle mensual debajo del total, no pegado */
+.p-wl-per { display: block; margin-top: 2px; font-size: .78rem; font-weight: 400; color: var(--fg-3); }
+
+/* ¿Es para ti?: las dos tarjetas a la misma altura */
+.tc-flowgrid.p-wl-fit { align-items: stretch; }
+@media (max-width: 640px) {
+  .p-wl-table .tc-table--stack td[data-label] .p-wl-per { grid-column: 2; margin-top: -8px; }
+}
+@media (min-width: 921px) {
+  .tc-split.p-wl-after { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); }
+}
+/* el chat nunca ensancha su columna (portada y /productos lo meten en una isla estrecha) */
+.p-wl-island > *, .p-wl-island__side > *, .p-wl-stage > *, .p-wl-chat > *, .p-wl-msg--ai > * { min-width: 0; }
+.p-wl-diff span { overflow: hidden; text-overflow: ellipsis; }
+@media (max-width: 380px) { .p-wl-diff { font-size: .58rem; padding-inline: 8px; } .p-wl-diff span { white-space: normal; } }
