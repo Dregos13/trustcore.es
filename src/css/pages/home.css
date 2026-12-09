@@ -299,9 +299,3 @@
   .p-home-film .tc-btn { width: 100%; }
 }
 
-
-/* ---------- Web Libre (#web-libre): isla oscura con el chat de /web-libre (p-wl-*, en web-libre.css) ---------- */
-.p-home-wl { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding: clamp(28px, 4.4vw, 64px); }
-.p-home-wl__copy { display: grid; justify-items: start; gap: 18px; }
-.p-home-wl__copy .tc-cta-row { margin-top: 6px; }
-@media (max-width: 920px) { .p-home-wl { grid-template-columns: 1fr; } }

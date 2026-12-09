@@ -199,3 +199,20 @@
 .p-wl-stage--solo { display: block; max-width: 420px; width: 100%; justify-self: end; padding: 0; }
 .p-wl-stage--solo .p-wl-chat { min-height: 0; }
 @media (max-width: 920px) { .p-wl-stage--solo { justify-self: stretch; max-width: none; } }
+
+/* ---------- Isla «Web Libre» para otras páginas ----------
+   Portada (#web-libre, con el chat), /productos (#web-libre, con el chat) y /precios (#web-libre, con los precios). */
+.p-wl-island { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .85fr); align-items: center; gap: clamp(28px, 4vw, 64px); padding: clamp(28px, 4.4vw, 64px); }
+.p-wl-island__copy { display: grid; justify-items: start; gap: 18px; }
+.p-wl-island__copy .tc-cta-row { margin-top: 6px; }
+.p-wl-island__side { display: grid; gap: 14px; width: 100%; max-width: 420px; justify-self: end; }
+.p-wl-island__prices { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+.p-wl-island__prices li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; padding: 18px 20px; border-radius: var(--r-lg) var(--r-lg) var(--r-lg) var(--r-xs); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); }
+.p-wl-island__prices b { font-family: var(--f-display); font-size: 1.2rem; font-weight: 600; letter-spacing: -.02em; }
+.p-wl-island__prices .tc-num { font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem); font-weight: 600; color: var(--accent-text); }
+.p-wl-island__prices small { grid-column: 1 / -1; color: var(--fg-2); font-size: var(--t-small); }
+.p-wl-island__note { padding-inline: 4px; color: var(--fg-3); font-size: var(--t-small); }
+@media (max-width: 920px) {
+  .p-wl-island { grid-template-columns: 1fr; }
+  .p-wl-island__side { justify-self: stretch; max-width: none; }
+}
