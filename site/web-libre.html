@@ -69,7 +69,7 @@
   </script>
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="/assets/css/site.fe2fe5f6.min.css">
+  <link rel="stylesheet" href="/assets/css/site.cdd949a2.min.css">
   <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
 </head>
 <body class="tc-body p-wl">
@@ -397,12 +397,16 @@
             <span class="p-wl-seats p-wl-seats--lg" data-wl-seats aria-hidden="true"><i class="is-taken"></i><i class="is-taken"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
             <p class="tc-small">Es un contador real: baja solo cada vez que una empresa paga su señal. Pedir la demo no ocupa plaza.</p>
             <div class="p-wl-launch__pay">
-              <p><b>¿Ya has visto tu demo y te convence?</b> Reserva tu plaza pagando la señal: la mitad del precio de lanzamiento, más IVA.</p>
+              <p><b>¿Ya has visto tu demo y te convence?</b> Reserva tu plaza pagando hoy la mitad. La otra mitad, el día que se publica tu web.</p>
+              <ul class="p-wl-split">
+                <li><b>Web Libre</b><span><span class="tc-num">819,50 €</span> en total</span><small>hoy 409,75 € (495,80 € con IVA) · en la entrega, otros 409,75 €</small></li>
+                <li><b>Web Libre Pro</b><span><span class="tc-num">1.369,50 €</span> en total</span><small>hoy 684,75 € (828,55 € con IVA) · en la entrega, otros 684,75 €</small></li>
+              </ul>
               <div class="p-wl-launch__btns">
-                <a class="tc-btn tc-btn--primary tc-btn--sm" href="https://buy.stripe.com/9B66oHbb02a00zTc9ccs80i" rel="noopener" data-track="weblibre_senal_basico"><span class="tc-btn__label"><span>Web Libre · 409,75 € + IVA</span></span></a>
-                <a class="tc-btn tc-btn--ghost tc-btn--sm" href="https://buy.stripe.com/8x23cvcf46qgbex2yCcs80j" rel="noopener" data-track="weblibre_senal_pro"><span class="tc-btn__label"><span>Pro · 684,75 € + IVA</span></span></a>
+                <a class="tc-btn tc-btn--primary tc-btn--sm" href="https://buy.stripe.com/9B66oHbb02a00zTc9ccs80i" rel="noopener" data-track="weblibre_senal_basico"><span class="tc-btn__label"><span>Reservar Web Libre</span></span></a>
+                <a class="tc-btn tc-btn--ghost tc-btn--sm" href="https://buy.stripe.com/8x23cvcf46qgbex2yCcs80j" rel="noopener" data-track="weblibre_senal_pro"><span class="tc-btn__label"><span>Reservar Pro</span></span></a>
               </div>
-              <p class="tc-small">Pago seguro con Stripe. El otro 50 %, el día de la puesta en marcha.</p>
+              <p class="tc-small">Los precios grandes son sin IVA; el IVA se suma en cada pago. Pago seguro con Stripe.</p>
             </div>
           </div>
         </div>
@@ -502,6 +506,7 @@
             </tbody>
           </table>
         </div>
+        <p class="tc-small p-wl-table__note" data-reveal="rise">Con el precio normal de Web Libre Pro. Con el precio de lanzamiento, hacer la web cuesta 1.369,50 € en vez de 2.490 €.</p>
 
         <div class="tc-flowgrid p-wl-story" style="--min:280px">
           <article class="tc-leaf tc-leaf--line tc-leaf--tl" data-reveal="rise">

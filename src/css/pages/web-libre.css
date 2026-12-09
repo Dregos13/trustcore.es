@@ -335,3 +335,16 @@
 .p-wl-island > *, .p-wl-island__side > *, .p-wl-stage > *, .p-wl-chat > *, .p-wl-msg--ai > * { min-width: 0; }
 .p-wl-diff span { overflow: hidden; text-overflow: ellipsis; }
 @media (max-width: 380px) { .p-wl-diff { font-size: .58rem; padding-inline: 8px; } .p-wl-diff span { white-space: normal; } }
+
+/* Señal: el total arriba, y debajo cómo se reparte (hoy / en la entrega) */
+.p-wl-split { display: grid; gap: 8px; margin: 2px 0 4px; padding: 0; list-style: none; }
+.p-wl-split li { display: grid; grid-template-columns: auto 1fr; align-items: baseline; gap: 2px 12px; padding: 10px 14px; border: 1px solid var(--line); border-radius: 14px; }
+.p-wl-split b { color: var(--fg); font-size: var(--t-small); }
+.p-wl-split li > span { justify-self: end; color: var(--fg-2); font-size: var(--t-small); }
+.p-wl-split li > span .tc-num { color: var(--fg); font-weight: 700; }
+.p-wl-split small { grid-column: 1 / -1; color: var(--fg-3); font-size: .78rem; }
+.p-wl-table__note { margin: 10px auto 0; max-width: 760px; text-align: center; color: var(--fg-3); }
+.p-wl-split li { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; }
+.p-wl-split li > span { white-space: nowrap; }
+.p-wl-split .tc-num { font-family: inherit; letter-spacing: 0; }
+.p-wl-split small { flex-basis: 100%; }
