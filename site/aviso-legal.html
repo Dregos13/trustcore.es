@@ -12,7 +12,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="/assets/css/site.7529f72f.min.css">
+  <link rel="stylesheet" href="/assets/css/site.5fd75739.min.css">
   <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
 </head>
 <body class="tc-body p-legal">
@@ -27,6 +27,7 @@
     </a>
     <nav aria-label="Principal">
       <ul class="tc-nav__links">
+        <li class="tc-nav__item"><a class="tc-nav__link" href="/web-libre">Web Libre</a></li>
         <li class="tc-nav__item tc-nav__item--mega">
           <button class="tc-nav__link" type="button" aria-expanded="false" aria-controls="tc-menu-productos" data-menu-toggle>Productos <svg class="tc-ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <div class="tc-menu tc-menu--mega" id="tc-menu-productos">
@@ -89,6 +90,8 @@
   </div>
 </header>
 <div class="tc-sheet" id="tc-sheet" data-sheet role="dialog" aria-modal="true" aria-label="Menú">
+  <p class="tc-sheet__label">Tu web</p>
+  <a class="tc-sheet__link" href="/web-libre">Web Libre <small>Sin cuotas</small></a>
   <p class="tc-sheet__label">Para tu empresa</p>
   <a class="tc-sheet__link" href="/productos/trustinfacts">TrustInFacts <small>Facturación</small></a>
   <a class="tc-sheet__link" href="/productos/trustintime">TrustInTime <small>Control horario</small></a>
@@ -294,6 +297,7 @@
       <nav aria-label="Productos">
         <p class="tc-foot__title">Productos</p>
         <ul>
+          <li><a href="/web-libre">Web Libre</a></li>
           <li><a href="/productos/trustinfacts">TrustInFacts</a></li>
           <li><a href="/productos/trustintime">TrustInTime</a></li>
           <li><a href="/productos/genai">GenAI</a></li>

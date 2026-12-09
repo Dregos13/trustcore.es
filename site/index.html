@@ -174,7 +174,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
     <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-    <link rel="stylesheet" href="/assets/css/site.7529f72f.min.css">
+    <link rel="stylesheet" href="/assets/css/site.5fd75739.min.css">
     <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
 </head>
 <body class="tc-body p-home">
@@ -189,6 +189,7 @@
     </a>
     <nav aria-label="Principal">
       <ul class="tc-nav__links">
+        <li class="tc-nav__item"><a class="tc-nav__link" href="/web-libre">Web Libre</a></li>
         <li class="tc-nav__item tc-nav__item--mega">
           <button class="tc-nav__link" type="button" aria-expanded="false" aria-controls="tc-menu-productos" data-menu-toggle>Productos <svg class="tc-ico" aria-hidden="true"><use href="#i-chev"/></svg></button>
           <div class="tc-menu tc-menu--mega" id="tc-menu-productos">
@@ -251,6 +252,8 @@
   </div>
 </header>
 <div class="tc-sheet" id="tc-sheet" data-sheet role="dialog" aria-modal="true" aria-label="Menú">
+  <p class="tc-sheet__label">Tu web</p>
+  <a class="tc-sheet__link" href="/web-libre">Web Libre <small>Sin cuotas</small></a>
   <p class="tc-sheet__label">Para tu empresa</p>
   <a class="tc-sheet__link" href="/productos/trustinfacts">TrustInFacts <small>Facturación</small></a>
   <a class="tc-sheet__link" href="/productos/trustintime">TrustInTime <small>Control horario</small></a>
@@ -492,8 +495,46 @@
   <div class="tc-sec tc-wave tc-wave--tall tc-wave--from-dusk" aria-hidden="true"><i data-plx></i><i data-plx></i><i data-plx></i></div>
 
   <!-- ============ 5 · Apps del estudio ============ -->
-  <section class="tc-sec tc-sec--mist tone-light" id="estudio" aria-labelledby="apps-t">
+  <!-- ============ Web Libre: el servicio de webs (página propia en /web-libre) ============ -->
+  <section class="tc-sec tc-sec--mist-mist tone-light" id="web-libre" aria-labelledby="wl-t">
     <div class="tc-sec__in tc-pad tc-pad--top-0">
+      <div class="tc-wrap">
+        <article class="tc-leaf tc-leaf--night tc-leaf--lg tc-leaf--tr tone-dark p-home-wl" data-reveal="tilt">
+          <div class="p-home-wl__copy">
+            <p class="tc-mono tc-mono--hi" data-reveal="rise"><span data-vt="vt-web-libre-title" data-vt-text>Web Libre</span> · tu web, tuya</p>
+            <h2 class="tc-display tc-h2" id="wl-t" data-reveal="words">Tu web, en tu cuenta, <span class="tc-hl">cambiada por tu IA.</span></h2>
+            <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Rehacemos la web de tu empresa con calidad de estudio, la dejamos a tu nombre y te enseñamos a cambiarla tú, pidiéndoselo a tu IA. Pagas una vez. Sin cuotas de mantenimiento.</p>
+            <ul class="tc-facts" data-reveal="rise" style="--delay:240ms">
+              <li><svg class="tc-ico" aria-hidden="true"><use href="#i-key"/></svg> Tu cuenta, tu código, tus llaves</li>
+              <li><svg class="tc-ico" aria-hidden="true"><use href="#i-euro"/></svg> Pago único, sin permanencia</li>
+              <li><svg class="tc-ico" aria-hidden="true"><use href="#i-eye"/></svg> Demo gratis: ves tu web nueva antes de pagar</li>
+            </ul>
+            <div class="tc-cta-row" data-stagger style="--base:320ms;--step:110ms">
+              <a class="tc-btn tc-btn--primary" href="/web-libre" data-magnet data-track="home_weblibre_ver" data-reveal="pop"><span class="tc-btn__label">Ver Web Libre <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></a>
+              <a class="tc-btn tc-btn--ghost" href="/web-libre#demo" data-track="home_weblibre_demo" data-reveal="pop"><span class="tc-btn__label">Quiero mi demo gratis</span></a>
+            </div>
+          </div>
+          <div class="p-wl-stage p-wl-stage--solo" data-live aria-hidden="true">
+            <div class="p-wl-chat tone-dark" data-vt="vt-web-libre-shot">
+              <p class="p-wl-chat__head"><span class="p-wl-chat__dot"></span> Tu IA <small>conectada a tu web</small></p>
+              <p class="p-wl-msg p-wl-msg--me">Cambia el horario de verano: de lunes a viernes, de 8 a 15.</p>
+              <p class="p-wl-typing"><i></i><i></i><i></i></p>
+              <div class="p-wl-msg p-wl-msg--ai">
+                <p>Hecho. Este es el cambio:</p>
+                <p class="p-wl-diff"><span class="p-wl-diff__del">− L–V · 9:00–14:00 y 16:00–19:00</span><span class="p-wl-diff__add">+ Verano · L–V · 8:00–15:00</span></p>
+                <p class="p-wl-check"><svg class="tc-ico tc-ico--sm"><use href="#i-check"/></svg> Comprobado. ¿Lo publico?</p>
+              </div>
+              <p class="p-wl-ok"><span class="p-wl-ok__btn">Sí, publícalo</span></p>
+              <p class="p-wl-done"><svg class="tc-ico tc-ico--sm"><use href="#i-check"/></svg> Publicado en tu web</p>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="tc-sec tc-sec--mist tone-light" id="estudio" aria-labelledby="apps-t">
+    <div class="tc-sec__in tc-pad">
       <i class="tc-flow-pt tc-flow-node tc-flow-pt--spine" style="top:14px" data-flow data-flow-node></i>
       <div class="tc-wrap tc-wrap--spine">
         <header class="tc-head">
@@ -933,6 +974,7 @@
       <nav aria-label="Productos">
         <p class="tc-foot__title">Productos</p>
         <ul>
+          <li><a href="/web-libre">Web Libre</a></li>
           <li><a href="/productos/trustinfacts">TrustInFacts</a></li>
           <li><a href="/productos/trustintime">TrustInTime</a></li>
           <li><a href="/productos/genai">GenAI</a></li>

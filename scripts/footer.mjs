@@ -56,6 +56,7 @@ const TRUSTY = `<elevenlabs-convai agent-id="${TRUSTY_AGENT}" placement="bottom-
 
 const COLS = [
   ['Productos', [
+    ['Web Libre', '/web-libre'],
     ['TrustInFacts', '/productos/trustinfacts'],
     ['TrustInTime', '/productos/trustintime'],
     ['GenAI', '/productos/genai'],

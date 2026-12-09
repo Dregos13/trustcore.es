@@ -9,6 +9,7 @@
  *   · la píldora flotante con megamenú de productos y dos menús cortos
  *   · la hoja móvil a pantalla completa
  *
+ *   Web Libre     (servicio estrella: /web-libre)
  *   Productos ▾   Para tu empresa: TrustInFacts · TrustInTime · GenAI · TaskIn
  *                 Apps del estudio: Orquesta · Corrector Fiscal · Nido      [Ver todos]
  *   Soluciones ▾  Tiendas · Instaladores · Gestorías · IPSI Ceuta y Melilla · Comparativa con un ERP
@@ -107,6 +108,8 @@ const link = (label, href) => `        <li class="tc-nav__item"><a class="tc-nav
 
 function sheet() {
   const rows = [];
+  rows.push(`  <p class="tc-sheet__label">Tu web</p>`);
+  rows.push(`  <a class="tc-sheet__link" href="/web-libre">Web Libre <small>Sin cuotas</small></a>`);
   for (const g of PRODUCTS) {
     rows.push(`  <p class="tc-sheet__label">${g.label}</p>`);
     for (const p of g.items) rows.push(`  <a class="tc-sheet__link" href="${p.href}">${p.name} <small>${p.tag}</small></a>`);
@@ -133,6 +136,7 @@ ${SPRITE}
     </a>
     <nav aria-label="Principal">
       <ul class="tc-nav__links">
+${link('Web Libre', '/web-libre')}
 ${mega()}
 ${dropdown('Soluciones', 'tc-menu-soluciones', SOLUTIONS)}
 ${link('Precios', '/precios')}

@@ -6,6 +6,10 @@ TrustCore es una suite modular española, fundada en Ceuta en 2024, que une dos 
 
 Titular legal: Rami Mohamed Azumik, autónomo (NIF 46154066N), con sede en Ceuta, España. CEO y fundador: Rami Mohamed. Contacto: info@trustcore.es.
 
+## Servicios
+
+- [Web Libre — Tu web nueva, tuya y sin cuotas](https://www.trustcore.es/web-libre): rehacemos la web de una empresa con calidad de estudio, la publicamos en la cuenta de Amazon Web Services y el GitHub del propio cliente y conectamos su IA (Claude) para que la cambie él mismo: pide el cambio, se comprueba, lo aprueba y se publica. Pago único sin IVA: Web Libre 1.490 € (hasta unas 8 páginas), Web Libre Pro 2.490 € (hasta unas 20 páginas). Sin cuotas ni permanencia; alojamiento de 0 a 0,50 € al mes en la cuenta del cliente. Demo gratis antes de pagar. No incluye tiendas online, reservas ni áreas de clientes (eso es software a medida).
+
 ## Productos
 
 - [TrustinTime — Control horario y RRHH](https://www.trustcore.es/productos/trustintime): fichaje multi-dispositivo, informes de jornada, vacaciones y ausencias, turnos, geolocalización opcional y dashboards de RRHH. Registro diario de jornada, conservación de los registros durante cuatro años y exportación preparada para revisión.
