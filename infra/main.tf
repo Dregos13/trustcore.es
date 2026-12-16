@@ -182,6 +182,19 @@ resource "aws_cloudfront_function" "canonical_redirect" {
         return "/precios";
       }
 
+      // URLs de la web anterior que Search Console aún recuerda.
+      if (uri === "/productos-trustinfacts") {
+        return "/productos/trustinfacts";
+      }
+
+      if (uri === "/productos-trustintime") {
+        return "/productos/trustintime";
+      }
+
+      if (uri === "/ipsi-en-presupuestos-convertir-a-factura") {
+        return "/ipsi-en-factura-ejemplo-completo";
+      }
+
       if (uri.indexOf("/en/") === 0 || uri.indexOf("/fr/") === 0) {
         return uri.substring(3) || "/";
       }

@@ -61,6 +61,10 @@ function esRoutes() {
       if (!entry.isFile() || !entry.name.endsWith('.html')) continue;
       const slug = entry.name.replace(/\.html$/, '');
       if (EXCLUDE.has(slug)) continue;
+      // _plantilla*.html: no se suben al bucket (deploy.yml) → darían 404.
+      if (slug.startsWith('_')) continue;
+      // Páginas puente con noindex (p. ej. redirecciones de URLs antiguas).
+      if (/<meta name="robots" content="noindex/.test(readFileSync(join(SITE, dir, entry.name), 'utf8'))) continue;
       routes.push(slug === 'index' && !prefix ? '/' : `${prefix}/${slug}`);
     }
   };
