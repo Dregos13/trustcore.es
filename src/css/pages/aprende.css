@@ -224,3 +224,8 @@ html:not(.js) .p-aprende-prog { display: none; }
 html:not(.js) .p-aprende-card .tc-video__state { display: none; }
 /* el pie del diálogo de vídeo hereda el gris de los diálogos claros: aquí va sobre navy */
 .p-aprende .tc-dialog--media .tc-dialog__caption { color: var(--on-dark); }
+
+/* Enlaces a la página propia de cada lección */
+.p-aprende-pages { margin-top: 14px; font-size: 12px; line-height: 1.9; color: var(--muted, #5b6478); }
+.p-aprende-pages a { color: inherit; text-decoration: underline; text-underline-offset: .2em; }
+.p-aprende-pages a:hover { color: var(--ink, #0b1330); }

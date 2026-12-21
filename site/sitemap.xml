@@ -16,56 +16,10 @@
   <url>
     <loc>https://www.trustcore.es/aprende</loc>
     <lastmod>2026-12-21</lastmod>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-cliente-960.jpg</video:thumbnail_loc>
-      <video:title>Crear cliente</video:title>
-      <video:description>Alta de datos comerciales básicos y contacto.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-cliente.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-proveedor-960.jpg</video:thumbnail_loc>
-      <video:title>Crear proveedor</video:title>
-      <video:description>Registro del proveedor para compras y gastos.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-proveedor.mp4</video:content_loc>
-      <video:duration>30</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-producto-960.jpg</video:thumbnail_loc>
-      <video:title>Crear producto</video:title>
-      <video:description>Ficha de producto con precio, coste y control.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-producto.mp4</video:content_loc>
-      <video:duration>32</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-servicio-960.jpg</video:thumbnail_loc>
-      <video:title>Crear servicio</video:title>
-      <video:description>Alta de servicios facturables sin stock asociado.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-servicio.mp4</video:content_loc>
-      <video:duration>34</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-stock-960.jpg</video:thumbnail_loc>
-      <video:title>Crear stock</video:title>
-      <video:description>Configuración inicial para controlar existencias.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-stock.mp4</video:content_loc>
-      <video:duration>17</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/anadir-stock</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/anadir-stock-960.jpg</video:thumbnail_loc>
       <video:title>Añadir stock</video:title>
@@ -76,56 +30,10 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/mover-a-tienda-960.jpg</video:thumbnail_loc>
-      <video:title>Mover a tienda</video:title>
-      <video:description>Traslado de stock entre almacén y punto de venta.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/mover-a-tienda.mp4</video:content_loc>
-      <video:duration>37</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-presupuesto-960.jpg</video:thumbnail_loc>
-      <video:title>Crear presupuesto</video:title>
-      <video:description>Primer documento comercial antes de vender.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-presupuesto.mp4</video:content_loc>
-      <video:duration>28</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/editar-presupuesto-960.jpg</video:thumbnail_loc>
-      <video:title>Editar presupuesto</video:title>
-      <video:description>Ajustes de líneas, importes y condiciones.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/editar-presupuesto.mp4</video:content_loc>
-      <video:duration>27</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-venta-presupuesto-960.jpg</video:thumbnail_loc>
-      <video:title>Crear venta desde presupuesto</video:title>
-      <video:description>Conversión del presupuesto aceptado en venta.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-venta-presupuesto.mp4</video:content_loc>
-      <video:duration>7</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
-    <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/ver-venta-y-crear-factura-960.jpg</video:thumbnail_loc>
-      <video:title>Ver venta y crear factura</video:title>
-      <video:description>Revisión de la venta antes de facturar.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/ver-venta-y-crear-factura.mp4</video:content_loc>
-      <video:duration>31</video:duration>
-      <video:publication_date>2026-07-05</video:publication_date>
-      <video:family_friendly>yes</video:family_friendly>
-      <video:requires_subscription>no</video:requires_subscription>
-    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/cobrar-venta-y-generar-liquidacion</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/cobrar-venta-y-generar-liquidacion-960.jpg</video:thumbnail_loc>
       <video:title>Cobrar venta y generar liquidación</video:title>
@@ -136,16 +44,24 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-cliente</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/registrar-pago-960.jpg</video:thumbnail_loc>
-      <video:title>Registrar pago</video:title>
-      <video:description>Control de pagos asociados a una operación.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/registrar-pago.mp4</video:content_loc>
-      <video:duration>18</video:duration>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-cliente-960.jpg</video:thumbnail_loc>
+      <video:title>Crear cliente</video:title>
+      <video:description>Alta de datos comerciales básicos y contacto.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-cliente.mp4</video:content_loc>
+      <video:duration>30</video:duration>
       <video:publication_date>2026-07-05</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-factura</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-factura-960.jpg</video:thumbnail_loc>
       <video:title>Crear factura</video:title>
@@ -156,6 +72,10 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-factura-desde-venta</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-factura-desde-venta-960.jpg</video:thumbnail_loc>
       <video:title>Crear factura desde venta</video:title>
@@ -166,26 +86,108 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-presupuesto</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/modelo001-960.jpg</video:thumbnail_loc>
-      <video:title>Modelo 001</video:title>
-      <video:description>Consulta y preparación del modelo correspondiente.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/modelo001.mp4</video:content_loc>
-      <video:duration>31</video:duration>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-presupuesto-960.jpg</video:thumbnail_loc>
+      <video:title>Crear presupuesto</video:title>
+      <video:description>Primer documento comercial antes de vender.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-presupuesto.mp4</video:content_loc>
+      <video:duration>28</video:duration>
       <video:publication_date>2026-07-05</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-producto</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
-      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/modelo130-960.jpg</video:thumbnail_loc>
-      <video:title>Modelo 130</video:title>
-      <video:description>Revisión de datos para pagos fraccionados.</video:description>
-      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/modelo130.mp4</video:content_loc>
-      <video:duration>33</video:duration>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-producto-960.jpg</video:thumbnail_loc>
+      <video:title>Crear producto</video:title>
+      <video:description>Ficha de producto con precio, coste y control.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-producto.mp4</video:content_loc>
+      <video:duration>32</video:duration>
       <video:publication_date>2026-07-05</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-proveedor</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-proveedor-960.jpg</video:thumbnail_loc>
+      <video:title>Crear proveedor</video:title>
+      <video:description>Registro del proveedor para compras y gastos.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-proveedor.mp4</video:content_loc>
+      <video:duration>30</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-servicio</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-servicio-960.jpg</video:thumbnail_loc>
+      <video:title>Crear servicio</video:title>
+      <video:description>Alta de servicios facturables sin stock asociado.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-servicio.mp4</video:content_loc>
+      <video:duration>34</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-stock</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-stock-960.jpg</video:thumbnail_loc>
+      <video:title>Crear stock</video:title>
+      <video:description>Configuración inicial para controlar existencias.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-stock.mp4</video:content_loc>
+      <video:duration>17</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/crear-venta-presupuesto</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/crear-venta-presupuesto-960.jpg</video:thumbnail_loc>
+      <video:title>Crear venta desde presupuesto</video:title>
+      <video:description>Conversión del presupuesto aceptado en venta.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/crear-venta-presupuesto.mp4</video:content_loc>
+      <video:duration>7</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/editar-presupuesto</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/editar-presupuesto-960.jpg</video:thumbnail_loc>
+      <video:title>Editar presupuesto</video:title>
+      <video:description>Ajustes de líneas, importes y condiciones.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/editar-presupuesto.mp4</video:content_loc>
+      <video:duration>27</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/informes-1</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/informes-1-960.jpg</video:thumbnail_loc>
       <video:title>Informes 1</video:title>
@@ -196,6 +198,10 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/informes-2</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/informes-2-960.jpg</video:thumbnail_loc>
       <video:title>Informes 2</video:title>
@@ -206,6 +212,10 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/informes-3</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/informes-3-960.jpg</video:thumbnail_loc>
       <video:title>Informes 3</video:title>
@@ -216,6 +226,52 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/modelo001</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/modelo001-960.jpg</video:thumbnail_loc>
+      <video:title>Modelo 001</video:title>
+      <video:description>Consulta y preparación del modelo correspondiente.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/modelo001.mp4</video:content_loc>
+      <video:duration>31</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/modelo130</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/modelo130-960.jpg</video:thumbnail_loc>
+      <video:title>Modelo 130</video:title>
+      <video:description>Revisión de datos para pagos fraccionados.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/modelo130.mp4</video:content_loc>
+      <video:duration>33</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/mover-a-tienda</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/mover-a-tienda-960.jpg</video:thumbnail_loc>
+      <video:title>Mover a tienda</video:title>
+      <video:description>Traslado de stock entre almacén y punto de venta.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/mover-a-tienda.mp4</video:content_loc>
+      <video:duration>37</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/registrar-gasto</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/registrar-gasto-960.jpg</video:thumbnail_loc>
       <video:title>Registrar gasto</video:title>
@@ -226,6 +282,10 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/registrar-gasto-con-albaran</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/registrar-gasto-con-albaran-960.jpg</video:thumbnail_loc>
       <video:title>Registrar gasto con albarán</video:title>
@@ -236,12 +296,44 @@
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>
     </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/registrar-otros-gastos-deducibles</loc>
+    <lastmod>2026-12-21</lastmod>
     <video:video>
       <video:thumbnail_loc>https://www.trustcore.es/assets/posters/registrar-otros-gastos-deducibles-960.jpg</video:thumbnail_loc>
       <video:title>Registrar otros gastos deducibles</video:title>
       <video:description>Clasificación de deducciones habituales.</video:description>
       <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/registrar-otros-gastos-deducibles.mp4</video:content_loc>
       <video:duration>25</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/registrar-pago</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/registrar-pago-960.jpg</video:thumbnail_loc>
+      <video:title>Registrar pago</video:title>
+      <video:description>Control de pagos asociados a una operación.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/registrar-pago.mp4</video:content_loc>
+      <video:duration>18</video:duration>
+      <video:publication_date>2026-07-05</video:publication_date>
+      <video:family_friendly>yes</video:family_friendly>
+      <video:requires_subscription>no</video:requires_subscription>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://www.trustcore.es/aprende/ver-venta-y-crear-factura</loc>
+    <lastmod>2026-12-21</lastmod>
+    <video:video>
+      <video:thumbnail_loc>https://www.trustcore.es/assets/posters/ver-venta-y-crear-factura-960.jpg</video:thumbnail_loc>
+      <video:title>Ver venta y crear factura</video:title>
+      <video:description>Revisión de la venta antes de facturar.</video:description>
+      <video:content_loc>https://www.trustcore.es/videos/aprende/trustinfacts/ver-venta-y-crear-factura.mp4</video:content_loc>
+      <video:duration>31</video:duration>
       <video:publication_date>2026-07-05</video:publication_date>
       <video:family_friendly>yes</video:family_friendly>
       <video:requires_subscription>no</video:requires_subscription>

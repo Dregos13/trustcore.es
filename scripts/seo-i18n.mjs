@@ -71,6 +71,7 @@ function esRoutes() {
   scan('.', '');                    // raíz
   scan('productos', '/productos');
   scan('comparativa', '/comparativa');
+  scan('aprende', '/aprende');       // una página por lección en vídeo
   return routes.sort((a, b) => (a === '/' ? -1 : b === '/' ? 1 : a.localeCompare(b)));
 }
 
@@ -127,18 +128,18 @@ const esc = (t) => String(t).replace(/[&<>"']/g, (c) => XML_ESC[c]);
 
 function videoEntries() {
   const metaPath = 'scripts/video-meta.json';
-  if (!existsSync(metaPath)) return '';
+  if (!existsSync(metaPath)) return {};
   const meta = JSON.parse(readFileSync(metaPath, 'utf8'));
   const html = readFileSync(join(SITE, 'aprende.html'), 'utf8');
   const lessons = [...html.matchAll(
     /data-video-title="([^"]+)" data-video-src="([^"]+)"[^>]*>\s*<span>[^<]*<small>([^<]*)<\/small>/g,
   )];
 
-  const out = [];
+  const out = {};
   for (const [, title, src, desc] of lessons) {
     const m = meta[src.split('/').pop().replace(/\.mp4$/, '')];
     if (!m) continue; // lección sin clip subido todavía
-    out.push([
+    out[src.split('/').pop().replace(/\.mp4$/, '')] = ([
       '    <video:video>',
       `      <video:thumbnail_loc>${ORIGIN}${m.poster}</video:thumbnail_loc>`,
       `      <video:title>${esc(title)}</video:title>`,
@@ -151,8 +152,8 @@ function videoEntries() {
       '    </video:video>',
     ].join('\n'));
   }
-  console.log(`sitemap: ${out.length} lecciones en vídeo con miniatura y duración`);
-  return out.join('\n');
+  console.log(`sitemap: ${Object.keys(out).length} lecciones en vídeo con miniatura y duración`);
+  return out;
 }
 
 const VIDEO_UPLOAD_DATE = '2026-07-05'; // mismo lote que aprende-videos.mjs
@@ -162,7 +163,9 @@ const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
 ${ES_URLS.map((u) => {
-  const extra = u === '/aprende' && VIDEOS ? `\n${VIDEOS}` : '';
+  // Cada vídeo va en la URL de su página de visualización (/aprende/<lección>).
+  const v = u.startsWith('/aprende/') && VIDEOS ? VIDEOS[u.slice(9)] : '';
+  const extra = v ? `\n${v}` : '';
   return `  <url>\n    <loc>${ORIGIN}${u}</loc>\n    <lastmod>${TODAY}</lastmod>${extra}\n  </url>`;
 }).join('\n')}
 </urlset>

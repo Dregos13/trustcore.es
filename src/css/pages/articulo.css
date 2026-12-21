@@ -270,3 +270,10 @@
   .p-art-hub__item::before { grid-column: 1 / -1; padding-top: 0; }
   .p-art-hub__go { width: 40px; height: 40px; }
 }
+
+/* Página de una lección en vídeo (/aprende/<lección>) */
+.p-watch { margin-top: clamp(20px, 3vw, 36px); position: relative; z-index: 1; }
+.p-watch__win { margin: 0; overflow: hidden; border-radius: var(--r-md, 16px); box-shadow: 0 30px 80px -30px rgb(0 0 0 / .6); background: #0b1330; }
+.p-watch__video { display: block; width: 100%; height: auto; aspect-ratio: 1919 / 1027; background: #0b1330; }
+.p-watch__cap { padding: 10px 16px; font-size: 12px; color: rgb(255 255 255 / .6); }
+.p-watch__lead { max-width: 60ch; margin-top: 12px; }

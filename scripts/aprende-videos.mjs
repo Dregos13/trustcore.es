@@ -133,7 +133,10 @@ const jsonld = {
   name: 'Lecciones en vídeo de TrustCore',
   description: 'Micro-lecciones en vídeo para aprender TrustinFacts y TrustinTime tarea a tarea.',
   numberOfItems: videos.length,
-  itemListElement: videos.map((v) => ({ '@type': 'ListItem', position: v.position, item: v })),
+  // Cada lección tiene su página de visualización en /aprende/<lección>, con su
+  // VideoObject. Aquí solo se enlazan: Google no indexa vídeos de una galería
+  // («El vídeo no está en una página de visualización»).
+  itemListElement: videos.map((v) => ({ '@type': 'ListItem', position: v.position, name: v.name, url: `${ORIGIN}/aprende/${v.contentUrl.split('/').pop().replace(/\.mp4$/, '')}` })),
 };
 
 const block = `<script type="application/ld+json" data-generated="aprende-videos">\n${JSON.stringify(jsonld, null, 2)}\n</script>`;
