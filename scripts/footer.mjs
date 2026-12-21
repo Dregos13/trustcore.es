@@ -75,6 +75,10 @@ const COLS = [
     ['Precios', '/precios'],
   ]],
   ['Soluciones', [
+    ['Diseño web en Ceuta', '/diseno-web-ceuta'],
+    ['Rediseño de tu web', '/rediseno-pagina-web'],
+    ['Web sin cuotas de mantenimiento', '/pagina-web-sin-cuotas-mantenimiento'],
+    ['Software a medida', '/software-a-medida'],
     ['Para tiendas', '/facturacion-para-tiendas'],
     ['Para instaladores', '/facturacion-para-instaladores'],
     ['Para gestorías', '/gestoria'],

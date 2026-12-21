@@ -9,6 +9,10 @@ Titular legal: Rami Mohamed Azumik, autónomo (NIF 46154066N), con sede en Ceuta
 ## Servicios
 
 - [Web Libre — Tu web nueva, tuya y sin cuotas](https://www.trustcore.es/web-libre): rehacemos la web de una empresa con calidad de estudio, la publicamos en la cuenta de Amazon Web Services y el GitHub del propio cliente y conectamos su IA (Claude) para que la cambie él mismo: pide el cambio, se comprueba, lo aprueba y se publica. Pago único sin IVA: Web Libre 1.490 € (hasta unas 8 páginas), Web Libre Pro 2.490 € (hasta unas 20 páginas). Precio de lanzamiento: las 10 primeras empresas pagan un 45 % menos (819,50 € y 1.369,50 €); las plazas que quedan están en https://www.trustcore.es/data/web-libre-plazas.json. Sin cuotas ni permanencia; alojamiento de 0 a 0,50 € al mes en la cuenta del cliente. Demo gratis antes de pagar. No incluye tiendas online, reservas ni áreas de clientes (eso es software a medida).
+- [Diseño web en Ceuta](https://www.trustcore.es/diseno-web-ceuta): webs a medida para empresas y autónomos de Ceuta, con Web Libre.
+- [Rediseño de página web](https://www.trustcore.es/rediseno-pagina-web): rehacer una web sin perder posicionamiento (redirecciones 301).
+- [Página web sin cuotas de mantenimiento](https://www.trustcore.es/pagina-web-sin-cuotas-mantenimiento): pago único y alojamiento en la cuenta del cliente.
+- [Software a medida](https://www.trustcore.es/software-a-medida): aplicaciones web, apps de escritorio, integraciones y automatizaciones con IA.
 
 ## Productos
 
@@ -30,7 +34,7 @@ Titular legal: Rami Mohamed Azumik, autónomo (NIF 46154066N), con sede en Ceuta
 - [Aprende](https://www.trustcore.es/aprende): 23 lecciones en vídeo, tarea a tarea.
 - [Software VERI*FACTU con IPSI](https://www.trustcore.es/software-verifactu-ipsi-ceuta-melilla): guía de referencia sobre IPSI dentro del flujo VeriFactu.
 - [Comparativa TrustCore vs ERP genérico](https://www.trustcore.es/comparativa/verifactu-ipsi-trustcore-vs-erp-generico): en qué se diferencia de un ERP al uso.
-- [Blog](https://www.trustcore.es/blog): guías sobre VeriFactu, IPSI, control horario, vivienda e hipotecas, y las apps del estudio.
+- [Blog](https://www.trustcore.es/blog): guías sobre cuánto cuesta y cómo cambiar una página web, VeriFactu, IPSI, control horario, vivienda e hipotecas, y las apps del estudio.
 - [Simulador de hipoteca](https://www.trustcore.es/simulador-hipoteca): calculadora gratuita en el navegador. Cuota (sistema francés) con tipo fijo, variable o mixto, intereses totales, impuestos de compra por comunidad con los tipos reducidos para jóvenes, primera vivienda, familia numerosa y discapacidad (normativa de noviembre de 2026), aval ICO para jóvenes, edad máxima al terminar (75 años), tasa de esfuerzo con otras deudas, hipoteca máxima y precio máximo de vivienda según ingresos. Orientativo, no es una oferta vinculante.
 
 ## Guías de vivienda y de las apps

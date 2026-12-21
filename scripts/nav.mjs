@@ -12,7 +12,7 @@
  *   Web Libre     (servicio estrella: /web-libre)
  *   Productos ▾   Para tu empresa: TrustInFacts · TrustInTime · GenAI · TaskIn
  *                 Apps del estudio: Orquesta · Corrector Fiscal · Nido      [Ver todos]
- *   Soluciones ▾  Tiendas · Instaladores · Gestorías · IPSI Ceuta y Melilla · Comparativa con un ERP
+ *   Soluciones ▾  Diseño web Ceuta · Rediseño · Sin cuotas · Software a medida · Tiendas · Instaladores · Gestorías · IPSI Ceuta y Melilla · Comparativa con un ERP
  *   Precios
  *   Aprende
  *   Recursos ▾    Clientes · Blog · Simulador de hipoteca · Funcionalidades · Cómo funciona · Sobre nosotros · Contacto
@@ -62,6 +62,10 @@ const ALL_PRODUCTS = { label: 'Ver todos los productos', href: '/productos' };
 // No hay segmentación por sectores: TrustCore vende a todo tipo de empresa.
 // Estas entradas son los perfiles que mejor encajan hoy, no una taxonomía.
 const SOLUTIONS = [
+  ['Diseño web en Ceuta', '/diseno-web-ceuta'],
+  ['Rediseño de tu web', '/rediseno-pagina-web'],
+  ['Web sin cuotas de mantenimiento', '/pagina-web-sin-cuotas-mantenimiento'],
+  ['Software a medida', '/software-a-medida'],
   ['Para tiendas', '/facturacion-para-tiendas'],
   ['Para instaladores', '/facturacion-para-instaladores'],
   ['Para gestorías', '/gestoria'],
