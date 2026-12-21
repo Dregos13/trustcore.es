@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Demos de producto · marco común: pasos del recorrido y monitor de oficina.
+   Lo usan /demo-trustinfacts y /demo-trustintime.
+   ========================================================================== */
+.p-demo-stage { padding-block: clamp(28px, 4vw, 56px) clamp(56px, 7vw, 96px); }
+.p-demo-intro { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; margin-bottom: clamp(18px, 2.4vw, 28px); }
+.p-demo-intro .tc-chip { white-space: nowrap; }
+.p-demo-steps { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.p-demo-steps li { display: inline-flex; align-items: center; gap: 8px; padding: 7px 12px 7px 8px; border-radius: 999px; background: rgba(11, 37, 114, .06); color: var(--ink-2); font-size: .86rem; }
+.p-demo-steps b { display: inline-grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--corp); color: #fff; font-size: .72rem; }
+.p-demo-steps li.is-done { background: rgba(15, 160, 111, .12); color: var(--ok-ink); }
+.p-demo-steps li.is-done b { background: var(--ok); }
+
+.dm-monitor { max-width: 1360px; margin-inline: auto; }
+.dm-monitor__bezel {
+  position: relative; padding: 14px 14px 0; border-radius: 22px 22px 0 0;
+  background: linear-gradient(180deg, #1b2130, #0d111b);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, .06) inset, 0 40px 90px -40px rgba(2, 10, 42, .7);
+}
+.dm-monitor__bezel::before { content: ""; position: absolute; top: 5px; left: 50%; width: 6px; height: 6px; margin-left: -3px; border-radius: 50%; background: #2a3242; box-shadow: 0 0 0 1px #0b0e15 inset; }
+.dm-monitor__screen { position: relative; height: clamp(600px, 76vh, 800px); border-radius: 8px 8px 0 0; overflow: hidden; background: #020617; }
+.dm-monitor__chin { display: flex; align-items: center; justify-content: center; height: 34px; border-radius: 0 0 22px 22px; background: linear-gradient(180deg, #d9dee7, #b9c1ce); box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset; color: #5b6475; font: 600 .62rem/1 var(--f-mono); letter-spacing: .14em; text-transform: uppercase; }
+.dm-monitor__neck { width: 120px; height: 54px; margin: 0 auto; background: linear-gradient(90deg, #aab2c0, #d5dbe4 45%, #9aa3b2); clip-path: polygon(14% 0, 86% 0, 100% 100%, 0 100%); }
+.dm-monitor__foot { width: 300px; height: 12px; margin: 0 auto; border-radius: 12px 12px 4px 4px; background: linear-gradient(180deg, #d5dbe4, #a3abb9); box-shadow: 0 18px 30px -14px rgba(2, 10, 42, .5); }
+
+.p-demo-note { margin-top: clamp(22px, 3vw, 34px); display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
+.p-demo-note .tc-note { margin: 0; }
+
+@media (max-width: 760px) {
+  .dm-monitor__bezel { padding: 8px 6px 0; border-radius: 16px 16px 0 0; }
+  .dm-monitor__bezel::before { display: none; }
+  .dm-monitor__screen { height: auto; min-height: 640px; border-radius: 6px 6px 0 0; }
+  .dm-monitor__chin { height: 22px; border-radius: 0 0 14px 14px; font-size: .5rem; }
+  .dm-monitor__neck, .dm-monitor__foot { display: none; }
+}
+
+.p-demo-steps button { appearance: none; border: 0; background: none; padding: 0; font: inherit; color: inherit; cursor: pointer; text-decoration: underline; text-decoration-color: transparent; text-underline-offset: 3px; transition: text-decoration-color .2s ease; }
+.p-demo-steps button:hover { text-decoration-color: currentColor; }
+.p-demo-steps button:focus-visible { outline: 2px solid var(--royal); outline-offset: 3px; border-radius: 4px; }
+
+/* La app se adapta a la PANTALLA del monitor, no a la ventana. */
+.dm-monitor__screen { container-type: inline-size; container-name: tifscreen; }
+.dm-monitor__screen--light { background: #eef3fa; }
+
+/* Con un aviso abierto, la escena de la demo pasa por encima de la barra del sitio
+   (en móvil el aviso ocupa toda la pantalla). */
+.dm-modal-open .p-demo-stage { position: relative; z-index: 2147483000; }
