@@ -31,6 +31,23 @@
     }, '');
   }
 
+  // Origen de la visita (anuncios, Instagram…): se guarda solo para esta sesión
+  // y solo viaja con el formulario que la persona envía, para saber qué trae clientes.
+  var ORIGIN_KEY = 'tc:origen';
+  (function rememberOrigin() {
+    try {
+      var params = new URLSearchParams(window.location.search), parts = [];
+      ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'].forEach(function (k) {
+        var v = params.get(k); if (v) parts.push(k.replace('utm_', '') + '=' + v.slice(0, 80));
+      });
+      if (params.get('fbclid')) parts.push('fbclid');
+      if (parts.length) sessionStorage.setItem(ORIGIN_KEY, parts.join(' · ') + ' · entrada=' + window.location.pathname);
+    } catch (e) {}
+  })();
+  function getOrigin() {
+    try { return sessionStorage.getItem(ORIGIN_KEY) || ''; } catch (e) { return ''; }
+  }
+
   function getData(form) {
     var formData = new FormData(form);
     return {
@@ -75,7 +92,9 @@
   }
 
   async function submitToHubSpot(form, data) {
+    var origin = getOrigin();
     var payload = Object.assign({}, data, {
+      message: origin ? (data.message ? data.message + '\n\n' : '') + 'Origen: ' + origin : data.message,
       formName: form.dataset.formName || 'contacto',
       hutk: getCookie('hubspotutk') || '',
       pageName: document.title,
