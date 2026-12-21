@@ -101,7 +101,7 @@
 
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/bricolage-grotesque-latin-opsz-normal.woff2">
   <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/fonts/instrument-sans-latin-wght-normal.woff2">
-  <link rel="stylesheet" href="/assets/css/site.adc14770.min.css">
+  <link rel="stylesheet" href="/assets/css/site.eb9be122.min.css">
   <script>/*tc-boot*/(function(d){var c=d.documentElement.classList;c.add('js');if(!matchMedia('(prefers-reduced-motion: reduce)').matches)c.add('motion');setTimeout(function(){if(!window.TC){c.remove('motion','js','is-arriving');window.__tcLate=1}},4000);try{if(sessionStorage.getItem('tc:arrive')){sessionStorage.removeItem('tc:arrive');c.add('is-arriving')}}catch(e){}addEventListener('pagereveal',function(e){if(!e.viewTransition)return;c.add('vt-arrive');var s={},l=d.querySelectorAll('[data-vt]');l.forEach(function(el){var n=el.getAttribute('data-vt');if(n&&!s[n]){s[n]=1;el.style.viewTransitionName=n;el.style.viewTransitionClass=el.hasAttribute('data-vt-text')?'tc-vt-text':'tc-vt'}});var f=function(){c.remove('vt-arrive');l.forEach(function(el){el.style.viewTransitionName='';el.style.viewTransitionClass=''})};e.viewTransition.finished.then(f,f)})})(document);</script>
   <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/favicon-180.png">
@@ -553,59 +553,6 @@
             <div class="p-tif-tax__cta">
               <button class="tc-btn tc-btn--primary tc-btn--block" type="button" data-calendar-open data-track="tf_ipsi_demo"><span class="tc-btn__label">Agendar demo <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
               <a class="tc-btn tc-btn--secondary tc-btn--block" href="/software-verifactu-ipsi-ceuta-melilla" data-track="tf_ipsi_guide"><span class="tc-btn__label">Ver guía con fuentes</span></a>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 6 · Simulador «Pruébalo» ============ -->
-  <section class="tc-sec tc-sec--mist tone-light" id="pruebalo" aria-labelledby="s-sim">
-    <div class="tc-sec__in tc-pad">
-      <div class="tc-wrap tc-wrap--spine">
-        <header class="tc-head">
-          <p class="tc-mono tc-mono--hi" data-reveal="rise">Pruébalo ahora</p>
-          <h2 class="tc-display tc-h2" id="s-sim" data-reveal="words">Calcula una factura IPSI <span class="tc-hl">en 20 segundos.</span></h2>
-          <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Sin registro. Elige qué vendes y dónde facturas: el impuesto correcto se aplica solo, igual que en TrustInFacts.</p>
-        </header>
-
-        <div class="tc-leaf tc-leaf--lg tc-leaf--tint tc-leaf--tr p-tif-simbox" data-reveal="rise">
-          <div class="tc-sim" data-sim="factura">
-            <div class="tc-sim__controls">
-              <div>
-                <p class="tc-sim__label">1 · ¿Qué vendes?</p>
-                <div class="tc-sim__options" role="group" aria-label="Tipo de operación">
-                  <button type="button" class="tc-sim__opt is-active" data-sim-producto="1200" data-sim-concepto="Servicios de consultoría">Consultoría · 1.200 €</button>
-                  <button type="button" class="tc-sim__opt" data-sim-producto="8500" data-sim-concepto="Reforma de local">Reforma · 8.500 €</button>
-                  <button type="button" class="tc-sim__opt" data-sim-producto="950" data-sim-concepto="Venta de equipo informático">Comercio · 950 €</button>
-                </div>
-              </div>
-              <div>
-                <p class="tc-sim__label">2 · ¿Dónde facturas?</p>
-                <div class="tc-sim__options" role="group" aria-label="Régimen fiscal">
-                  <button type="button" class="tc-sim__opt is-active" data-sim-tax="ipsi-servicios">Ceuta/Melilla · servicios</button>
-                  <button type="button" class="tc-sim__opt" data-sim-tax="ipsi-comercio">Ceuta/Melilla · comercio</button>
-                  <button type="button" class="tc-sim__opt" data-sim-tax="ipsi-obras">Ceuta/Melilla · obras</button>
-                  <button type="button" class="tc-sim__opt" data-sim-tax="iva">Península · IVA</button>
-                </div>
-              </div>
-              <div>
-                <button type="button" class="tc-btn tc-btn--primary" data-sim-emitir><span class="tc-btn__label"><svg class="tc-ico" aria-hidden="true"><use href="#i-send"/></svg> Emitir factura de prueba</span></button>
-                <p class="tc-sim__hint">Cálculo real de este simulador. En TrustInFacts ocurre automáticamente en cada factura, con QR y registro VeriFactu.</p>
-              </div>
-            </div>
-            <div class="tc-sim__stage p-tif-simbox__stage">
-              <div class="p-tif-simbox__halo" aria-hidden="true"></div>
-              <div class="tc-sim__doc" aria-live="polite" data-tilt="2.4">
-                <div class="tc-sim__doc-head"><strong>Factura <span data-sim-serie>#2026-0001</span></strong><span class="tc-sim__stamp" data-sim-stamp><svg class="tc-ico" aria-hidden="true"><use href="#i-check"/></svg> VeriFactu · registrada</span></div>
-                <div class="tc-sim__row"><span data-sim-doc-concepto>Servicios de consultoría</span><span data-sim-base>1.200,00 €</span></div>
-                <div class="tc-sim__row"><span data-sim-taxlabel>IPSI servicios 4%</span><span data-sim-cuota>48,00 €</span></div>
-                <div class="tc-sim__row tc-sim__row--total"><span>Total</span><span data-sim-total>1.248,00 €</span></div>
-              </div>
-              <p class="p-tif-simbox__next">
-                <button type="button" class="tc-btn tc-btn--secondary" data-calendar-open data-track="tf_sim_demo"><span class="tc-btn__label">Agendar demo <svg class="tc-ico tc-ico--go" aria-hidden="true"><use href="#i-arrow"/></svg></span></button>
-              </p>
             </div>
           </div>
         </div>

@@ -232,7 +232,7 @@
 /* Isla: variantes */
 .p-art-next__copy .tc-h3 { max-width: 13em; }
 .p-art-next__prods { display: flex; flex-wrap: wrap; gap: 12px 28px; }
-.p-art-next__prod img.is-round { border-radius: 50%; }
+.p-art-next__prod img.is-round { object-fit: contain; }
 .p-art-next__more .tc-link { font-size: .95rem; }
 
 /* Relacionados: tres tarjetas en escalera, numeradas */

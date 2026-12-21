@@ -60,7 +60,7 @@
 .p-precios-head__side { display: grid; gap: 18px; justify-items: end; padding-bottom: 6px; }
 .p-precios-brand { display: inline-flex; align-items: center; gap: 12px; }
 .p-precios-brand img { width: 34px; height: 34px; object-fit: contain; flex: none; }
-.p-precios-brand .p-precios-round, .p-precios-join .p-precios-round { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; }
+.p-precios-brand .p-precios-round, .p-precios-join .p-precios-round { width: 100%; height: 100%; object-fit: contain; }
 .p-precios-brand .p-precios-round { width: 36px; height: 36px; }
 /* menos aire al pie de las secciones largas: la siguiente ya trae el suyo */
 .p-precios-sec { --sec-pb: clamp(56px, 6vw, 96px); }
