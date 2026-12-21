@@ -6,7 +6,7 @@
 
 ## Identidad corporativa
 
-**TrustCore** es una marca tecnológica española fundada en 2024 con sede en Ceuta. Desarrolla software de gestión empresarial orientado al cumplimiento normativo: facturación preparada para requisitos SIF/VERI*FACTU e IPSI, y control horario digital alineado con el RDL 8/2019.
+**TrustCore** es una marca tecnológica española fundada en 2024 con sede en Ceuta. Su servicio principal es Web Libre: webs para empresas hechas a medida, publicadas en la cuenta del propio cliente y sin cuotas de mantenimiento. También hace software y aplicaciones a medida con IA. Además desarrolla software de gestión orientado al cumplimiento normativo: facturación preparada para requisitos SIF/VERI*FACTU e IPSI, y control horario digital alineado con el RDL 8/2019.
 
 - Titular legal: Rami Mohamed Azumik, autónomo
 - NIF/DNI: 46154066N

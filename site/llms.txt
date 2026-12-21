@@ -1,8 +1,8 @@
 # TrustCore
 
-> Software de gestión empresarial para pymes, autónomos, comercios y asesorías en España: facturación preparada para SIF/VERI*FACTU e IPSI + control horario conforme al RDL 8/2019. TrustCore fue reconocido en el II Ceuta Tech Summit 2026 y obtuvo pase dorado a Alhambra Venture.
+> Estudio de Ceuta que hace webs para empresas sin cuotas de mantenimiento (Web Libre: pago único, la web queda en la cuenta del cliente y la cambia con su IA), software y aplicaciones a medida con IA, y productos propios: facturación con IPSI y VERI*FACTU (TrustInFacts) y control horario (TrustInTime). Ganador del II Ceuta Tech Summit 2026 y pase dorado a Alhambra Venture.
 
-TrustCore es una suite modular española, fundada en Ceuta en 2024, que une dos necesidades críticas para pymes: facturación preparada para los requisitos de sistemas informáticos de facturación y VERI*FACTU, y control horario digital con conservación de registros durante cuatro años. Su diferencial local es el soporte IPSI para Ceuta y Melilla dentro del flujo de facturación. Su asistente con IA se llama TrusTy y ayuda a revisar datos, detectar incoherencias operativas y preparar preguntas para asesoría.
+TrustCore, fundada en Ceuta en 2024, trabaja en dos frentes. Servicios: Web Libre (webs a medida, a nombre del cliente y sin cuotas) y software a medida para empresas. Productos: TrustInFacts, facturación preparada para VERI*FACTU con IPSI de Ceuta y Melilla integrado; TrustInTime, control horario con conservación de registros durante cuatro años; GenAI para redes sociales, y apps de escritorio como Orquesta, Corrector Fiscal y Nido. Su asistente con IA se llama TrusTy.
 
 Titular legal: Rami Mohamed Azumik, autónomo (NIF 46154066N), con sede en Ceuta, España. CEO y fundador: Rami Mohamed. Contacto: info@trustcore.es.
 

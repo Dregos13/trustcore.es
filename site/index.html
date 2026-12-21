@@ -32,70 +32,131 @@
 
     <!-- Structured Data: Organization + Awards -->
     <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": [
+    "Organization",
+    "ProfessionalService"
+  ],
+  "name": "TrustCore",
+  "url": "https://www.trustcore.es/",
+  "logo": "https://www.trustcore.es/assets/trustcore-mark-512.png",
+  "description": "Estudio de Ceuta que hace webs para empresas sin cuotas de mantenimiento (Web Libre), software y aplicaciones a medida con IA, y productos propios: facturación con IPSI y VERI*FACTU (TrustInFacts) y control horario (TrustInTime).",
+  "foundingDate": "2024",
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "Ceuta, España"
+  },
+  "award": [
+    "TOP101 Spain Up Nation 2026 — Reconocimientos al Emprendimiento con Impacto en España (III edición)",
+    "Pase de Oro Alhambra Venture 2026 — Granada",
+    "#1 II Ceuta Tech Summit 2026 — 18 fichas del jurado inversor"
+  ],
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "email": "info@trustcore.es",
+    "telephone": "+34666609299",
+    "contactType": "customer service",
+    "availableLanguage": [
+      "Spanish",
+      "English",
+      "French"
+    ]
+  },
+  "offers": [
     {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "TrustCore",
-        "url": "https://www.trustcore.es/",
-        "logo": "https://www.trustcore.es/assets/trustcore-mark-512.png",
-        "description": "Suite empresarial que unifica facturación preparada para SIF/VERI*FACTU, control horario, cloud, asistente virtual y dashboards para pymes y autónomos.",
-        "foundingDate": "2024",
-        "foundingLocation": {
-            "@type": "Place",
-            "name": "Ceuta, España"
-        },
-        "award": [
-            "TOP101 Spain Up Nation 2026 — Reconocimientos al Emprendimiento con Impacto en España (III edición)",
-            "Pase de Oro Alhambra Venture 2026 — Granada",
-            "#1 II Ceuta Tech Summit 2026 — 18 fichas del jurado inversor"
-        ],
-        "contactPoint": {
-            "@type": "ContactPoint",
-            "email": "info@trustcore.es",
-            "telephone": "+34666609299",
-            "contactType": "customer service",
-            "availableLanguage": ["Spanish", "English", "French"]
-        },
-        "offers": [
-            {
-                "@type": "Offer",
-                "name": "TrustinTime",
-                "description": "Control horario y registro de jornada laboral con fichaje geoposicionado y portal del empleado.",
-                "url": "https://www.trustcore.es/productos/trustintime"
-            },
-            {
-                "@type": "Offer",
-                "name": "TrustinFacts",
-                "description": "Facturación electrónica VeriFactu, control de stock y gestión de márgenes conectada con Hacienda.",
-                "url": "https://www.trustcore.es/productos/trustinfacts"
-            }
-        ]
+      "@type": "Offer",
+      "name": "TrustinTime",
+      "description": "Control horario y registro de jornada laboral con fichaje geoposicionado y portal del empleado.",
+      "url": "https://www.trustcore.es/productos/trustintime"
+    },
+    {
+      "@type": "Offer",
+      "name": "TrustinFacts",
+      "description": "Facturación electrónica VeriFactu, control de stock y gestión de márgenes conectada con Hacienda.",
+      "url": "https://www.trustcore.es/productos/trustinfacts"
     }
-    </script>
+  ],
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Ceuta",
+    "addressRegion": "Ceuta",
+    "addressCountry": "ES"
+  },
+  "areaServed": [
+    {
+      "@type": "City",
+      "name": "Ceuta"
+    },
+    {
+      "@type": "City",
+      "name": "Melilla"
+    },
+    {
+      "@type": "Country",
+      "name": "España"
+    }
+  ],
+  "priceRange": "€€",
+  "knowsAbout": [
+    "Diseño web",
+    "Rediseño de páginas web",
+    "Software a medida",
+    "Aplicaciones web",
+    "SEO",
+    "IPSI de Ceuta y Melilla",
+    "VERI*FACTU",
+    "Control horario"
+  ],
+  "makesOffer": [
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Web Libre — diseño web sin cuotas de mantenimiento",
+        "url": "https://www.trustcore.es/web-libre"
+      },
+      "price": "1490",
+      "priceCurrency": "EUR"
+    },
+    {
+      "@type": "Offer",
+      "itemOffered": {
+        "@type": "Service",
+        "name": "Software a medida",
+        "url": "https://www.trustcore.es/software-a-medida"
+      }
+    }
+  ],
+  "sameAs": [
+    "https://www.linkedin.com/company/trustcore-es"
+  ]
+}
+</script>
 
     <!-- Structured Data: WebSite + SearchAction -->
     <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebSite",
-        "name": "TrustCore",
-        "url": "https://www.trustcore.es/",
-        "inLanguage": "es-ES",
-        "potentialAction": {
-            "@type": "SearchAction",
-            "target": {
-                "@type": "EntryPoint",
-                "urlTemplate": "https://www.trustcore.es/blog?q={search_term_string}"
-            },
-            "query-input": "required name=search_term_string"
-        },
-        "publisher": {
-            "@type": "Organization",
-            "name": "TrustCore",
-            "url": "https://www.trustcore.es/"
-        }
-    }
-    </script>
+{
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "name": "TrustCore",
+  "url": "https://www.trustcore.es/",
+  "inLanguage": "es-ES",
+  "potentialAction": {
+    "@type": "SearchAction",
+    "target": {
+      "@type": "EntryPoint",
+      "urlTemplate": "https://www.trustcore.es/blog?q={search_term_string}"
+    },
+    "query-input": "required name=search_term_string"
+  },
+  "publisher": {
+    "@type": "Organization",
+    "name": "TrustCore",
+    "url": "https://www.trustcore.es/"
+  }
+}
+</script>
 
     <!-- Structured Data: FAQPage -->
     <script type="application/ld+json">
@@ -111,6 +172,30 @@
     ]
   },
   "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "¿Cuánto cuesta una página web para empresa sin cuotas de mantenimiento?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Con Web Libre pagas una vez: 1.490 € (hasta unas 8 páginas) o 2.490 € (hasta unas 20), sin IVA. Las 10 primeras empresas pagan un 45 % menos. No hay cuota mensual: la web vive en tu propia cuenta y el alojamiento cuesta de 0 a 0,50 € al mes. Rehacemos la web de tu empresa a medida, la publicamos en tu propia cuenta de Amazon Web Services y tu GitHub, y conectamos tu IA para que la cambies tú pidiéndoselo. Pagas una vez y no hay permanencia. Antes de pagar ves la primera versión: si no te gusta, no pagas nada."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Cómo sé si mi página web es mía?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Tu web es tuya si el dominio, el alojamiento y el código están a tu nombre y puedes llevártelos sin pedir permiso. Si la agencia guarda las claves o la web solo funciona en su servidor, dependes de ella. Comprueba a nombre de quién está el dominio, quién paga el alojamiento y si tienes acceso al código. Con Web Libre las tres cosas son tuyas desde el primer día: cuenta, código y llaves."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "¿Hacéis software y aplicaciones a medida?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Sí. Cuando una web no basta (reservas, tienda online, área de clientes o una herramienta interna), hacemos software a medida para tu empresa, con IA donde aporta. Partimos de tu proceso real y lo convertimos en una herramienta que tu equipo usa a diario. Es el mismo equipo que hace TrustInFacts, TrustInTime y el resto de productos de TrustCore."
+      }
+    },
     {
       "@type": "Question",
       "name": "¿Qué software tiene IPSI y VERI*FACTU integrados?",
@@ -169,7 +254,7 @@
     }
   ]
 }
-  </script>
+</script>
 
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png">
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon-180.png">
@@ -764,11 +849,38 @@
       <div class="tc-wrap tc-wrap--spine">
         <header class="tc-head">
           <p class="tc-mono tc-mono--hi" data-reveal="rise">Respuestas con fuentes</p>
-          <h2 class="tc-display tc-h2" id="faq-t" data-reveal="words">Las preguntas que se hace una pyme antes de elegir software.</h2>
-          <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Respuestas cortas, contrastables y actualizadas para clientes, asesorías y equipos de decisión.</p>
+          <h2 class="tc-display tc-h2" id="faq-t" data-reveal="words">Lo que nos preguntan antes de empezar.</h2>
+          <p class="tc-lead" data-reveal="focus" style="--delay:160ms">Sobre tu web, el software a medida y la facturación con IPSI y VeriFactu. Respuestas cortas, con fuentes.</p>
         </header>
 
         <div class="tc-acc" data-stagger style="--step:80ms">
+          <details class="tc-acc__item" name="faq" data-reveal="rise">
+            <summary class="tc-acc__q"><h3>¿Cuánto cuesta una página web para empresa sin cuotas de mantenimiento?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+            <div class="tc-acc__a">
+              <p class="tc-tldr"><strong>En corto:</strong> Con Web Libre pagas una vez: 1.490 € (hasta unas 8 páginas) o 2.490 € (hasta unas 20), sin IVA. Las 10 primeras empresas pagan un 45 % menos. No hay cuota mensual: la web vive en tu propia cuenta y el alojamiento cuesta de 0 a 0,50 € al mes.</p>
+              <p>Rehacemos la web de tu empresa a medida, la publicamos en tu propia cuenta de Amazon Web Services y tu GitHub, y conectamos tu IA para que la cambies tú pidiéndoselo. Pagas una vez y no hay permanencia. Antes de pagar ves la primera versión: si no te gusta, no pagas nada.</p>
+              <p class="p-home-src"><strong>Más:</strong> <a href="/web-libre">Web Libre</a> y <a href="/cuanto-cuesta-una-pagina-web-2026">Cuánto cuesta una página web en 2026</a>.</p>
+            </div>
+          </details>
+
+          <details class="tc-acc__item" name="faq" data-reveal="rise">
+            <summary class="tc-acc__q"><h3>¿Cómo sé si mi página web es mía?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+            <div class="tc-acc__a">
+              <p class="tc-tldr"><strong>En corto:</strong> Tu web es tuya si el dominio, el alojamiento y el código están a tu nombre y puedes llevártelos sin pedir permiso. Si la agencia guarda las claves o la web solo funciona en su servidor, dependes de ella.</p>
+              <p>Comprueba a nombre de quién está el dominio, quién paga el alojamiento y si tienes acceso al código. Con Web Libre las tres cosas son tuyas desde el primer día: cuenta, código y llaves.</p>
+              <p class="p-home-src"><strong>Más:</strong> <a href="/mi-web-es-mia-como-saberlo">¿Tu página web es tuya? Cómo comprobarlo en 10 minutos</a>.</p>
+            </div>
+          </details>
+
+          <details class="tc-acc__item" name="faq" data-reveal="rise">
+            <summary class="tc-acc__q"><h3>¿Hacéis software y aplicaciones a medida?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
+            <div class="tc-acc__a">
+              <p class="tc-tldr"><strong>En corto:</strong> Sí. Cuando una web no basta (reservas, tienda online, área de clientes o una herramienta interna), hacemos software a medida para tu empresa, con IA donde aporta.</p>
+              <p>Partimos de tu proceso real y lo convertimos en una herramienta que tu equipo usa a diario. Es el mismo equipo que hace TrustInFacts, TrustInTime y el resto de productos de TrustCore.</p>
+              <p class="p-home-src"><strong>Más:</strong> <a href="/software-a-medida">Software a medida</a>.</p>
+            </div>
+          </details>
+
           <details class="tc-acc__item" name="faq" data-reveal="rise">
             <summary class="tc-acc__q"><h3>¿Qué software tiene IPSI y VERI*FACTU integrados?</h3><span class="tc-acc__plus" aria-hidden="true"></span></summary>
             <div class="tc-acc__a">
