@@ -1,0 +1,59 @@
+/* Buscador de epígrafes IAE / CNAE (página /epigrafes-iae-cnae). Usa los tokens del sitio. */
+.p-iae-tool{display:grid;gap:18px;padding:clamp(20px,3vw,36px);border-radius:var(--r-lg) var(--r-lg) var(--r-lg) var(--leaf-sm);background:var(--surface-2);box-shadow:var(--sh-2);scroll-margin-top:calc(var(--nav-h,72px) + 20px)}
+.p-iae-tool__head{display:grid;gap:6px}
+.p-iae-tool__head h2{font-family:var(--f-display);font-weight:600;font-size:clamp(1.5rem,1.2rem + 1.2vw,2.2rem);line-height:1.1;color:var(--fg)}
+.p-iae-tool__head p{color:var(--fg-2);max-width:70ch}
+.p-iae-search{position:relative}
+.p-iae-search .tc-ico{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);color:var(--fg-3);pointer-events:none}
+.p-iae-search .tc-input{padding-left:52px;font-size:1.08rem;border-radius:var(--r-pill)}
+.p-iae-search .tc-input::-webkit-search-cancel-button{cursor:pointer}
+.p-iae-filters{display:flex;flex-wrap:wrap;gap:6px}
+.p-iae-status{font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-3);min-height:1.4em}
+.p-iae-sugg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;color:var(--fg-2);font-size:.95rem}
+.p-iae-sugg[hidden]{display:none}
+.p-iae-sugg button{min-height:36px;padding:0 14px;border-radius:var(--r-pill);background:color-mix(in srgb,var(--accent) 8%,transparent);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--accent) 22%,transparent);color:var(--accent-text);font:inherit;font-size:.92rem;cursor:pointer}
+.p-iae-sugg button:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.p-iae-list{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.p-iae-item{display:grid;gap:6px;padding:16px 18px;border-radius:var(--r-md);background:var(--white,#fff);box-shadow:inset 0 0 0 1px var(--line);min-width:0}
+.p-iae-item--cnae{background:color-mix(in srgb,var(--accent) 4%,var(--white,#fff))}
+.p-iae-item.is-gone{opacity:.7}
+.p-iae-item__head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.p-iae-code{font-family:var(--f-mono);font-weight:600;font-size:1rem;letter-spacing:.02em;color:var(--fg);padding:4px 10px;border-radius:var(--r-xs);background:color-mix(in srgb,var(--accent) 10%,transparent)}
+.p-iae-kind{font-family:var(--f-mono);font-size:var(--t-mono);letter-spacing:.05em;text-transform:uppercase;color:var(--fg-3)}
+.p-iae-copy{margin-left:auto;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:var(--r-pill);border:0;background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--fg-2);font:inherit;font-size:.86rem;cursor:pointer;transition:background-color var(--d-2,.2s),color var(--d-2,.2s)}
+.p-iae-copy .tc-ico{width:16px;height:16px}
+.p-iae-copy:hover{background:color-mix(in srgb,var(--accent) 8%,transparent);color:var(--accent-text)}
+.p-iae-copy.is-done{color:var(--ok-ink,#0A7A55);box-shadow:inset 0 0 0 1px currentColor}
+.p-iae-desc{color:var(--fg);font-size:1.02rem;line-height:1.5;overflow-wrap:anywhere}
+.p-iae-path{color:var(--fg-3);font-size:.86rem;line-height:1.45}
+.p-iae-rel{display:grid;gap:6px;margin-top:4px}
+.p-iae-rel>p{font-size:.84rem;color:var(--fg-2);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.p-iae-rel ul{display:flex;flex-wrap:wrap;gap:6px;list-style:none;margin:0;padding:0}
+.p-iae-cnae{display:inline-block;max-width:100%;padding:6px 12px;border-radius:var(--r-sm);border:0;background:color-mix(in srgb,var(--accent) 7%,transparent);color:var(--fg-2);font:inherit;font-size:.86rem;line-height:1.35;text-align:left;cursor:pointer}
+.p-iae-cnae b{font-family:var(--f-mono);color:var(--accent-text)}
+.p-iae-cnae:hover{background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.p-iae-tag{font-family:var(--f-mono);font-size:.66rem;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:var(--r-pill);background:#d4a23d22;color:var(--gold-ink,#8A6412)}
+.p-iae-note summary{cursor:pointer;font-size:.86rem;color:var(--accent-text)}
+.p-iae-note p{margin-top:6px;font-size:.9rem;line-height:1.55;color:var(--fg-2)}
+.p-iae-more{justify-self:center}
+.p-iae-more[hidden]{display:none}
+.p-iae-legal{font-size:.86rem;color:var(--fg-3);line-height:1.5}
+.p-iae-legal a{color:var(--accent-text)}
+/* Mini ficha del hero */
+.p-iae-mini{display:grid;gap:10px;padding:16px 4px 6px}
+.p-iae-mini__row{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;padding:10px 12px;border-radius:12px;background:rgba(179,232,255,.08)}
+.p-iae-mini__row b{font-family:var(--f-mono);color:var(--cyan,#53CDFE);font-size:.9rem}
+.p-iae-mini__row span{font-size:.9rem;line-height:1.35}
+@media (max-width:560px){
+  .p-iae-item{padding:14px}
+  .p-iae-copy span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .p-iae-copy{padding:0 10px}
+}
+@media (max-width:720px){.p-art-hero .p-art-vis{display:none}}
+.p-iae-item__head{flex-wrap:nowrap}
+.p-iae-kind{flex:1 1 auto;min-width:0}
+@media (max-width:560px){
+  .p-iae-filters{flex-wrap:nowrap;overflow-x:auto;margin-inline:-4px;padding:2px 4px 6px;scrollbar-width:none}
+  .p-iae-filters::-webkit-scrollbar{display:none}
+  .p-iae-filters .tc-chip{flex:0 0 auto}
+}
