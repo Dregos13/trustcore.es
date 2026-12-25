@@ -74,7 +74,7 @@ El Real Decreto-ley 43/2026 (BOE de 25 de noviembre de 2026, convalidado el 22 d
 
 Fuentes:
 - AEAT, SIF y VERI*FACTU: https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html
-- AEAT, ampliación de plazos SIF: https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html
+- AEAT, ampliación de plazos SIF: https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/noviembre/25/medidas-tributarias-introducidas-real-decreto-432026.html
 - BOE, Real Decreto 1007/2023: https://www.boe.es/buscar/doc.php?id=BOE-A-2023-24840
 - BOE, Real Decreto-ley 43/2026: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701
 
@@ -185,7 +185,7 @@ Centro de aprendizaje con vídeos cortos de producto: https://www.trustcore.es/a
 - https://www.trustcore.es/mantenimiento-web-que-incluye
 - https://www.trustcore.es/mi-web-ha-bajado-en-google
 
-### Serie VeriFactu 2027
+### Serie VeriFactu
 - https://www.trustcore.es/verifactu-2027-calendario-empresas-autonomos
 - https://www.trustcore.es/verifactu-autonomos-2027-checklist
 - https://www.trustcore.es/ventajas-verifactu-pymes-autonomos
@@ -219,7 +219,7 @@ Desde el 12 de mayo de 2019, las empresas con trabajadores por cuenta ajena debe
 Fuente: BOE, RDL 8/2019 (https://www.boe.es/buscar/act.php?id=BOE-A-2019-3481) y Ministerio de Trabajo (https://www.mites.gob.es/ficheros/ministerio/GuiaRegistroJornada.pdf).
 
 **¿Qué es VERI*FACTU y cuándo deben adaptarse los SIF?**
-VERI*FACTU es una modalidad de remisión de registros dentro del Reglamento de sistemas informáticos de facturación. Según la AEAT, las entidades que presentan Impuesto sobre Sociedades deberán adaptar sus SIF antes del 1 de enero de 2027; el resto de obligados tributarios, antes del 1 de julio de 2027.
+VERI*FACTU es una modalidad de remisión de registros dentro del Reglamento de sistemas informáticos de facturación. Según la AEAT, sociedades, autónomos y resto de obligados deberán adaptar sus SIF antes del 6 de octubre de 2028 (Real Decreto-ley 43/2026).
 Fuente: AEAT, ampliación de plazos SIF.
 
 **¿Qué ventajas aporta VERI*FACTU a una pyme?**
