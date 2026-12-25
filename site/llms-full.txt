@@ -70,12 +70,13 @@ Software de facturación preparado para requisitos SIF/VERI*FACTU. Incluye sopor
 ### ¿Qué es VERI*FACTU?
 VERI*FACTU es una modalidad de remisión de registros dentro del Reglamento de sistemas informáticos de facturación. El Reglamento exige requisitos como integridad, conservación, accesibilidad, legibilidad, trazabilidad e inalterabilidad de los registros de facturación.
 
-Según la AEAT, las entidades que presentan Impuesto sobre Sociedades deberán tener adaptados sus SIF antes del 1 de enero de 2027; el resto de obligados tributarios, antes del 1 de julio de 2027.
+El Real Decreto-ley 43/2026 (BOE de 25 de noviembre de 2026, convalidado el 22 de diciembre de 2026) aplaza la adaptación de los SIF: la fecha límite coincide con el último plazo de la factura electrónica obligatoria del Real Decreto 238/2026, que la AEAT sitúa antes del 6 de octubre de 2028, para sociedades y para el resto de obligados. Antes eran el 1 de enero de 2027 y el 1 de julio de 2027.
 
 Fuentes:
 - AEAT, SIF y VERI*FACTU: https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html
 - AEAT, ampliación de plazos SIF: https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html
 - BOE, Real Decreto 1007/2023: https://www.boe.es/buscar/doc.php?id=BOE-A-2023-24840
+- BOE, Real Decreto-ley 43/2026: https://www.boe.es/diario_boe/txt.php?id=BOE-A-2026-24701
 
 ### ¿Qué es el IPSI?
 El IPSI (Impuesto sobre la Producción, los Servicios y la Importación) se aplica en las ciudades autónomas de Ceuta y Melilla. La AEAT indica que en Ceuta y Melilla no se aplica IVA y que, en su lugar, se aplica IPSI. La Ley 8/1991 regula el impuesto y establece que los tipos son fijados por las ordenanzas de cada ciudad dentro de una horquilla legal.
@@ -190,6 +191,7 @@ Centro de aprendizaje con vídeos cortos de producto: https://www.trustcore.es/a
 - https://www.trustcore.es/ventajas-verifactu-pymes-autonomos
 - https://www.trustcore.es/verifactu-ventajas-gestorias-comercios
 - https://www.trustcore.es/app-verifactu-ceuta-melilla-trustinfacts
+- https://www.trustcore.es/verifactu-aplazado-2028
 
 ### Serie IPSI y relación Ceuta/Melilla - península
 - https://www.trustcore.es/facturacion-ceuta-melilla-peninsula-ipsi
