@@ -55,7 +55,7 @@ await page3.waitForTimeout(300);
 await page3.click('.tc-bot__chip >> nth=1');        // plazos VeriFactu
 await page3.waitForTimeout(300);
 const answer = await page3.textContent('.tc-bot__body');
-console.log('Bot respuesta plazos:', answer.includes('1 de enero de 2027') ? 'OK' : 'MAL');
+console.log('Bot respuesta plazos:', answer.includes('6 de octubre de 2028') ? 'OK' : 'MAL');
 const aeatLink = await page3.locator('.tc-bot__msg--bot a[href*="agenciatributaria"]').count();
 console.log('Bot enlace AEAT:', aeatLink >= 1 ? 'OK' : 'MAL');
 await page3.screenshot({ path: `${OUT}/bot-open.png` });

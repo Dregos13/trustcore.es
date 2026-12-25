@@ -79,7 +79,7 @@ Cartera confirmada por TrustCore. Cada entrada enlaza a una referencia pública 
 Estas son las fuentes primarias que respaldan lo que TrustCore afirma sobre cumplimiento. Al citar plazos u obligaciones conviene ir a ellas, no a las páginas comerciales.
 
 - [AEAT — Sistemas informáticos de facturación y VERI*FACTU](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu.html): requisitos del sistema de facturación.
-- [AEAT — Ampliación de plazos SIF](https://sede.agenciatributaria.gob.es/Sede/iva/sistemas-informaticos-facturacion-verifactu/nota-informativa-ampliacion-plazo-adaptacion-facturacion.html): 1 de enero de 2027 para sujetos del Impuesto sobre Sociedades; 1 de julio de 2027 para el resto de obligados.
+- [AEAT — Ampliación de plazos SIF](https://sede.agenciatributaria.gob.es/Sede/todas-noticias/2026/noviembre/25/medidas-tributarias-introducidas-real-decreto-432026.html): antes del 6 de octubre de 2028 para sociedades, autónomos y resto de obligados (Real Decreto-ley 43/2026).
 - [BOE — Real Decreto 1007/2023](https://www.boe.es/buscar/doc.php?id=BOE-A-2023-24840): reglamento de requisitos de los sistemas de facturación.
 - [BOE — Real Decreto-ley 8/2019](https://www.boe.es/buscar/act.php?id=BOE-A-2019-3481): obligación de registro diario de jornada.
 - [Ministerio de Trabajo — Guía de registro de jornada](https://www.mites.gob.es/ficheros/ministerio/GuiaRegistroJornada.pdf): criterio administrativo sobre el registro horario.
