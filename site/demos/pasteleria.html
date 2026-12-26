@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Prueba cómo tus clientes encargarían el roscón desde el móvil.">
+<meta property="og:title" content="Encarga tu roscón · Demo para pastelerías">
+<meta property="og:description" content="Prueba cómo tus clientes encargarían el roscón desde el móvil.">
+<title>Encarga tu roscón · Demo para pastelerías</title>
+<style>
+:root{--tinta:#2A1410;--suave:#7B625A;--linea:#E9DED8;--vino:#8C1D2F;--escena:#F2B544;--escena2:#E08A1E}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.4 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#fff;min-height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--vino);outline-offset:2px}
+.demo{background:var(--tinta);color:#fff;font-size:12.5px;text-align:center;padding:7px 14px}
+.demo a{color:inherit}
+.escena{position:relative;background:radial-gradient(circle at 50% 55%,var(--escena),var(--escena2));height:312px;overflow:hidden;transition:background .5s}
+.escena h1{position:absolute;left:20px;top:14px;font-size:22px;line-height:1.1;letter-spacing:-.02em;font-weight:750;color:#fff;text-shadow:0 1px 10px rgba(60,20,0,.35)}
+.escena small{display:block;font-size:14px;font-weight:550;letter-spacing:0;margin-bottom:3px}
+.escena img{position:absolute;left:50%;top:186px;width:288px;transform:translate(-50%,-50%) scale(var(--z,.86));transition:transform .45s cubic-bezier(.3,1.5,.5,1),opacity .3s;opacity:0;filter:drop-shadow(0 18px 16px rgba(60,20,0,.38))}
+.escena img.si{opacity:1}
+form{padding:14px 18px 12px;display:grid;gap:13px;flex:1;align-content:start}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:15px;padding:0 0 7px}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px}
+.op{border:1.5px solid var(--linea);border-radius:12px;min-height:50px;padding:6px 4px;text-align:center;font-weight:650;font-size:14.5px;line-height:1.2;transition:background .2s,border-color .2s,color .2s}
+.op span{display:block;font-weight:500;font-size:12.5px;color:var(--suave)}
+.op[aria-checked=true]{background:var(--vino);border-color:var(--vino);color:#fff}
+.op[aria-checked=true] span{color:#F6D9DD}
+.barra{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--linea);padding:11px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px}
+.precio{font-size:29px;font-weight:780;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ir{flex:1;background:var(--vino);color:#fff;border-radius:13px;min-height:52px;font-weight:700;font-size:17px}
+.ir:active{transform:scale(.98)}
+.vista{padding:26px 20px;display:none;flex:1;flex-direction:column;gap:18px}
+.vista h2{font-size:27px;letter-spacing:-.025em;line-height:1.12}
+.recibo{border:1.5px solid var(--linea);border-radius:16px;padding:4px 18px}
+.recibo div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.recibo div:last-child{border:0;font-weight:750}
+.recibo dt,.gris{color:var(--suave)}
+.ok img{width:210px;margin:-6px auto -4px;display:block}
+.sec{border:1.5px solid var(--vino);color:var(--vino);border-radius:13px;min-height:50px;font-weight:700}
+.dias{display:grid;gap:10px}
+.dia{border:1.5px solid var(--linea);border-radius:16px;padding:14px 16px}
+.dia header{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:17px}
+.dia header b{font-size:27px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dia p{color:var(--suave);font-size:14.5px;margin-top:3px}
+.nuevo{display:flex;align-items:center;gap:12px;background:#F8ECEE;border-radius:16px;padding:10px 14px}
+.nuevo img{width:62px;flex:none}
+.nuevo b{display:block}
+body[data-v=ok] .ok,body[data-v=obrador] .obrador{display:flex}
+body[data-v=ok] .pedir,body[data-v=obrador] .pedir{display:none}
+.pedir{display:contents}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-v="pedir">
+<p class="demo">Demo de TrustCore. Pastelería y precios de ejemplo.</p>
+<div class="pedir">
+  <div class="escena" id="escena"><h1><small>Tu Pastelería</small>Encarga tu roscón</h1></div>
+  <form id="f" onsubmit="return false">
+    <fieldset><legend id="lt">Tamaño, por personas</legend><div class="fila" role="radiogroup" aria-labelledby="lt" data-g="t"></div></fieldset>
+    <fieldset><legend id="lr">Relleno</legend><div class="fila" role="radiogroup" aria-labelledby="lr" data-g="r"></div></fieldset>
+    <fieldset><legend id="ld">Día de recogida</legend><div class="fila" role="radiogroup" aria-labelledby="ld" data-g="d"></div></fieldset>
+  </form>
+  <div class="barra"><output class="precio" id="precio"></output><button class="ir" id="ir" type="button">Encargar</button></div>
+</div>
+<section class="vista ok" aria-live="polite">
+  <img id="fok" alt=""><h2>Encargo apuntado</h2>
+  <dl class="recibo" id="recibo"></dl>
+  <button class="sec" type="button" data-ir="obrador">Ver lo que recibe la pastelería</button>
+  <button class="gris" type="button" data-ir="pedir">Hacer otro encargo</button>
+</section>
+<section class="vista obrador">
+  <h2>Encargos de roscón</h2>
+  <div class="nuevo" id="nuevo"></div>
+  <div class="dias" id="dias"></div>
+  <p class="gris">Los encargos de ejemplo están inventados. El tuyo se queda en este navegador.</p>
+  <button class="sec" type="button" data-ir="pedir">Volver a la tienda</button>
+</section>
+<script>
+const G={
+ t:{p:{n:'Pequeño',s:'4 a 6',e:18,z:.7},m:{n:'Mediano',s:'8 a 10',e:24,z:.83},g:{n:'Grande',s:'12 a 15',e:32,z:.97}},
+ r:{solo:{n:'Solo',e:0,c:['#F2B544','#E08A1E']},nata:{n:'Nata',e:4,c:['#F0A3A0','#D4606A']},trufa:{n:'Trufa',e:5,c:['#9C6B52','#5B3527']},crema:{n:'Crema',e:4,c:['#6FB7A6','#2F7F73']}},
+ d:{4:{n:'4 enero',s:'Lunes'},5:{n:'5 enero',s:'Martes'},6:{n:'6 enero',s:'Miércoles'}}};
+const EJ={4:{solo:6,nata:9,trufa:4,crema:2},5:{solo:11,nata:23,trufa:12,crema:7},6:{solo:5,nata:14,trufa:6,crema:3}};
+const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
+// Lo que llega en la dirección solo vale si es una opción conocida: la demo vive en una web pública.
+const de=(g,x)=>{const v=q.get(g);return v&&Object.hasOwn(G[g],v)?v:x},hora=/^\d\d:\d\d$/.test(q.get('h')||'')?q.get('h'):'';
+const st={t:de('t','p'),r:de('r','solo'),d:de('d','')};
+let mios=[];
+const foto=r=>`/demos/pasteleria/roscon-${r}.webp`,euros=n=>n.toFixed(2).replace('.',',')+' €',precio=()=>G.t[st.t].e+G.r[st.r].e;
+Object.keys(G.r).forEach(r=>{const i=new Image;i.src=foto(r);i.alt=r==='solo'?'Roscón sin relleno':'Roscón relleno de '+r;i.dataset.r=r;$('escena').append(i)});
+document.querySelectorAll('[data-g]').forEach(c=>{const g=c.dataset.g;for(const k in G[g]){const b=document.createElement('button');b.type='button';b.className='op';b.setAttribute('role','radio');b.dataset.k=k;b.innerHTML=G[g][k].n+(G[g][k].s?`<span>${G[g][k].s}</span>`:'');b.onclick=()=>{st[g]=k;pinta()};c.append(b)}
+ c.onkeydown=e=>{const m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!m)return;e.preventDefault();const o=[...c.children],n=o[(o.indexOf(document.activeElement)+m+o.length)%o.length];n.click();n.focus()}});
+function pinta(){
+ document.querySelectorAll('[data-g] .op').forEach(b=>{const s=st[b.parentNode.dataset.g]===b.dataset.k;b.setAttribute('aria-checked',s);b.tabIndex=s||(!st[b.parentNode.dataset.g]&&!b.previousSibling)?0:-1});
+ document.querySelectorAll('#escena img').forEach(i=>{i.classList.toggle('si',i.dataset.r===st.r);i.setAttribute('aria-hidden',i.dataset.r!==st.r)});
+ const e=$('escena').style,c=G.r[st.r].c;e.setProperty('--z',G.t[st.t].z);e.setProperty('--escena',c[0]);e.setProperty('--escena2',c[1]);
+ $('precio').value=euros(precio());$('ir').textContent=st.d?'Encargar':'Elige el día';
+}
+function ve(v){document.body.dataset.v=v;scrollTo(0,0);
+ if(v==='obrador'){const u=mios.at(-1);$('nuevo').hidden=!u;$('nuevo').style.display=u?'':'none';if(u)$('nuevo').innerHTML=`<img src="${foto(u.r)}" alt=""><div><span class="gris">Nuevo, a las ${u.h}</span><b>${G.t[u.t].n}, ${G.r[u.r].n.toLowerCase()}</b>Recoge el ${G.d[u.d].n.replace(' ',' de ')}</div>`;
+  $('dias').innerHTML=Object.keys(EJ).map(d=>{const n={...EJ[d]};mios.filter(m=>m.d==d).forEach(m=>n[m.r]++);const s=Object.values(n).reduce((a,b)=>a+b);return `<article class="dia"><header>${G.d[d].s} ${d}<b>${s}</b></header><p>${n.nata} de nata, ${n.trufa} de trufa, ${n.crema} de crema, ${n.solo} sin relleno</p></article>`}).join('')}}
+$('ir').onclick=()=>{if(!st.d){document.querySelector('[data-g=d] .op').focus();return}
+ const h=hora||new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});mios.push({...st,h});$('fok').src=foto(st.r);
+ $('recibo').innerHTML=[['Roscón',G.t[st.t].n+', '+G.r[st.r].n.toLowerCase()],['Recogida',G.d[st.d].s+' '+G.d[st.d].n.replace(' ',' de ')],['Total',euros(precio())]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');ve('ok')};
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ve(b.dataset.ir));
+pinta();
+</script>
+</body>
+</html>
