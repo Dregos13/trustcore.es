@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="description" content="Prueba cómo tus clientas reservarían su color desde el móvil.">
+<meta property="og:title" content="Reserva tu color · Demo para peluquerías">
+<meta property="og:description" content="Prueba cómo tus clientas reservarían su color desde el móvil.">
+<title>Reserva tu color · Demo para peluquerías</title>
+<style>
+:root{--tinta:#1D1A24;--suave:#6A6472;--linea:#E3DFE6;--marca:#0E5A54;--claro:#E4F1EF;--escena:#EBDDD2;--escena2:#CFB6A4}
+*{box-sizing:border-box;margin:0}
+html{-webkit-text-size-adjust:100%}
+body{font:16px/1.4 Inter,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--tinta);background:#fff;min-height:100dvh;max-width:480px;margin:0 auto;display:flex;flex-direction:column}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--marca);outline-offset:2px}
+.demo{background:var(--tinta);color:#fff;font-size:12.5px;text-align:center;padding:7px 14px}
+.escena{position:relative;background:radial-gradient(circle at 50% 55%,var(--escena),var(--escena2));height:262px;overflow:hidden}
+.escena h1{position:absolute;z-index:1;left:20px;top:14px;font-size:22px;line-height:1.1;letter-spacing:-.02em;font-weight:750}
+.escena small{display:block;font-size:14px;font-weight:550;letter-spacing:0;margin-bottom:3px}
+.escena img{position:absolute;left:50%;top:160px;width:300px;transform:translate(-50%,-50%) rotate(-43deg);transition:opacity .35s;opacity:0;filter:drop-shadow(10px 12px 12px rgba(40,20,10,.3))}
+.escena img.si{opacity:1}
+form{padding:14px 18px 12px;display:grid;gap:13px;flex:1;align-content:start}
+fieldset{border:0;padding:0;min-width:0}
+legend{font-weight:700;font-size:15px;padding:0 0 7px}
+.fila{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:7px}
+.op{border:1.5px solid var(--linea);border-radius:12px;min-height:50px;padding:6px 2px;text-align:center;font-weight:650;font-size:14.5px;line-height:1.2;transition:background .2s,border-color .2s,color .2s}
+.op span{display:block;font-weight:500;font-size:12.5px;color:var(--suave)}
+.op[aria-checked=true]{background:var(--marca);border-color:var(--marca);color:#fff}
+.op[aria-checked=true] span{color:#CFE6E3}
+.op:disabled{cursor:not-allowed;color:#77717F;background:#F3F1F5;border-color:#F3F1F5;text-decoration:line-through}
+.barra{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--linea);padding:11px 18px calc(12px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:16px}
+.precio{font-size:27px;line-height:1.05;font-weight:780;letter-spacing:-.03em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.precio span{display:block;font-size:13px;font-weight:550;letter-spacing:0;color:var(--suave);margin-top:3px}
+.ir{flex:1;background:var(--marca);color:#fff;border-radius:13px;min-height:52px;font-weight:700;font-size:17px}
+.ir:active{transform:scale(.98)}
+.vista{padding:26px 20px;display:none;flex:1;flex-direction:column;gap:18px}
+.vista h2{font-size:27px;letter-spacing:-.025em;line-height:1.12}
+.recibo{border:1.5px solid var(--linea);border-radius:16px;padding:4px 18px}
+.recibo div{display:flex;justify-content:space-between;gap:12px;padding:13px 0;border-bottom:1px solid var(--linea)}
+.recibo div:last-child{border:0;font-weight:750}
+.recibo dd{text-align:right}
+.recibo dt,.gris{color:var(--suave)}
+.foto{height:150px;border-radius:18px;overflow:hidden;position:relative;background:radial-gradient(circle at 50% 55%,var(--escena),var(--escena2))}
+.foto img{position:absolute;left:50%;top:50%;width:250px;transform:translate(-50%,-50%) rotate(-43deg)}
+.sec{border:1.5px solid var(--marca);color:var(--marca);border-radius:13px;min-height:50px;font-weight:700}
+.citas{display:grid;gap:8px;list-style:none;padding:0}
+.citas li{display:grid;grid-template-columns:58px 1fr;gap:10px;align-items:stretch}
+.citas time{font-weight:650;font-variant-numeric:tabular-nums;padding-top:11px}
+.citas div{background:#F3F1F5;border-radius:13px;padding:10px 14px}
+.citas b,.citas span{display:block}
+.citas span{font-size:14px;color:var(--suave)}
+.citas .nueva div{background:var(--marca);color:#fff;padding:14px}
+.citas .nueva b{font-size:19px}
+.citas .nueva span{color:#D9ECEA;font-size:14.5px}
+.citas .nueva time{padding-top:15px}
+body[data-v=ok] .ok,body[data-v=agenda] .agenda{display:flex}
+body[data-v=ok] .pedir,body[data-v=agenda] .pedir{display:none}
+.pedir{display:contents}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body data-v="pedir">
+<p class="demo">Demo de TrustCore. Peluquería, precios y citas de ejemplo.</p>
+<div class="pedir">
+  <div class="escena" id="escena"><h1><small>Tu Peluquería</small>Reserva tu color</h1></div>
+  <form onsubmit="return false">
+    <fieldset><legend id="lc">Color</legend><div class="fila" role="radiogroup" aria-labelledby="lc" data-g="c"></div></fieldset>
+    <fieldset><legend id="ls">Servicio</legend><div class="fila" role="radiogroup" aria-labelledby="ls" data-g="s"></div></fieldset>
+    <fieldset><legend id="ld">Día</legend><div class="fila" role="radiogroup" aria-labelledby="ld" data-g="d"></div></fieldset>
+    <fieldset><legend id="lh">Hora</legend><div class="fila" role="radiogroup" aria-labelledby="lh" data-g="h"></div></fieldset>
+  </form>
+  <div class="barra"><output class="precio" id="precio"></output><button class="ir" id="ir" type="button"></button></div>
+</div>
+<section class="vista ok" aria-live="polite">
+  <div class="foto"><img id="fok" alt=""></div><h2>Cita reservada</h2>
+  <dl class="recibo" id="recibo"></dl>
+  <button class="sec" type="button" data-ir="agenda">Ver la agenda de la peluquería</button>
+  <button class="gris" type="button" data-ir="pedir">Reservar otra cita</button>
+</section>
+<section class="vista agenda">
+  <h2 id="ta"></h2>
+  <ul class="citas" id="citas"></ul>
+  <p class="gris">Las otras citas están inventadas. La tuya se queda en este navegador.</p>
+  <button class="sec" type="button" data-ir="pedir">Volver a la reserva</button>
+</section>
+<script>
+// Precios en euros y duraciones en minutos.
+const G={
+ c:{castano:{n:'Castaño',e:42,m:90,f:['#EBDDD2','#CFB6A4']},cobrizo:{n:'Cobrizo',e:48,m:90,f:['#FBE3D3','#EDB594']},rubio:{n:'Rubio',e:55,m:120,f:['#DDE6E4','#A9C0BC']},mechas:{n:'Mechas',e:75,m:150,f:['#E6E0EC','#BDB0CB']}},
+ s:{color:{n:'Solo color',e:0,m:0},corte:{n:'Color y corte',e:16,m:45}},
+ d:{mar:{n:'Mar',l:'martes'},mie:{n:'Mié',l:'miércoles'},jue:{n:'Jue',l:'jueves'},vie:{n:'Vie',l:'viernes'},sab:{n:'Sáb',l:'sábado'}},
+ h:Object.fromEntries([600,690,750,960,1020,1110].map(m=>[m,{n:hhmm(m)}]))};
+// Lo que ya hay en la agenda: [empieza, dura, qué es].
+const EJ={mar:[[600,45,'Corte'],[690,120,'Color rubio'],[1155,45,'Corte y peinado']],
+ mie:[[600,150,'Mechas'],[960,45,'Corte'],[1155,45,'Peinado']],
+ jue:[[600,120,'Color rubio'],[750,45,'Corte'],[960,45,'Corte y peinado'],[1155,45,'Peinado']],
+ vie:[[690,90,'Color castaño'],[1155,45,'Peinado']],
+ sab:[[600,45,'Corte'],[660,45,'Peinado'],[750,60,'Corte y peinado']]};
+const ABRE={sab:[[600,840]]},SIEMPRE=[[600,840],[960,1200]];
+const $=i=>document.getElementById(i),grab=new URLSearchParams(location.search).has('grabar');
+const st={c:'castano',s:'color',d:'',h:''};
+let mias=[];
+function hhmm(m){return Math.floor(m/60)+':'+String(m%60).padStart(2,'0')}
+const dura=()=>G.c[st.c].m+G.s[st.s].m,euros=()=>G.c[st.c].e+G.s[st.s].e+' €';
+const largo=m=>(m>=60?Math.floor(m/60)+' h':'')+(m%60?' '+m%60+' min':'');
+const nombre=x=>(x.c==='mechas'?'Mechas':'Color '+G.c[x.c].n.toLowerCase())+(x.s==='corte'?' y corte':'');
+const citas=d=>[...EJ[d].map(([i,m,n])=>({i,m,n})),...mias.filter(x=>x.d===d)].sort((a,b)=>a.i-b.i);
+// Una hora vale si la cita entera cabe con la peluquería abierta y sin pisar otra.
+const cabe=(d,i)=>(ABRE[d]||SIEMPRE).some(([a,b])=>i>=a&&i+dura()<=b)&&citas(d).every(x=>i+dura()<=x.i||i>=x.i+x.m);
+const hueco=d=>Object.keys(G.h).some(h=>cabe(d,+h));
+const foto=c=>`/demos/peluqueria/mechon-${c}.webp`;
+Object.keys(G.c).forEach(c=>{const i=new Image;i.src=foto(c);i.alt='Mechón de pelo: '+G.c[c].n.toLowerCase();i.dataset.c=c;$('escena').append(i)});
+document.querySelectorAll('[data-g]').forEach(f=>{const g=f.dataset.g;for(const k in G[g]){const b=document.createElement('button');b.type='button';b.className='op';b.setAttribute('role','radio');b.dataset.k=k;b.textContent=G[g][k].n;if(g==='s')b.append(document.createElement('span'));b.onclick=()=>{st[g]=k;pinta()};f.append(b)}
+ f.onkeydown=e=>{const m={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key];if(!m)return;e.preventDefault();const o=[...f.children].filter(b=>!b.disabled),n=o[(o.indexOf(document.activeElement)+m+o.length)%o.length];n.click();n.focus()}});
+function pinta(){
+ if(st.d&&!hueco(st.d))st.d=st.h='';
+ if(st.h&&!cabe(st.d,+st.h))st.h='';
+ document.querySelectorAll('[data-g]').forEach(f=>{const g=f.dataset.g,o=[...f.children];
+  if(g==='d')o.forEach(b=>b.disabled=!hueco(b.dataset.k));
+  if(g==='h')o.forEach(b=>b.disabled=!!st.d&&!cabe(st.d,+b.dataset.k));
+  if(g==='s')o.forEach(b=>b.lastChild.textContent=largo(G.c[st.c].m+G.s[b.dataset.k].m));
+  const foco=o.find(b=>b.dataset.k===st[g])||o.find(b=>!b.disabled);
+  o.forEach(b=>{b.setAttribute('aria-checked',b.dataset.k===st[g]);b.tabIndex=b===foco?0:-1})});
+ document.querySelectorAll('#escena img').forEach(i=>{i.classList.toggle('si',i.dataset.c===st.c);i.setAttribute('aria-hidden',i.dataset.c!==st.c)});
+ const e=document.body.style,f=G.c[st.c].f;e.setProperty('--escena',f[0]);e.setProperty('--escena2',f[1]);
+ $('precio').innerHTML=`${euros()}<span>${largo(dura())}</span>`;$('ir').textContent=!Object.keys(G.d).some(hueco)?'Sin huecos esta semana':!st.d?'Elige el día':!st.h?'Elige la hora':'Reservar';
+}
+function ve(v){document.body.dataset.v=v;scrollTo(0,0);if(v==='pedir'){st.h='';pinta()}
+ if(v==='agenda'){const u=mias.at(-1);$('ta').textContent='Agenda del '+G.d[u.d].l;
+  $('citas').innerHTML=citas(u.d).map(x=>`<li${x===u?' class="nueva"':''}><time>${hhmm(x.i)}</time><div><b>${x.n}</b><span>${x===u?`Reservada: ${x.cu}`:largo(x.m)}</span></div></li>`).join('')}}
+$('ir').onclick=()=>{const falta=!st.d?'d':!st.h?'h':'';if(falta){document.querySelector(`[data-g=${falta}] .op:not(:disabled)`)?.focus();return}
+ const a=new Date,cu=grab?'domingo, 22:40':a.toLocaleDateString('es-ES',{weekday:'long'})+', '+hhmm(a.getHours()*60+a.getMinutes());
+ mias.push({...st,i:+st.h,m:dura(),n:nombre(st),cu});$('fok').src=foto(st.c);
+ const l=G.d[st.d].l;$('recibo').innerHTML=[['Servicio',nombre(st)],['Cita',l[0].toUpperCase()+l.slice(1)+', '+hhmm(+st.h)],['Duración',largo(dura())],['Precio',euros()]].map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join('');ve('ok')};
+document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ve(b.dataset.ir));
+pinta();
+</script>
+</body>
+</html>
