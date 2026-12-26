@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="robots" content="noindex">
-<meta name="description" content="Prueba cómo tus clientes encargarían el roscón desde el móvil.">
+<meta name="description" content="Haz un encargo desde el móvil de la clienta y mira cómo le llega a la pastelería.">
 <meta property="og:title" content="Encarga tu roscón · Demo para pastelerías">
-<meta property="og:description" content="Prueba cómo tus clientes encargarían el roscón desde el móvil.">
+<meta property="og:description" content="Haz un encargo desde el móvil de la clienta y mira cómo le llega a la pastelería.">
 <title>Encarga tu roscón · Demo para pastelerías</title>
 <style>
 :root{--tinta:#2A1410;--suave:#7B625A;--linea:#E9DED8;--vino:#8C1D2F;--escena:#F2B544;--escena2:#E08A1E}
@@ -42,43 +42,96 @@ legend{font-weight:700;font-size:15px;padding:0 0 7px}
 .recibo dt,.gris{color:var(--suave)}
 .ok img{width:210px;margin:-6px auto -4px;display:block}
 .sec{border:1.5px solid var(--vino);color:var(--vino);border-radius:13px;min-height:50px;font-weight:700}
-.dias{display:grid;gap:10px}
-.dia{border:1.5px solid var(--linea);border-radius:16px;padding:14px 16px}
+.campo{width:100%;border:1.5px solid var(--linea);border-radius:12px;min-height:50px;padding:0 14px;font:inherit;font-weight:600;color:inherit;background:#fff}
+.campo::placeholder{color:var(--suave);font-weight:450}
+.movil{display:flex;flex-direction:column;flex:1}
+/* Lo que ve la pastelería: en el móvil, apilado; en el ordenador, un panel completo. */
+.panel{display:none;flex:1;flex-direction:column;background:#F6F1EE;position:relative}
+.panel>header{display:flex;align-items:center;justify-content:space-between;gap:12px;background:#fff;border-bottom:1px solid var(--linea);padding:14px 20px}
+.panel h2{font-size:24px;letter-spacing:-.025em;line-height:1.1}
+.panel h2 small{display:block;font-size:13.5px;letter-spacing:0;font-weight:500;color:var(--suave);margin-bottom:2px}
+.cuenta{display:flex;align-items:center;gap:8px;font-weight:700;color:var(--vino)}
+.cuenta b{background:var(--vino);color:#fff;border-radius:99px;min-width:30px;height:30px;padding:0 8px;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+.cuerpo{display:grid;gap:16px;padding:16px 20px 24px}
+.ultimo{background:#fff;border-radius:20px;padding:18px;display:grid;grid-template-columns:96px 1fr;gap:6px 16px;align-items:center}
+.ultimo img{width:100%}
+.ultimo h3{font-size:25px;letter-spacing:-.03em;line-height:1.1}
+.ultimo h3 small{display:block;font-size:14px;font-weight:650;letter-spacing:0;color:var(--vino);margin-bottom:4px}
+.ultimo h3{overflow-wrap:anywhere;min-width:0}
+.ultimo dl{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,auto);gap:12px;justify-content:space-between}
+.ultimo dt{font-size:13px;color:var(--suave)}
+.ultimo dd{font-weight:750;font-size:18px;letter-spacing:-.02em}
+.dias{display:grid;gap:10px;align-content:start}
+.hacer h3,.lista h3{font-size:16px}
+.hacer h3{margin-bottom:10px}
+.dia{background:#fff;border-radius:16px;padding:14px 16px}
 .dia header{display:flex;justify-content:space-between;align-items:baseline;font-weight:700;font-size:17px}
-.dia header b{font-size:27px;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
-.dia p{color:var(--suave);font-size:14.5px;margin-top:3px}
-.nuevo{display:flex;align-items:center;gap:12px;background:#F8ECEE;border-radius:16px;padding:10px 14px}
-.nuevo img{width:62px;flex:none}
-.nuevo b{display:block}
-body[data-v=ok] .ok,body[data-v=obrador] .obrador{display:flex}
-body[data-v=ok] .pedir,body[data-v=obrador] .pedir{display:none}
+.dia header b{font-size:30px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.dia p{color:var(--suave);font-size:14.5px;margin-top:5px}
+.dia.sube{background:var(--vino);color:#fff}.dia.sube p{color:#F6D9DD}
+.lista ul{list-style:none;padding:0;background:#fff;border-radius:16px;margin-top:10px;overflow:hidden}
+.lista li{display:grid;grid-template-columns:52px 1fr auto;gap:12px;padding:13px 16px;border-top:1px solid var(--linea);align-items:baseline}
+.lista li:first-child{border:0}
+.lista span{color:var(--suave);font-variant-numeric:tabular-nums}
+.lista li div span{display:block;font-size:14px}
+.aviso{position:fixed;right:20px;top:16px;z-index:5;display:flex;align-items:center;gap:14px;background:var(--tinta);color:#fff;border-radius:18px;padding:12px 20px 12px 12px;box-shadow:0 18px 50px rgba(42,20,16,.4);transform:translateY(-160%);transition:transform .45s cubic-bezier(.2,1.3,.4,1);visibility:hidden}
+.aviso.si{transform:none;visibility:visible}
+.aviso img{width:58px}
+.aviso b{display:block;font-size:18px;letter-spacing:-.02em}
+.aviso span{color:#E9D9D3;font-size:15px}
+.pie{color:var(--suave);font-size:14px}
+body[data-v=ok] .ok,body[data-v=obrador] .panel{display:flex}
+body[data-v=ok] .pedir,body[data-v=obrador] .movil{display:none}
 .pedir{display:contents}
+@media (min-width:1180px){
+ body{max-width:none;height:100dvh;display:grid;grid-template:auto 1fr/auto 1fr;background:#E6DBD5}
+ .demo{grid-column:1/-1}
+ body .movil{display:flex;width:390px;height:min(850px,calc(100dvh - 72px));margin:20px 0 20px 28px;background:#fff;border-radius:38px;overflow:auto;box-shadow:0 0 0 9px #17110F,0 26px 60px rgba(42,20,16,.35)}
+ body .panel{display:flex;container-type:inline-size;margin:20px 28px;border-radius:20px;overflow:auto;box-shadow:0 26px 60px rgba(42,20,16,.2)}
+ .solo-movil{display:none}
+ .panel>header{padding:20px 30px}.panel h2{font-size:30px}.panel h2 small{font-size:15px}
+ .cuerpo{grid-template:auto 1fr/minmax(0,1.75fr) minmax(0,1fr);gap:20px;padding:22px 30px 30px}
+ .ultimo{grid-template-columns:clamp(120px,17cqw,230px) minmax(0,1fr);padding:22px 28px;gap:8px 30px}
+ .ultimo h3{font-size:clamp(28px,3.4cqw,46px)}.ultimo h3 small{font-size:18px;margin-bottom:8px}
+ .ultimo dt{font-size:15px}.ultimo dd{font-size:clamp(20px,2.2cqw,30px)}
+ .hacer{grid-column:2;grid-row:1/4}.dia{padding:18px 20px}.dia header{font-size:20px}.dia header b{font-size:46px}.dia p{font-size:15.5px}
+ .aviso{position:absolute;right:26px;top:14px;padding:14px 26px 14px 14px}.aviso img{width:78px}.aviso b{font-size:23px}.aviso span{font-size:18px}
+ /* Solo el panel, a toda la ventana. */
+ body.solo-panel{display:flex}.solo-panel .demo,.solo-panel .movil{display:none}.solo-panel .panel{margin:0;border-radius:0}
+}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body data-v="pedir">
 <p class="demo">Demo de TrustCore. Pastelería y precios de ejemplo.</p>
+<div class="movil">
 <div class="pedir">
   <div class="escena" id="escena"><h1><small>Tu Pastelería</small>Encarga tu roscón</h1></div>
   <form id="f" onsubmit="return false">
     <fieldset><legend id="lt">Tamaño, por personas</legend><div class="fila" role="radiogroup" aria-labelledby="lt" data-g="t"></div></fieldset>
     <fieldset><legend id="lr">Relleno</legend><div class="fila" role="radiogroup" aria-labelledby="lr" data-g="r"></div></fieldset>
     <fieldset><legend id="ld">Día de recogida</legend><div class="fila" role="radiogroup" aria-labelledby="ld" data-g="d"></div></fieldset>
+    <label><b style="display:block;font-size:15px;padding-bottom:7px">A nombre de</b><input class="campo" id="nombre" maxlength="18" autocomplete="off" placeholder="Tu nombre o uno inventado"></label>
   </form>
   <div class="barra"><output class="precio" id="precio"></output><button class="ir" id="ir" type="button">Encargar</button></div>
 </div>
 <section class="vista ok" aria-live="polite">
   <img id="fok" alt=""><h2>Encargo apuntado</h2>
   <dl class="recibo" id="recibo"></dl>
-  <button class="sec" type="button" data-ir="obrador">Ver lo que recibe la pastelería</button>
+  <button class="sec solo-movil" type="button" data-ir="obrador">Ver lo que recibe la pastelería</button>
   <button class="gris" type="button" data-ir="pedir">Hacer otro encargo</button>
 </section>
-<section class="vista obrador">
-  <h2>Encargos de roscón</h2>
-  <div class="nuevo" id="nuevo"></div>
-  <div class="dias" id="dias"></div>
-  <p class="gris">Los encargos de ejemplo están inventados. El tuyo se queda en este navegador.</p>
-  <button class="sec" type="button" data-ir="pedir">Volver a la tienda</button>
+</div>
+<section class="panel" aria-label="Lo que recibe la pastelería">
+  <header><h2><small>Tu Pastelería</small>Pedidos de roscón</h2><p class="cuenta">Nuevos <b id="nuevos">0</b></p></header>
+  <div class="cuerpo">
+    <article class="ultimo" id="ultimo"></article>
+    <div class="hacer"><h3>Para hacer</h3><div class="dias" id="dias"></div></div>
+    <div class="lista"><h3>Anteriores</h3><ul id="lista"></ul></div>
+    <p class="pie">Los demás pedidos están inventados. El tuyo se queda en este navegador.</p>
+    <button class="sec solo-movil" type="button" data-ir="pedir">Volver a la tienda</button>
+  </div>
+  <div class="aviso" id="aviso" role="status"></div>
 </section>
 <script>
 const G={
@@ -90,6 +143,10 @@ const q=new URLSearchParams(location.search),$=i=>document.getElementById(i);
 // Lo que llega en la dirección solo vale si es una opción conocida: la demo vive en una web pública.
 const de=(g,x)=>{const v=q.get(g);return v&&Object.hasOwn(G[g],v)?v:x},hora=/^\d\d:\d\d$/.test(q.get('h')||'')?q.get('h'):'';
 const st={t:de('t','p'),r:de('r','solo'),d:de('d','')};
+// Los pedidos que ya había: [hora, nombre, tamaño, relleno, día].
+const ANTES=[['22:17','Carmen','m','trufa',5],['21:50','Julián','g','solo',6],['20:32','Inma','p','nata',4],['19:05','Pilar','g','crema',5]].map(([h,n,t,r,d])=>({h,n,t,r,d}));
+const grab=q.has('grabar'),HORAS=['23:04','23:41','00:12'];
+if(q.has('panel'))document.body.classList.add('solo-panel');
 let mios=[];
 const foto=r=>`/demos/pasteleria/roscon-${r}.webp`,euros=n=>n.toFixed(2).replace('.',',')+' €',precio=()=>G.t[st.t].e+G.r[st.r].e;
 Object.keys(G.r).forEach(r=>{const i=new Image;i.src=foto(r);i.alt=r==='solo'?'Roscón sin relleno':'Roscón relleno de '+r;i.dataset.r=r;$('escena').append(i)});
@@ -101,12 +158,24 @@ function pinta(){
  const e=$('escena').style,c=G.r[st.r].c;e.setProperty('--z',G.t[st.t].z);e.setProperty('--escena',c[0]);e.setProperty('--escena2',c[1]);
  $('precio').value=euros(precio());$('ir').textContent=st.d?'Encargar':'Elige el día';
 }
-function ve(v){document.body.dataset.v=v;scrollTo(0,0);
- if(v==='obrador'){const u=mios.at(-1);$('nuevo').hidden=!u;$('nuevo').style.display=u?'':'none';if(u)$('nuevo').innerHTML=`<img src="${foto(u.r)}" alt=""><div><span class="gris">Nuevo, a las ${u.h}</span><b>${G.t[u.t].n}, ${G.r[u.r].n.toLowerCase()}</b>Recoge el ${G.d[u.d].n.replace(' ',' de ')}</div>`;
-  $('dias').innerHTML=Object.keys(EJ).map(d=>{const n={...EJ[d]};mios.filter(m=>m.d==d).forEach(m=>n[m.r]++);const s=Object.values(n).reduce((a,b)=>a+b);return `<article class="dia"><header>${G.d[d].s} ${d}<b>${s}</b></header><p>${n.nata} de nata, ${n.trufa} de trufa, ${n.crema} de crema, ${n.solo} sin relleno</p></article>`}).join('')}}
+const el=(t,x,c)=>{const e=document.createElement(t);if(c)e.className=c;if(x!==undefined)e.textContent=x;return e};
+const que=x=>G.t[x.t].n+(x.r==='solo'?', sin relleno':', '+G.r[x.r].n.toLowerCase()),vale=x=>euros(G.t[x.t].e+G.r[x.r].e),dia=x=>G.d[x.d].s+' '+G.d[x.d].n.split(' ')[0];
+const pic=x=>{const i=new Image;i.src=foto(x.r);i.alt='';return i};
+// El nombre lo escribe quien prueba la demo: siempre entra como texto, nunca como HTML.
+function panel(){
+ const u=mios.at(-1),x=u||ANTES[0],h=el('h3');h.append(el('small',u?'Pedido nuevo, '+x.h:'Último pedido, '+x.h),x.n);h.append(el('div',que(x)));h.lastChild.style.cssText='font-weight:600;font-size:.62em;letter-spacing:-.02em;margin-top:6px';
+ const l=el('dl');[['Recoge',dia(x)],['Paga',vale(x)],['Pedido',x.h]].forEach(([a,b])=>{const d=el('div');d.append(el('dt',a),el('dd',b));l.append(d)});
+ $('ultimo').replaceChildren(pic(x),h,l);$('nuevos').textContent=mios.length;
+ $('dias').replaceChildren(...Object.keys(EJ).map(d=>{const n={...EJ[d]};mios.filter(m=>m.d==d).forEach(m=>n[m.r]++);const a=el('article',undefined,'dia'+(u&&u.d==d?' sube':'')),c=el('header',G.d[d].s+' '+d);c.append(el('b',Object.values(n).reduce((a,b)=>a+b)));a.append(c,el('p',`${n.nata} de nata, ${n.trufa} de trufa, ${n.crema} de crema, ${n.solo} sin relleno`));return a}));
+ $('lista').replaceChildren(...[...mios.slice(0,-1).reverse(),...ANTES.slice(u?0:1)].slice(0,4).map(x=>{const i=el('li'),m=el('div');m.append(el('b',x.n),el('span',que(x)+'. Recoge: '+dia(x).toLowerCase()));i.append(el('span',x.h),m,el('b',vale(x)));return i}));
+}
+let quita;
+function avisa(x){const a=$('aviso'),d=el('div');d.append(el('b','Nuevo pedido de '+x.n),el('span',que(x)+'. '+vale(x)));a.replaceChildren(pic(x),d);a.classList.add('si');clearTimeout(quita);if(!grab)quita=setTimeout(()=>a.classList.remove('si'),6000)}
+function ve(v){document.body.dataset.v=v;scrollTo(0,0)}
 $('ir').onclick=()=>{if(!st.d){document.querySelector('[data-g=d] .op').focus();return}
- const h=hora||new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'});mios.push({...st,h});$('fok').src=foto(st.r);
- $('recibo').innerHTML=[['Roscón',G.t[st.t].n+', '+G.r[st.r].n.toLowerCase()],['Recogida',G.d[st.d].s+' '+G.d[st.d].n.replace(' ',' de ')],['Total',euros(precio())]].map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('');ve('ok')};
+ const h=grab?HORAS[mios.length%3]:hora||new Date().toLocaleTimeString('es-ES',{hour:'2-digit',minute:'2-digit'}),x={...st,h,n:$('nombre').value.trim()||'tu cliente'};mios.push(x);$('fok').src=foto(st.r);
+ $('recibo').replaceChildren(...[['Roscón',que(x)],['Recogida',G.d[st.d].s+' '+G.d[st.d].n.replace(' ',' de ')],['Total',vale(x)]].map(([a,b])=>{const d=el('div');d.append(el('dt',a),el('dd',b));return d}));panel();avisa(x);ve('ok')};
+panel();
 document.querySelectorAll('[data-ir]').forEach(b=>b.onclick=()=>ve(b.dataset.ir));
 pinta();
 </script>
